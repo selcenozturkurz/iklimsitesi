@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Süper Arı Simülasyonu · iklimsitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oyun.css">
+<style>
+  /* İLK SÜRÜM: oyun fikri ve kodu Claude'un örneği. Uraz oynayıp değiştirecek. */
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  .tasima { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid var(--murekkep); vertical-align: -3px; background: #fff; }
+</style>
+</head>
+<body>
+<header class="oyun-ust">
+  <a class="geri" href="index.html">← Oyunlar</a>
+  <h1><span class="termo" id="ust-termo" data-termo="mutlu"></span>Süper Arı</h1>
+  <div class="bilgi">
+    <span class="rozetcik" title="Tozladığın çiçek">🌸 <b id="h-toz">0</b></span>
+    <span class="rozetcik" title="Kovandaki bal">🍯 <b id="h-bal">0</b></span>
+    <span class="rozetcik" title="Taşıdığın polen">Polen <span class="tasima" id="h-polen"></span></span>
+    <span class="rozetcik">⏱ <b id="h-sure">75</b></span>
+    <button class="ses-dugme" aria-label="Sesi aç/kapat"></button>
+  </div>
+</header>
+<main class="sahne"><canvas id="tuval"></canvas></main>
+
+<script src="../ortak.js"></script>
+<script src="oyun.js"></script>
+<script>
+const tuval = document.getElementById('tuval'), c = tuval.getContext('2d');
+let W = 0, H = 0;
+function boyutla() {
+  const r = tuval.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  W = r.width; H = r.height; tuval.width = W * d; tuval.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+}
+window.addEventListener('resize', boyutla);
+
+const SURE = 75;
+const TURLER = [
+  { ad: 'lavanta', renk: '#9B6FE0' },
+  { ad: 'papatya', renk: '#FFFFFF' },
+  { ad: 'gelincik', renk: '#FF5A4E' },
+];
+let ari, cicekler, oyunSuresi, tozlama, bal, calisiyor, sicakDalga, bulut, ilkler, sonZaman, isaret;
+const kovan = () => ({ x: Math.min(80, W * 0.16), y: 70 });
+const cimenUst = () => H * 0.28;
+const enAzCicek = () => Math.round(Math.min(14, Math.max(6, (W * H) / 75000))); // büyük ekranda daha çok çiçek
+
+function yeniCicek(x, y, tur) {
+  const pay = 30;
+  x = Math.max(pay, Math.min(W - pay, x ?? pay + Math.random() * (W - 2 * pay)));
+  y = Math.max(cimenUst() + 40, Math.min(H - 30, y ?? cimenUst() + 40 + Math.random() * (H - cimenUst() - 70)));
+  // başka çiçeğin üstüne binmesin
+  if (cicekler.some((f) => Math.hypot(f.x - x, f.y - y) < 46)) return null;
+  const f = { x, y, tur: tur ?? Math.floor(Math.random() * TURLER.length), durum: 'tomurcuk', yas: 0, omur: 16 + Math.random() * 6, ziyaret: -9 };
+  cicekler.push(f);
+  return f;
+}
+
+function kur() {
+  boyutla();
+  ari = { x: W / 2, y: H / 2, hiz: 330, polen: null, kaynak: null, nektar: 0, yavas: 0, yon: 1 };
+  isaret = { x: W / 2, y: H / 2 };
+  cicekler = []; tozlama = 0; bal = 0; oyunSuresi = SURE; sicakDalga = false; bulut = null;
+  ilkler = {};
+  let deneme = 0;
+  while (cicekler.length < enAzCicek() + 3 && deneme++ < 300) { const f = yeniCicek(); if (f) { f.durum = 'acik'; f.yas = 2 + Math.random() * 6; } }
+  hud();
+}
+
+function hud() {
+  document.getElementById('h-toz').textContent = tozlama;
+  document.getElementById('h-bal').textContent = bal;
+  document.getElementById('h-sure').textContent = Math.ceil(oyunSuresi);
+  document.getElementById('h-polen').style.background = ari.polen == null ? '#fff' : TURLER[ari.polen].renk;
+}
+function ustTermo(d) { document.getElementById('ust-termo').innerHTML = termoSVG(d); }
+function birKez(ad, metin, durum) { if (!ilkler[ad]) { ilkler[ad] = 1; Oyun.ipucu(metin, durum, 3600); } }
+
+/* Dokunma / fare: arı parmağı ya da imleci izler */
+function isaretle(e) { const r = tuval.getBoundingClientRect(); isaret.x = e.clientX - r.left; isaret.y = e.clientY - r.top; }
+tuval.addEventListener('pointerdown', (e) => { isaretle(e); tuval.setPointerCapture(e.pointerId); });
+tuval.addEventListener('pointermove', isaretle);
+
+function guncelle(dt) {
+  oyunSuresi -= dt;
+  const gecen = SURE - oyunSuresi;
+
+  // Olay 1: sıcak hava dalgası (25.–45. saniye)
+  if (!sicakDalga && gecen > 25 && gecen < 45) { sicakDalga = true; ustTermo('sicak'); Oyun.ipucu('Sıcak hava dalgası! Çiçekler çabuk soluyor, acele et!', 'sicak', 3500); }
+  if (sicakDalga && gecen >= 45) { sicakDalga = false; ustTermo('mutlu'); Oyun.ipucu('Hava serinledi. Çiçekler rahatladı.', 'serin'); }
+  // Olay 2: ilaç bulutu (50. saniyede çıkar)
+  if (!bulut && gecen > 50 && gecen < 51) { bulut = { x: -90, y: cimenUst() + (H - cimenUst()) * 0.45, r: Math.min(90, W * 0.18) }; Oyun.ipucu('Tarım ilacı bulutu geliyor! Arılar için tehlikeli, içinden geçme.', 'sicak', 3500); }
+  if (bulut) { bulut.x += 70 * dt; if (bulut.x - bulut.r > W) bulut = null; }
+
+  // Arı hareketi
+  let hiz = ari.hiz;
+  if (bulut && Math.hypot(ari.x - bulut.x, ari.y - bulut.y) < bulut.r) { hiz *= 0.3; birKez('bulut', 'Öhö öhö! İlaç arıyı yavaşlattı. Bulutun dışına çık!', 'sicak'); }
+  const dx = isaret.x - ari.x, dy = isaret.y - ari.y, m = Math.hypot(dx, dy);
+  if (m > 4) { const a = Math.min(m, hiz * dt); ari.x += (dx / m) * a; ari.y += (dy / m) * a; if (Math.abs(dx) > 2) ari.yon = dx > 0 ? 1 : -1; }
+
+  // Çiçekler
+  const yaslanma = sicakDalga ? 2.6 : 1;
+  for (const f of cicekler) {
+    f.yas += dt * (f.durum === 'acik' ? yaslanma : 1);
+    if (f.durum === 'tomurcuk' && f.yas > 1.6) { f.durum = 'acik'; f.yas = 0; }
+    else if (f.durum === 'acik' && f.yas > f.omur) { f.durum = 'soldu'; f.yas = 0; }
+    else if (f.durum === 'tozlandi' && f.yas > 3.5) {
+      // Tozlanan çiçek tohum verir: yanında yeni çiçekler biter
+      f.durum = 'bitti';
+      for (let i = 0; i < 2; i++) { const a = Math.random() * Math.PI * 2; yeniCicek(f.x + Math.cos(a) * 60, f.y + Math.sin(a) * 50, f.tur); }
+    }
+    else if (f.durum === 'soldu' && f.yas > 3) f.durum = 'bitti';
+  }
+  cicekler = cicekler.filter((f) => f.durum !== 'bitti');
+  if (cicekler.filter((f) => f.durum !== 'soldu').length < enAzCicek() && Math.random() < dt * 2) yeniCicek();
+
+  // Arı çiçeğe değdi mi?
+  const simdi = SURE - oyunSuresi;
+  for (const f of cicekler) {
+    if (f.durum !== 'acik' || simdi - f.ziyaret < 1.2 || Math.hypot(ari.x - f.x, ari.y - (f.y - 22)) > 30) continue;
+    f.ziyaret = simdi;
+    if (ari.nektar < 5) ari.nektar++;
+    if (ari.polen === f.tur && ari.kaynak !== f) {
+      f.durum = 'tozlandi'; f.yas = 0; tozlama++; Oyun.ses.dogru();
+      birKez('ilk-toz', 'Harika! Polen taşıdın, çiçek tohum verecek.', 'serin');
+    } else {
+      if (ari.polen != null && ari.polen !== f.tur) birKez('farkli', 'Polen aynı tür çiçeğe gitmeli. Polenin rengine bak!', 'mutlu');
+      Oyun.ses.topla();
+    }
+    ari.polen = f.tur; ari.kaynak = f;
+  }
+  if (ari.nektar >= 5) birKez('dolu', 'Nektar dolu! Kovana uç, bal yap.', 'mutlu');
+  const k = kovan();
+  if (ari.nektar > 0 && Math.hypot(ari.x - k.x, ari.y - k.y) < 45) { bal += ari.nektar; ari.nektar = 0; Oyun.ses.rozet(); }
+  hud();
+}
+
+/* ÇİZİM */
+function ciz(zaman) {
+  const ust = cimenUst();
+  // gökyüzü (sıcak dalgada turuncu)
+  const g = c.createLinearGradient(0, 0, 0, ust);
+  g.addColorStop(0, sicakDalga ? '#FFB27A' : '#7CC8EE'); g.addColorStop(1, sicakDalga ? '#FFE0B0' : '#CDEFFC');
+  c.fillStyle = g; c.fillRect(0, 0, W, ust + 2);
+  // güneş
+  c.fillStyle = sicakDalga ? '#FF6B3D' : '#FFC93C'; c.strokeStyle = '#23264A'; c.lineWidth = 3;
+  c.beginPath(); c.arc(W - 60, 52, sicakDalga ? 34 : 26, 0, 7); c.fill(); c.stroke();
+  // çimen
+  c.fillStyle = sicakDalga ? '#9CC85A' : '#6CC46A'; c.beginPath(); c.moveTo(0, ust);
+  for (let x = 0; x <= W + 40; x += 40) c.quadraticCurveTo(x + 20, ust - 12, x + 40, ust);
+  c.lineTo(W, H); c.lineTo(0, H); c.fill(); c.stroke();
+
+  // kovan: ağaç dalına asılı
+  const k = kovan();
+  c.strokeStyle = '#5A3820'; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 22); c.lineTo(k.x + 50, 22); c.stroke();
+  c.lineWidth = 3; c.strokeStyle = '#23264A'; c.beginPath(); c.moveTo(k.x, 22); c.lineTo(k.x, 36); c.stroke();
+  for (let i = 0; i < 4; i++) {
+    c.fillStyle = i % 2 ? '#E8A93A' : '#FFC93C';
+    c.beginPath(); c.ellipse(k.x, 42 + i * 13, 22 + Math.sin((i + 0.5) / 4 * Math.PI) * 14, 9, 0, 0, 7); c.fill(); c.stroke();
+  }
+  c.fillStyle = '#23264A'; c.beginPath(); c.arc(k.x, 82, 6, 0, 7); c.fill();
+  if (ari.nektar > 0) { c.font = '800 13px Nunito'; c.textAlign = 'center'; c.fillText('KOVAN', k.x, 112); }
+
+  // çiçekler
+  for (const f of cicekler) cicek(f, zaman);
+
+  // ilaç bulutu
+  if (bulut) {
+    c.fillStyle = 'rgba(150,160,120,.55)'; c.strokeStyle = 'rgba(35,38,74,.5)'; c.lineWidth = 3;
+    c.beginPath();
+    for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + zaman / 900; c.moveTo(bulut.x + Math.cos(a) * bulut.r * 0.55 + bulut.r * 0.42, bulut.y + Math.sin(a) * bulut.r * 0.5); c.arc(bulut.x + Math.cos(a) * bulut.r * 0.55, bulut.y + Math.sin(a) * bulut.r * 0.5, bulut.r * 0.42, 0, 7); }
+    c.fill();
+    c.fillStyle = '#23264A'; c.font = '800 15px Nunito'; c.textAlign = 'center'; c.fillText('☠ İLAÇ', bulut.x, bulut.y + 5);
+  }
+
+  // isaret noktası
+  c.strokeStyle = 'rgba(35,38,74,.35)'; c.lineWidth = 2; c.setLineDash([4, 5]);
+  c.beginPath(); c.arc(isaret.x, isaret.y, 10, 0, 7); c.stroke(); c.setLineDash([]);
+
+  ariCiz(zaman);
+}
+
+function cicek(f, zaman) {
+  const t = TURLER[f.tur];
+  const egik = f.durum === 'soldu' ? 0.6 : 0;
+  const boy = f.durum === 'tomurcuk' ? 12 + f.yas * 8 : 26;
+  const bx = f.x + Math.sin(egik) * boy, by = f.y - Math.cos(egik) * boy + (f.durum === 'soldu' ? 6 : 0);
+  c.strokeStyle = f.durum === 'soldu' ? '#8C8A5A' : '#2E8B57'; c.lineWidth = 4;
+  c.beginPath(); c.moveTo(f.x, f.y); c.quadraticCurveTo(f.x - 4, (f.y + by) / 2, bx, by); c.stroke();
+  c.strokeStyle = '#23264A'; c.lineWidth = 2.5;
+  if (f.durum === 'tomurcuk') { c.fillStyle = '#7BBF6A'; c.beginPath(); c.ellipse(bx, by, 7, 10, 0, 0, 7); c.fill(); c.stroke(); return; }
+  if (f.durum === 'tozlandi') {
+    // meyve/tohum
+    c.fillStyle = '#FF6B3D'; c.beginPath(); c.arc(bx, by, 10 + Math.min(f.yas, 1) * 4, 0, 7); c.fill(); c.stroke();
+    c.fillStyle = '#2FB36F'; c.beginPath(); c.ellipse(bx + 5, by - 14, 6, 3, -0.6, 0, 7); c.fill(); c.stroke();
+    // parıltı
+    if (f.yas < 1) { c.strokeStyle = '#FFC93C'; c.lineWidth = 3; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, r1 = 18 + f.yas * 20; c.beginPath(); c.moveTo(bx + Math.cos(a) * r1, by + Math.sin(a) * r1); c.lineTo(bx + Math.cos(a) * (r1 + 8), by + Math.sin(a) * (r1 + 8)); c.stroke(); } }
+    return;
+  }
+  const solgun = f.durum === 'soldu';
+  const kalan = f.durum === 'acik' ? 1 - f.yas / f.omur : 0;
+  c.fillStyle = solgun ? '#B8B08A' : t.renk;
+  const yaprakSay = f.tur === 1 ? 8 : 5, pr = solgun ? 7 : 11;
+  for (let i = 0; i < yaprakSay; i++) {
+    const a = (i / yaprakSay) * Math.PI * 2 + (solgun ? 0.3 : Math.sin(zaman / 700 + f.x) * 0.06);
+    c.beginPath(); c.ellipse(bx + Math.cos(a) * pr, by + Math.sin(a) * pr + (solgun ? 4 : 0), pr * 0.75, pr * 0.5, a, 0, 7); c.fill(); c.stroke();
+  }
+  c.fillStyle = solgun ? '#8C8A5A' : (f.tur === 2 ? '#23264A' : '#FFC93C');
+  c.beginPath(); c.arc(bx, by, 6, 0, 7); c.fill(); c.stroke();
+  // solmaya yaklaşınca küçük uyarı halkası
+  if (!solgun && kalan < 0.3) { c.strokeStyle = '#FF6B3D'; c.lineWidth = 3; c.beginPath(); c.arc(bx, by, 22, -Math.PI / 2, -Math.PI / 2 + kalan / 0.3 * Math.PI * 2); c.stroke(); }
+}
+
+function ariCiz(zaman) {
+  c.save(); c.translate(ari.x, ari.y); c.scale(ari.yon, 1);
+  const kanat = Math.sin(zaman / 30) * 0.5;
+  c.fillStyle = 'rgba(255,255,255,.85)'; c.strokeStyle = '#23264A'; c.lineWidth = 2.5;
+  c.beginPath(); c.ellipse(-4, -14, 9, 14, -0.5 + kanat, 0, 7); c.fill(); c.stroke();
+  c.beginPath(); c.ellipse(6, -14, 8, 12, 0.4 - kanat, 0, 7); c.fill(); c.stroke();
+  c.fillStyle = '#FFC93C'; c.lineWidth = 3;
+  c.beginPath(); c.ellipse(0, 0, 20, 14, 0, 0, 7); c.fill(); c.stroke();
+  c.save(); c.beginPath(); c.ellipse(0, 0, 20, 14, 0, 0, 7); c.clip();
+  c.fillStyle = '#23264A'; c.fillRect(-10, -14, 6, 28); c.fillRect(1, -14, 6, 28); c.restore();
+  c.fillStyle = '#23264A'; c.beginPath(); c.arc(13, -3, 2.6, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(-20, 0); c.lineTo(-27, 2); c.lineTo(-20, 4); c.fill();
+  // taşıdığı polen: bacaklarda renkli top
+  if (ari.polen != null) { c.fillStyle = TURLER[ari.polen].renk; c.lineWidth = 2; c.beginPath(); c.arc(-2, 15, 5.5, 0, 7); c.fill(); c.stroke(); }
+  c.restore();
+  // nektar çubuğu
+  if (ari.nektar > 0) for (let i = 0; i < 5; i++) { c.fillStyle = i < ari.nektar ? '#FFC93C' : '#fff'; c.strokeStyle = '#23264A'; c.lineWidth = 1.5; c.fillRect(ari.x - 20 + i * 8, ari.y - 38, 6, 6); c.strokeRect(ari.x - 20 + i * 8, ari.y - 38, 6, 6); }
+}
+
+function dongu(zaman) {
+  if (!calisiyor) return;
+  const dt = Math.min(0.05, (zaman - (sonZaman || zaman)) / 1000); sonZaman = zaman;
+  guncelle(dt); ciz(zaman);
+  if (oyunSuresi <= 0) return bitis();
+  requestAnimationFrame(dongu);
+}
+
+async function bitis() {
+  calisiyor = false; ustTermo('mutlu');
+  const yildiz = tozlama >= 15 ? 3 : tozlama >= 9 ? 2 : tozlama >= 3 ? 1 : 0;
+  const s = await Oyun.bitir({
+    ad: 'super-ari', baslik: yildiz ? 'Süper arı!' : 'Bir daha deneyelim!', yildiz, rozetAdi: 'Süper Tozlayıcı',
+    metin: 'Arılar çiçekten çiçeğe polen taşır, böylece bitkiler meyve ve tohum verir.',
+    ozet: [`🌸 ${tozlama} çiçek tozladın`, `🍯 ${bal} damla bal`],
+    gorev: 'Balkona, pencereye ya da bahçeye arıların sevdiği bir bitki (lavanta, kekik, biberiye gibi) ek. Sıcak günlerde arılar için içine küçük taşlar koyduğun bir kap su bırak.',
+  });
+  if (s === 'tekrar') basla(false);
+}
+
+async function basla(giris = true) {
+  kur(); ustTermo('mutlu'); ciz(0);
+  if (giris) await Oyun.perde(`<span class="termo" data-termo="mutlu"></span><h2>Süper Arı Simülasyonu</h2>
+    <p>Sen bir arısın! Çiçeklerin meyve vermesi sana bağlı.</p>
+    <ol class="nasil"><li>Parmağınla ya da fareyle arıyı uçur.</li>
+    <li>Bir çiçeğe kon, polen al. Sonra <b>aynı renkte</b> başka bir çiçeğe götür.</li>
+    <li>Nektar dolunca kovana uç, bal yap.</li>
+    <li>Sıcak hava dalgasına ve ilaç bulutuna dikkat!</li></ol>`, [{ yazi: 'Uçmaya başla', deger: 1 }]);
+  calisiyor = true; sonZaman = 0; requestAnimationFrame(dongu);
+}
+document.addEventListener('DOMContentLoaded', () => basla());
+</script>
+</body>
+</html>

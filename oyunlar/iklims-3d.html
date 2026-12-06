@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>İklims 3D · iklimsitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oyun.css">
+<style>
+  /* İLK SÜRÜM: oyun fikri ve kodu Claude'un örneği. Uraz oynayıp değiştirecek.
+     "3D" burada izometrik (eğik bakış) çizim: tuvalde kutular üç yüzüyle çiziliyor, görünüm döndürülebiliyor. */
+  .sahne { display: flex; flex-direction: column; background: #CDEFFC; transition: background .8s; }
+  .sahne.sicak { background: #FFD9B8; } .sahne.serin { background: #D8F6E4; }
+  .ust-serit { flex: none; display: flex; gap: 8px; align-items: center; padding: 8px 12px; flex-wrap: wrap; }
+  .gosterge { background: #fff; border: 3px solid var(--murekkep); border-radius: 16px; padding: 4px 12px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .gosterge b { font-family: 'Baloo 2', sans-serif; font-size: 20px; }
+  .gosterge.kotu b { color: var(--ates); } .gosterge.iyi b { color: #1F8A52; }
+  .termo-buyuk { width: 54px; height: 56px; flex: none; }
+  .gorev-dugme { margin-left: auto; }
+  .tuval-alan { position: relative; flex: 1; min-height: 0; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  .gorevler { position: absolute; right: 12px; top: 6px; background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; padding: 10px 14px; width: 250px; box-shadow: 0 5px 0 var(--murekkep); z-index: 5; }
+  .gorevler h3 { font-size: 20px; margin-bottom: 4px; }
+  .gorevler ul { list-style: none; margin: 0; padding: 0; font-weight: 700; font-size: 15px; }
+  .gorevler li { display: flex; gap: 8px; align-items: flex-start; margin: 5px 0; }
+  .gorevler li::before { content: ''; flex: none; width: 18px; height: 18px; border: 2.5px solid var(--murekkep); border-radius: 6px; margin-top: 1px; background: #fff; }
+  .gorevler li.tamam { color: #1F8A52; } .gorevler li.tamam::before { background: var(--yaprak); box-shadow: inset 0 0 0 3px #fff; }
+  .araclar { flex: none; display: flex; gap: 8px; padding: 8px 10px 10px; overflow-x: auto; background: #fff; border-top: 3px solid var(--murekkep); }
+  .arac { flex: none; display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 84px; padding: 4px 8px; border: 3px solid var(--murekkep); border-radius: 16px; background: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 3px 0 var(--murekkep); }
+  .arac .emo { font-size: 26px; line-height: 1.2; }
+  .arac small { font-size: 11.5px; color: var(--soluk); white-space: nowrap; }
+  .arac.secili { background: var(--gunes); transform: translateY(2px); box-shadow: 0 1px 0 var(--murekkep); }
+  .arac.dondur, .arac.bitir { background: var(--gok-acik); }
+  .arac.bitir { background: var(--yaprak-acik); }
+  .gorev-dugme { display: none; }
+  .ipucu { bottom: 104px; }
+  @media (max-width: 700px) {
+    .gorevler { display: none; top: 4px; right: 6px; left: 6px; width: auto; }
+    .gorevler.acik { display: block; }
+    .gorev-dugme { display: inline-block; padding: 4px 12px; font-size: 15px; }
+    .gosterge { padding: 2px 8px; font-size: 13px; } .gosterge b { font-size: 16px; }
+    .termo-buyuk { width: 40px; height: 42px; }
+    .ust-serit { gap: 5px; padding: 6px 8px; }
+    .arac { min-width: 70px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<header class="oyun-ust">
+  <a class="geri" href="index.html">← Oyunlar</a>
+  <h1><span class="termo" data-termo="mutlu"></span>İklims 3D</h1>
+  <div class="bilgi"><button class="ses-dugme" aria-label="Sesi aç/kapat"></button></div>
+</header>
+<main class="sahne" id="sahne">
+  <div class="ust-serit">
+    <span class="termo-buyuk" id="termo"></span>
+    <span class="gosterge" id="g-enerji">⚡ Elektrik <b>0</b></span>
+    <span class="gosterge" id="g-co2">💨 CO₂ <b>0</b></span>
+    <span class="gosterge" id="g-mutlu">😊 Mutluluk <b>0</b></span>
+    <button class="dugme ikinci gorev-dugme" id="gorev-dugme">Görevler 0/4</button>
+  </div>
+  <div class="tuval-alan">
+    <canvas id="tuval"></canvas>
+    <div class="gorevler" id="gorevler"><h3>Görevler</h3><ul id="gorev-liste"></ul></div>
+  </div>
+  <div class="araclar" id="araclar"></div>
+</main>
+
+<script src="../ortak.js"></script>
+<script src="oyun.js"></script>
+<script>
+/* Yapılar. Sayılar oyun için basitleştirilmiş puanlardır, gerçek ölçüm değildir. */
+const YAPI = {
+  ev:      { ad: 'Ev',        emo: '🏠', enerji: -2, co2: 1,  mutlu: 1, not: 'Her ev elektrik ister. Arabası da var: CO₂ +1' },
+  komur:   { ad: 'Kömür',     emo: '🏭', enerji: 10, co2: 8,  mutlu: -2, not: 'Kömür santrali çok elektrik verir ama havaya çok CO₂ salar.' },
+  gunes:   { ad: 'Güneş',     emo: '☀️', enerji: 3,  co2: 0,  mutlu: 0, not: 'Güneş paneli temiz elektrik üretir.' },
+  ruzgar:  { ad: 'Rüzgâr',    emo: '🌀', enerji: 4,  co2: 0,  mutlu: 0, not: 'Rüzgâr türbini temiz elektrik üretir.' },
+  agac:    { ad: 'Ağaç',      emo: '🌳', enerji: 0,  co2: -1, mutlu: 1, not: 'Ağaçlar CO₂ tutar, gölge yapar, kuşlara ev olur.' },
+  otobus:  { ad: 'Otobüs',    emo: '🚌', enerji: 0,  co2: -3, mutlu: 1, not: 'Otobüs durağı olunca insanlar daha az araba kullanır.' },
+};
+const ARACLAR = ['ev', 'gunes', 'ruzgar', 'agac', 'otobus', 'komur', 'yik'];
+const N = 7;
+const tuval = document.getElementById('tuval'), c = tuval.getContext('2d');
+let W, H, TW, TH, ox, oy, harita, secili = 'ev', yon = 0, uzerinde = null, ilkler, bitti, dumanlar = [], toz = [];
+
+function boyutla() {
+  const r = tuval.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+  W = r.width; H = r.height; tuval.width = W * d; tuval.height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+  TW = Math.min(120, (W - 24) / N, (H - 20) / (N * 0.5 + 2.6));
+  TH = TW / 2;
+  ox = W / 2; oy = Math.max(10, (H - N * TH - 2.6 * TH) / 2) + 2.2 * TH;
+  if (W > 700) ox = Math.min(W / 2, (W - 270) / 2 + 10); // görev paneline yer aç
+}
+window.addEventListener('resize', boyutla);
+
+/* Döndürme: ızgara (i,j) → ekrandaki sıra (a,b) */
+const dondur = (i, j) => [[i, j], [N - 1 - j, i], [N - 1 - i, N - 1 - j], [j, N - 1 - i]][yon];
+const geriDondur = (a, b) => [[a, b], [b, N - 1 - a], [N - 1 - a, N - 1 - b], [N - 1 - b, a]][yon];
+const merkez = (a, b) => [ox + (a - b) * TW / 2, oy + (a + b) * TH / 2 + TH / 2];
+
+function kur() {
+  harita = Array.from({ length: N }, () => Array(N).fill(null));
+  const bas = { '2,2': 'ev', '2,3': 'ev', '3,2': 'ev', '5,5': 'komur', '1,4': 'agac', '4,1': 'agac' };
+  for (const k in bas) { const [i, j] = k.split(',').map(Number); harita[i][j] = bas[k]; }
+  ilkler = {}; bitti = false; dumanlar = []; toz = [];
+  hesapla();
+}
+
+function say() { const s = {}; harita.flat().forEach((x) => x && (s[x] = (s[x] || 0) + 1)); return s; }
+let durum = {};
+function hesapla() {
+  const s = say();
+  let uretim = 0, tuketim = 0, co2 = 0, mutlu = 0;
+  for (const k in s) { const y = YAPI[k]; if (y.enerji > 0) uretim += y.enerji * s[k]; else tuketim -= y.enerji * s[k]; co2 += y.co2 * s[k]; mutlu += y.mutlu * s[k]; }
+  co2 = Math.max(0, co2);
+  const enerji = uretim - tuketim;
+  if (enerji < 0) mutlu -= 3;
+  durum = { s, enerji, co2, mutlu, ev: s.ev || 0, termo: co2 <= 4 ? 'serin' : co2 <= 8 ? 'mutlu' : 'sicak' };
+
+  const g = (id, deger, iyi, kotu) => { const el = document.getElementById(id); el.querySelector('b').textContent = deger; el.className = 'gosterge' + (kotu ? ' kotu' : iyi ? ' iyi' : ''); };
+  g('g-enerji', (enerji > 0 ? '+' : '') + enerji, enerji >= 0, enerji < 0);
+  g('g-co2', co2, co2 <= 4, co2 > 8);
+  g('g-mutlu', mutlu, mutlu > 5, mutlu < 0);
+  document.getElementById('termo').innerHTML = termoSVG(durum.termo);
+  document.getElementById('sahne').className = 'sahne ' + (durum.termo === 'mutlu' ? '' : durum.termo);
+  gorevleriYaz();
+}
+
+const GOREVLER = [
+  { ad: 'Mahallede 6 ev olsun', kosul: (d) => d.ev >= 6 },
+  { ad: 'Bütün evlerde elektrik olsun', kosul: (d) => d.ev >= 6 && d.enerji >= 0 },
+  { ad: 'Kömür santralini kapat', kosul: (d) => !d.s.komur },
+  { ad: 'Termo serin kalsın (CO₂ 4 ya da daha az)', kosul: (d) => d.ev >= 6 && d.enerji >= 0 && d.co2 <= 4 },
+];
+let oncekiTamam = 0;
+function gorevleriYaz() {
+  let tamam = 0;
+  document.getElementById('gorev-liste').innerHTML = GOREVLER.map((g) => { const ok = g.kosul(durum); tamam += ok; return `<li class="${ok ? 'tamam' : ''}">${g.ad}</li>`; }).join('');
+  document.getElementById('gorev-dugme').textContent = `Görevler ${tamam}/${GOREVLER.length}`;
+  if (tamam > oncekiTamam) Oyun.ses.dogru();
+  oncekiTamam = tamam;
+  if (tamam === GOREVLER.length && !bitti) { bitti = true; setTimeout(() => bitir(), 900); }
+  return tamam;
+}
+
+/* ARAÇ ÇUBUĞU */
+function araclariYaz() {
+  document.getElementById('araclar').innerHTML = ARACLAR.map((k) => {
+    if (k === 'yik') return `<button class="arac ${secili === k ? 'secili' : ''}" data-k="yik"><span class="emo">🚜</span>Kaldır<small>boşalt</small></button>`;
+    const y = YAPI[k], e = [];
+    if (y.enerji) e.push(`⚡${y.enerji > 0 ? '+' : ''}${y.enerji}`);
+    if (y.co2) e.push(`💨${y.co2 > 0 ? '+' : ''}${y.co2}`);
+    return `<button class="arac ${secili === k ? 'secili' : ''}" data-k="${k}"><span class="emo">${y.emo}</span>${y.ad}<small>${e.join(' ') || '😊+1'}</small></button>`;
+  }).join('') + `<button class="arac dondur" data-k="dondur"><span class="emo">🔄</span>Döndür<small>açıyı değiştir</small></button>
+    <button class="arac bitir" data-k="bitir"><span class="emo">🏁</span>Bitir<small>sonucu gör</small></button>`;
+  document.querySelectorAll('.arac').forEach((b) => (b.onclick = () => {
+    Oyun.ses.tik();
+    if (b.dataset.k === 'dondur') { yon = (yon + 1) % 4; return; }
+    if (b.dataset.k === 'bitir') return bitir();
+    secili = b.dataset.k; araclariYaz();
+  }));
+}
+
+/* TIKLAMA: hangi kare? */
+function kareBul(e) {
+  const r = tuval.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const a = (mx - ox) / (TW / 2), b = (my - oy) / (TH / 2);
+  const ra = Math.floor((a + b) / 2), rb = Math.floor((b - a) / 2);
+  if (ra < 0 || rb < 0 || ra >= N || rb >= N) return null;
+  return geriDondur(ra, rb);
+}
+tuval.addEventListener('pointermove', (e) => (uzerinde = kareBul(e)));
+tuval.addEventListener('pointerleave', () => (uzerinde = null));
+tuval.addEventListener('pointerdown', (e) => {
+  const k = kareBul(e); if (!k || bitti) return;
+  const [i, j] = k, var_ = harita[i][j];
+  if (secili === 'yik') {
+    if (!var_) return;
+    harita[i][j] = null; Oyun.ses.hafif(); tozCik(i, j);
+  } else {
+    if (var_ === secili) return;
+    if (var_ && !ilkler.degistir) { ilkler.degistir = 1; Oyun.ipucu('Eskisini kaldırıp yenisini koydun.', 'mutlu'); }
+    harita[i][j] = secili; Oyun.ses.topla(); tozCik(i, j);
+    if (!ilkler[secili]) { ilkler[secili] = 1; Oyun.ipucu(YAPI[secili].not, secili === 'komur' ? 'sicak' : 'serin', 3200); }
+  }
+  hesapla();
+  if (durum.enerji < 0 && !ilkler.karanlik) { ilkler.karanlik = 1; setTimeout(() => Oyun.ipucu('Elektrik yetmiyor, bazı evler karanlıkta! Enerji santrali ekle.', 'sicak', 3600), 1200); }
+});
+
+function tozCik(i, j) { const [a, b] = dondur(i, j), [x, y] = merkez(a, b); for (let n = 0; n < 8; n++) toz.push({ x, y, vx: (Math.random() - 0.5) * 80, vy: -Math.random() * 60, t: 0 }); }
+
+/* ÇİZİM YARDIMCILARI */
+function cokgen(noktalar, dolgu, kalin = 2.2) {
+  c.beginPath(); noktalar.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath();
+  c.fillStyle = dolgu; c.fill(); c.strokeStyle = '#23264A'; c.lineWidth = kalin; c.lineJoin = 'round'; c.stroke();
+}
+/* x,y: kare merkezi. g: genişlik (0–1), h: yükseklik (px), renkler [üst, sol, sağ] */
+function kutu(x, y, g, h, [ust, sol, sag], dx = 0, dy = 0) {
+  x += dx; y += dy;
+  const w = TW / 2 * g, t = TH / 2 * g;
+  cokgen([[x - w, y], [x, y + t], [x, y + t - h], [x - w, y - h]], sol);
+  cokgen([[x, y + t], [x + w, y], [x + w, y - h], [x, y + t - h]], sag);
+  cokgen([[x, y - t - h], [x + w, y - h], [x, y + t - h], [x - w, y - h]], ust);
+  return { w, t };
+}
+
+function ciz(zaman) {
+  c.clearRect(0, 0, W, H);
+  // zemin bloğu
+  const [lx, ly] = merkez(0, N - 1), [rx, ry] = merkez(N - 1, 0), [bx, by] = merkez(N - 1, N - 1), [tx, ty] = merkez(0, 0);
+  const kal = TH * 0.5;
+  cokgen([[lx - TW / 2, ly], [bx, by + TH / 2], [bx, by + TH / 2 + kal], [lx - TW / 2, ly + kal]], '#8B5E3C', 3);
+  cokgen([[bx, by + TH / 2], [rx + TW / 2, ry], [rx + TW / 2, ry + kal], [bx, by + TH / 2 + kal]], '#6E4A2E', 3);
+  const cimen = durum.termo === 'sicak' ? ['#A9C46A', '#9DBA5E'] : ['#7BCB72', '#6CC46A'];
+  // kareler
+  const sira = [];
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const [a, b] = dondur(i, j); sira.push({ i, j, a, b }); }
+  sira.sort((p, q) => p.a + p.b - (q.a + q.b) || p.a - q.a);
+  for (const { i, j, a, b } of sira) {
+    const [x, y] = merkez(a, b);
+    const ust = uzerinde && uzerinde[0] === i && uzerinde[1] === j;
+    cokgen([[x, y - TH / 2], [x + TW / 2, y], [x, y + TH / 2], [x - TW / 2, y]], ust ? '#FFE58A' : cimen[(i + j) % 2], 1.5);
+  }
+  for (const { i, j, a, b } of sira) { const k = harita[i][j]; if (k) yapiCiz(k, ...merkez(a, b), zaman, i, j); }
+
+  // duman ve toz parçacıkları
+  dumanlar = dumanlar.filter((d) => d.t < 3);
+  for (const d of dumanlar) { d.t += 1 / 60; d.y -= 0.5; d.x += 0.25; c.fillStyle = `rgba(90,90,100,${0.5 * (1 - d.t / 3)})`; c.beginPath(); c.arc(d.x, d.y, 5 + d.t * 6, 0, 7); c.fill(); }
+  toz = toz.filter((p) => p.t < 0.6);
+  for (const p of toz) { p.t += 1 / 60; p.x += p.vx / 60; p.y += p.vy / 60; p.vy += 3; c.fillStyle = `rgba(255,255,255,${1 - p.t / 0.6})`; c.beginPath(); c.arc(p.x, p.y, 4, 0, 7); c.fill(); }
+}
+
+function yapiCiz(k, x, y, zaman, i, j) {
+  const isik = durum.enerji >= 0;
+  if (k === 'ev') {
+    const h = TH * 0.8, { w, t } = kutu(x, y, 0.62, h, ['#FFF1B8', '#FFE08A', '#F2C863']);
+    // pencereler
+    c.fillStyle = isik ? '#FFC93C' : '#4A4E6E';
+    cokgen([[x - w * 0.7, y - h * 0.3 + t * 0.3], [x - w * 0.35, y - h * 0.3 + t * 0.65], [x - w * 0.35, y - h * 0.7 + t * 0.65], [x - w * 0.7, y - h * 0.7 + t * 0.3]], isik ? '#FFD54A' : '#4A4E6E', 1.5);
+    cokgen([[x + w * 0.35, y - h * 0.3 + t * 0.65], [x + w * 0.7, y - h * 0.3 + t * 0.3], [x + w * 0.7, y - h * 0.7 + t * 0.3], [x + w * 0.35, y - h * 0.7 + t * 0.65]], isik ? '#FFD54A' : '#4A4E6E', 1.5);
+    // çatı (piramit)
+    const tepe = [x, y - h - TH * 0.75];
+    cokgen([[x - w, y - h], [x, y + t - h], tepe], '#FF6B3D');
+    cokgen([[x, y + t - h], [x + w, y - h], tepe], '#D94F25');
+    if (!isik) { c.font = `800 ${TH * 0.6}px Nunito`; c.textAlign = 'center'; c.fillText('⚡', x, tepe[1] - 4); }
+  } else if (k === 'komur') {
+    kutu(x, y, 0.8, TH * 0.7, ['#9AA0AE', '#7C8291', '#646A7A']);
+    kutu(x, y, 0.22, TH * 1.9, ['#B0B5C0', '#8D93A1', '#737989'], TW * 0.12, -TH * 0.1);
+    if (Math.random() < 0.15) dumanlar.push({ x: x + TW * 0.12, y: y - TH * 2.1, t: 0 });
+  } else if (k === 'gunes') {
+    c.strokeStyle = '#23264A'; c.lineWidth = 2.5;
+    c.beginPath(); c.moveTo(x - TW * 0.1, y); c.lineTo(x - TW * 0.1, y - TH * 0.45); c.moveTo(x + TW * 0.12, y + TH * 0.05); c.lineTo(x + TW * 0.12, y - TH * 0.3); c.stroke();
+    const p = [[x - TW * 0.36, y - TH * 0.5], [x + TW * 0.04, y - TH * 0.95], [x + TW * 0.36, y - TH * 0.45], [x - TW * 0.04, y]];
+    cokgen(p, '#2B4C8C');
+    c.strokeStyle = '#7FB2FF'; c.lineWidth = 1.2; c.beginPath();
+    for (let s = 1; s < 3; s++) { const f = s / 3; c.moveTo(p[0][0] + (p[1][0] - p[0][0]) * f, p[0][1] + (p[1][1] - p[0][1]) * f); c.lineTo(p[3][0] + (p[2][0] - p[3][0]) * f, p[3][1] + (p[2][1] - p[3][1]) * f); }
+    c.moveTo((p[0][0] + p[3][0]) / 2, (p[0][1] + p[3][1]) / 2); c.lineTo((p[1][0] + p[2][0]) / 2, (p[1][1] + p[2][1]) / 2); c.stroke();
+  } else if (k === 'ruzgar') {
+    const tepe = y - TH * 2.6;
+    c.strokeStyle = '#23264A'; c.lineWidth = 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x, tepe); c.stroke();
+    c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.moveTo(x, y - 2); c.lineTo(x, tepe); c.stroke();
+    const aci = zaman / 400 + i + j;
+    for (let n = 0; n < 3; n++) {
+      const a = aci + n * 2.094, uz = TH * 1.15;
+      c.strokeStyle = '#23264A'; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, tepe); c.lineTo(x + Math.cos(a) * uz, tepe + Math.sin(a) * uz); c.stroke();
+      c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(x, tepe); c.lineTo(x + Math.cos(a) * uz, tepe + Math.sin(a) * uz); c.stroke();
+    }
+    c.fillStyle = '#FFC93C'; c.strokeStyle = '#23264A'; c.lineWidth = 2; c.beginPath(); c.arc(x, tepe, 4, 0, 7); c.fill(); c.stroke();
+  } else if (k === 'agac') {
+    const sallan = Math.sin(zaman / 900 + i * 2 + j) * 2;
+    kutu(x, y, 0.14, TH * 0.6, ['#8B5E3C', '#7A4E30', '#5A3820']);
+    const yesil = durum.termo === 'sicak' ? '#7FAF4A' : '#2FB36F';
+    c.fillStyle = yesil; c.strokeStyle = '#23264A'; c.lineWidth = 2.2;
+    [[0, -TH * 1.1, TH * 0.55], [-TH * 0.3, -TH * 0.75, TH * 0.42], [TH * 0.32, -TH * 0.78, TH * 0.4]].forEach(([dx, dy, r]) => { c.beginPath(); c.arc(x + dx + sallan, y + dy, r, 0, 7); c.fill(); c.stroke(); });
+  } else if (k === 'otobus') {
+    kutu(x, y, 0.42, TH * 0.75, ['#4FB6E8', '#DDF3FF', '#BFE6F5'], -TW * 0.16, -TH * 0.08);
+    kutu(x, y, 0.4, TH * 0.55, ['#FFC93C', '#FFB020', '#E89A10'], TW * 0.17, TH * 0.06);
+  }
+}
+
+function dongu(zaman) { ciz(zaman); requestAnimationFrame(dongu); }
+
+async function bitir() {
+  bitti = true;
+  const tamam = GOREVLER.filter((g) => g.kosul(durum)).length;
+  const yildiz = tamam >= 4 ? 3 : tamam >= 3 ? 2 : tamam >= 1 ? 1 : 0;
+  const s = await Oyun.bitir({
+    ad: 'iklims-3d', baslik: tamam >= 4 ? 'Termo serin bir mahallede!' : 'Mahallen hazır!', yildiz, rozetAdi: 'Yeşil Mahalle Mimarı',
+    metin: tamam < 4 ? 'Bazı görevler kaldı. Tekrar dene: temiz enerji, ağaç ve otobüs Termo\'yu serinletir.' : 'Temiz enerjiyle çalışan, ağaçlı, otobüslü bir mahalle kurdun.',
+    ozet: [`✅ ${tamam}/4 görev`, `⚡ ${durum.enerji >= 0 ? '+' : ''}${durum.enerji}`, `💨 CO₂ ${durum.co2}`],
+    gorev: 'Bu hafta yakın bir yere (okul, market, park) araba yerine ailenle yürüyerek, bisikletle ya da otobüsle git.',
+  });
+  if (s === 'tekrar') { kur(); araclariYaz(); }
+  else bitti = false;
+}
+
+document.getElementById('gorev-dugme').onclick = () => document.getElementById('gorevler').classList.toggle('acik');
+
+document.addEventListener('DOMContentLoaded', async () => {
+  boyutla(); kur(); araclariYaz(); requestAnimationFrame(dongu);
+  await Oyun.perde(`<span class="termo" data-termo="sicak"></span><h2>İklims 3D</h2>
+    <p>Bu mahalle elektriğini kömürden alıyor ve Termo terliyor! Mahalleyi yeniden kur.</p>
+    <ol class="nasil"><li>Aşağıdan bir yapı seç, sonra bir kareye dokun.</li>
+    <li>Üstteki ⚡ elektrik, 💨 CO₂ ve 😊 mutluluk değerlerini izle.</li>
+    <li>Dört görevi tamamla, Termo'yu serinlet!</li>
+    <li>🔄 Döndür ile mahalleye başka açıdan bak.</li></ol>`, [{ yazi: 'Kurmaya başla', deger: 1 }]);
+});
+</script>
+</body>
+</html>

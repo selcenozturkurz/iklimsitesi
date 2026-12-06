@@ -1,0 +1,3 @@
+# Taslak sürüm: arama motorlarında görünmesin
+User-agent: *
+Disallow: /

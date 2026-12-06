@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Temel Kavramlar · iklimsitesi (taslak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<style>
+  :root {
+    --yaprak: #2FB36F; --yaprak-koyu: #1E8A52; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D;
+    --murekkep: #23264A; --soluk: #565D80;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: #BFE6F5; }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .taslak-not { background: var(--murekkep); color: #fff; text-align: center; font-size: 13px; padding: 6px; }
+
+  /* Menü (ana sayfayla aynı) */
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  nav a.aktif { background: var(--yaprak); color: #fff; }
+
+  /* Kısa manzara başlık */
+  .manzara { position: relative; height: 330px; overflow: hidden; }
+  .manzara svg.arka { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bulut { animation: suz 40s linear infinite; }
+  @keyframes suz { from { transform: translateX(-200px); } to { transform: translateX(1400px); } }
+  .sahne { position: absolute; left: 0; right: 0; bottom: 34px; max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .yol { font-weight: 800; font-size: 14px; color: var(--murekkep); opacity: .75; margin-bottom: 6px; }
+  .yol a { text-decoration: underline; }
+  .sahne h1 { font-size: clamp(34px, 5vw, 54px); color: #fff; text-shadow: 0 3px 0 rgba(35,38,74,.45); }
+  .sahne p.alt { margin: 6px 0 0; font-weight: 800; color: #fff; font-size: 18px; text-shadow: 0 2px 0 rgba(35,38,74,.35); }
+  .termo-kose { display: flex; align-items: flex-end; gap: 10px; }
+  .termo-kose .termo { width: 110px; height: 114px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-8px); } }
+  .balon { background: #fff; border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 230px; margin-bottom: 64px; box-shadow: 0 4px 0 var(--murekkep); }
+
+  /* İlerleme */
+  .ilerleme { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.45); border-radius: 18px; padding: 12px 16px; margin-bottom: 20px; font-weight: 800; }
+  .cubuk { flex: 1; height: 16px; background: rgba(0,0,0,.18); border-radius: 999px; overflow: hidden; }
+  .cubuk i { display: block; height: 100%; width: 0; background: var(--gunes); border-radius: 999px; transition: width .5s; }
+  .ilerleme .ikon { width: 40px; height: 40px; flex: none; }
+
+  /* Kavram kartları */
+  .katman { padding: 26px 0 40px; background: linear-gradient(#2FB36F, #1E8A52); color: #fff; }
+  .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .kartlar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .kart { position: relative; background: #fff; color: var(--murekkep); border-radius: 22px; overflow: hidden; border: 3px solid var(--murekkep); box-shadow: 0 5px 0 rgba(0,0,0,.25); transition: transform .15s; display: flex; flex-direction: column; text-align: left; padding: 0; }
+  .kart:hover { transform: translateY(-5px); }
+  .kart .resim { aspect-ratio: 1 / .7; display: grid; place-items: center; position: relative; }
+  .kart .resim .ikon { width: 52%; height: 78%; }
+  .kart .resim .termo { width: 56%; height: 86%; }
+  .kart .no { position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 3px solid var(--murekkep); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  .kart .tamam { position: absolute; right: 10px; top: 10px; background: var(--yaprak); color: #fff; border: 3px solid var(--murekkep); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; display: none; }
+  .kart.gorulen .tamam { display: block; }
+  .kart .yazi { padding: 10px 14px 14px; border-top: 3px solid var(--murekkep); flex: 1; }
+  .kart h3 { font-size: 21px; }
+  .kart p { margin: 3px 0 0; font-size: 14.5px; font-weight: 700; color: var(--soluk); }
+  .kart.rozet-kart { background: rgba(255,255,255,.12); color: #fff; border: 3px dashed rgba(255,255,255,.7); box-shadow: none; align-items: center; justify-content: center; text-align: center; padding: 18px; gap: 8px; cursor: default; }
+  .rozet-kart .ikon { width: 90px; height: 90px; filter: grayscale(1) opacity(.6); transition: filter .5s; }
+  .rozet-kart.kazanildi .ikon { filter: none; }
+  .rozet-kart h3 { font-size: 22px; } .rozet-kart p { color: #fff; opacity: .9; }
+
+  /* Bilgi kartı (açılır pencere) */
+  dialog { border: 3px solid var(--murekkep); border-radius: 26px; padding: 0; width: min(920px, 94vw); max-height: 92vh; box-shadow: 0 8px 0 var(--murekkep); color: var(--murekkep); }
+  dialog::backdrop { background: rgba(35,38,74,.55); }
+  .p-ust { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 3px solid var(--murekkep); position: sticky; top: 0; z-index: 2; }
+  .p-ust .ikon, .p-ust .termo { width: 64px; height: 64px; flex: none; }
+  .p-ust small { font-weight: 800; color: var(--soluk); }
+  .p-ust h2 { font-size: 30px; }
+  .kapat { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--murekkep); background: #fff; font-size: 22px; font-weight: 800; flex: none; }
+  .p-govde { padding: 18px 22px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tam { grid-column: 1 / -1; }
+  .sekme-dugmeler { display: flex; gap: 8px; margin-bottom: 10px; }
+  .sekme-dugmeler button { border: 3px solid var(--murekkep); border-radius: 999px; padding: 6px 16px; font-weight: 800; background: #fff; }
+  .sekme-dugmeler button[aria-selected="true"] { background: var(--murekkep); color: #fff; }
+  .sekme-dugmeler button small { font-weight: 700; opacity: .7; }
+  .gorsel { border: 3px dashed #AAB0C4; border-radius: 18px; min-height: 180px; display: grid; place-items: center; text-align: center; color: var(--soluk); font-weight: 800; padding: 14px; background: #F4F6FA; }
+  .gorsel .ikon, .gorsel .termo { width: 110px; height: 110px; display: block; margin: 0 auto 8px; }
+  .kutu { border: 3px solid var(--murekkep); border-radius: 18px; padding: 12px 14px; }
+  .kutu h3 { font-size: 19px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .kutu h3 .ikon { width: 30px; height: 30px; }
+  .sari { background: #FFF1B8; } .yesil { background: #DDF5E7; } .mavi { background: #DDF3FF; }
+  .yer { font-weight: 700; color: var(--soluk); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(35,38,74,.04) 8px 16px); border-radius: 10px; padding: 8px 10px; margin: 4px 0 0; }
+  .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
+  .secenekler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .secenekler button { border: 3px solid var(--murekkep); border-radius: 14px; padding: 8px 14px; background: #fff; font-weight: 800; }
+  .secenekler button.dogru { background: var(--yaprak); color: #fff; }
+  .secenekler button.yanlis { background: #FFE1D6; }
+  .geri-bildirim { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-weight: 800; min-height: 10px; }
+  .geri-bildirim .termo { width: 54px; height: 56px; flex: none; }
+  .ilgili { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 800; }
+  .ilgili a { display: inline-flex; align-items: center; gap: 6px; border: 3px solid var(--murekkep); border-radius: 999px; padding: 5px 12px 5px 6px; background: #fff; }
+  .ilgili a .ikon { width: 26px; height: 26px; }
+  .kaynak { font-size: 13.5px; color: var(--soluk); font-weight: 700; }
+  .p-alt { display: flex; justify-content: space-between; gap: 10px; padding: 0 22px 20px; }
+  .p-alt button { border: 3px solid var(--murekkep); border-radius: 999px; padding: 8px 18px; font-weight: 800; background: var(--gunes); box-shadow: 0 3px 0 var(--murekkep); }
+  .p-alt button:disabled { opacity: .35; cursor: default; }
+
+  footer { background: #1E8A52; color: #DDF5E7; text-align: center; font-weight: 700; padding: 10px 20px 34px; font-size: 14px; }
+
+  @media (max-width: 900px) { .kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    header { position: static; background: #BFE6F5; }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    .logo { color: var(--murekkep); text-shadow: none; }
+    nav { margin-left: 0; }
+    .manzara { height: 250px; }
+    .sahne { bottom: 26px; }
+    .termo-kose .termo { width: 76px; height: 80px; }
+    .balon { display: none; }
+    .kartlar { gap: 12px; }
+    .kart h3 { font-size: 18px; } .kart p { font-size: 13px; }
+    .kart .uzun { display: none; } .kart .tamam { padding: 0 8px; font-size: 16px; }
+    .ilerleme { font-size: 14px; }
+    dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; border: 0; margin: 0; }
+    .p-ust h2 { font-size: 24px; } .p-ust .ikon, .p-ust .termo { width: 48px; height: 48px; }
+    .p-govde { grid-template-columns: 1fr; padding: 14px; }
+    .gorsel { min-height: 130px; }
+    .p-alt { padding: 0 14px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK B · İç sayfa: Temel Kavramlar. Yazılar örnektir, içerik sonra Uraz tarafından yazılacak.</div>
+<header>
+  <div class="ust">
+    <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a><a href="#">Başlamadan Önce</a><a class="aktif" href="temel-kavramlar.html">Temel Kavramlar</a><a href="guncel-veriler.html">Güncel Veriler</a>
+      <a href="#">Challengelar</a><a href="#">Videolar</a><a href="#">Lab</a><a href="#">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="manzara">
+  <svg class="arka" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB6E8"/><stop offset="1" stop-color="#BFE6F5"/></linearGradient></defs>
+    <rect width="1200" height="330" fill="url(#gok)"/>
+    <g transform="translate(1060 90)"><circle r="44" fill="#FFC93C"/><circle r="62" fill="#FFC93C" opacity=".25"/></g>
+    <g class="bulut" fill="#fff" opacity=".9"><ellipse cx="200" cy="90" rx="60" ry="20"/><ellipse cx="230" cy="74" rx="36" ry="24"/></g>
+    <path d="M0 230 C180 190 330 200 470 225 C620 250 760 180 920 195 C1040 205 1120 185 1200 200 V330 H0Z" fill="#8BE0AE"/>
+    <path d="M0 285 C220 245 400 255 580 275 C780 297 980 250 1200 268 V330 H0Z" fill="#2FB36F"/>
+    <g stroke="#23264A" stroke-width="3">
+      <g transform="translate(760 283)"><path d="M0 0 V-26"/><circle cy="-42" r="22" fill="#1E8A52"/></g>
+      <g transform="translate(810 290)"><path d="M0 0 V-18"/><circle cy="-30" r="15" fill="#25A062"/></g>
+    </g>
+  </svg>
+  <div class="sahne">
+    <div>
+      <div class="yol"><a href="index.html">Ana Sayfa</a> › Temel Kavramlar</div>
+      <h1>Temel Kavramlar</h1>
+      <p class="alt">İklim değişikliğini anlamak için 7 anahtar kelime</p>
+    </div>
+    <div class="termo-kose">
+      <div class="balon">Bir karta dokun, birlikte öğrenelim!</div>
+      <span class="termo" data-termo="mutlu"></span>
+    </div>
+  </div>
+</section>
+
+<section class="katman">
+  <div class="ic">
+    <div class="ilerleme"><span class="ikon" data-ikon="rozet"></span><span id="sayac">0 / 7 kavram keşfedildi</span><div class="cubuk"><i id="dolum"></i></div></div>
+    <div class="kartlar" id="kartlar"></div>
+  </div>
+</section>
+<footer>iklimsitesi · Uraz'ın TÜBİTAK 2204-B projesi · <a href="kaynaklar.html" style="color:inherit">Kaynaklar</a></footer>
+
+<dialog id="pencere" aria-labelledby="p-baslik">
+  <div class="p-ust" id="p-ust">
+    <span id="p-resim"></span>
+    <div><small id="p-sira">Kavram 1 / 7</small><h2 id="p-baslik">Başlık</h2></div>
+    <button class="kapat" id="kapat" aria-label="Kapat">✕</button>
+  </div>
+  <div class="p-govde">
+    <div>
+      <div class="sekme-dugmeler" role="tablist">
+        <button role="tab" aria-selected="true" data-sekme="kisa">Kısaca <small>7+</small></button>
+        <button role="tab" aria-selected="false" data-sekme="uzun">Merak edenlere <small>10+</small></button>
+      </div>
+      <div data-panel="kisa"><p class="yer"><b>Uraz yazacak</b> 1–2 cümle. 7 yaşındaki bir çocuk da anlayabilmeli. Zor kelime kullanma; kullanırsan hemen açıkla.</p></div>
+      <div data-panel="uzun" hidden><p class="yer"><b>Uraz yazacak</b> 3–5 cümle. Neden-sonuç ilişkisini anlat: "…olursa …olur". Bir örnek ya da sayı ver, kaynağını aşağıya yaz.</p></div>
+    </div>
+    <div class="gorsel" id="p-gorsel"></div>
+    <div class="kutu sari"><h3><span class="ikon" data-ikon="damla"></span>Biliyor muydun?</h3><p class="yer"><b>Uraz yazacak</b> Şaşırtıcı, kısa bir bilgi. Kaynağı olsun.</p></div>
+    <div class="kutu yesil"><h3><span class="ikon" data-ikon="hedef"></span>Ne yapabilirim?</h3><p class="yer"><b>Uraz yazacak</b> Bir çocuğun evde ya da okulda yapabileceği küçük bir şey.</p></div>
+    <div class="kutu mavi tam">
+      <h3><span class="ikon" data-ikon="ampul"></span>Kendini dene</h3>
+      <p class="yer"><b>Uraz yazacak</b> Bu kavramla ilgili tek bir soru? (Taslakta doğru cevap B.)</p>
+      <div class="secenekler" id="secenekler"><button data-dogru="0">A) Seçenek</button><button data-dogru="1">B) Seçenek</button><button data-dogru="0">C) Seçenek</button></div>
+      <div class="geri-bildirim" id="geri"></div>
+    </div>
+    <div class="tam ilgili">Bununla ilgili:
+      <a href="#"><span class="ikon" data-ikon="video"></span>2 dk video</a>
+      <a href="#"><span class="ikon" data-ikon="lab"></span>Laboratuvar</a>
+      <a href="#"><span class="ikon" data-ikon="oyun"></span>Oyun</a>
+    </div>
+    <div class="tam kaynak">Kaynak: <span class="yer" style="display:inline">Uraz yazacak · APA biçiminde, ör. Kurum (Yıl). Başlık. Adres</span></div>
+  </div>
+  <div class="p-alt"><button id="onceki">← Önceki</button><button id="sonraki">Sonraki →</button></div>
+</dialog>
+
+<script>
+  // Word belgesindeki sıra. "soru" kartta görünen kısa merak sorusu (örnek).
+  const KAVRAMLAR = [
+    { ad: 'İklim Değişikliği', termo: 'sicak', renk: '#FFE1D6', soru: "Dünya'nın ateşi neden yükseliyor?" },
+    { ad: 'Ekoloji', ikon: 'yaprak', renk: '#DDF5E7', soru: 'Canlılar birbirine nasıl bağlı?' },
+    { ad: 'Karbon Ayak İzi', ikon: 'ayakizi', renk: '#F4F6FA', soru: 'Her gün ne kadar iz bırakıyoruz?' },
+    { ad: 'Biyoçeşitlilik', ikon: 'ari', renk: '#FFF1B8', soru: 'Arılar olmasaydı ne olurdu?' },
+    { ad: 'Yenilenebilir Enerji', ikon: 'ruzgar', renk: '#DDF3FF', soru: 'Güneşten ve rüzgârdan elektrik' },
+    { ad: 'Sürdürülebilir Kalkınma', ikon: 'dongu', renk: '#E8F5EE', soru: 'Bugünü yaşarken yarını korumak' },
+    { ad: 'Ekosistem', ikon: 'gol', renk: '#E8F0FF', soru: 'Bir göldeki küçük dünya' },
+  ];
+  const gorulen = new Set();
+  const resim = (k) => (k.termo ? termoSVG(k.termo) : ikonSVG(k.ikon));
+
+  const kap = document.getElementById('kartlar');
+  KAVRAMLAR.forEach((k, i) => {
+    const b = document.createElement('button');
+    b.className = 'kart';
+    b.innerHTML = `<div class="resim" style="background:${k.renk}"><span class="no">${i + 1}</span><span class="tamam">✓<span class="uzun"> Keşfedildi</span></span><span class="${k.termo ? 'termo' : 'ikon'}">${resim(k)}</span></div>
+      <div class="yazi"><h3>${k.ad}</h3><p>${k.soru}</p></div>`;
+    b.onclick = () => ac(i);
+    kap.appendChild(b);
+  });
+  const rozet = document.createElement('div');
+  rozet.className = 'kart rozet-kart';
+  rozet.innerHTML = `<span class="ikon">${ikonSVG('rozet')}</span><h3>Kavram Kâşifi</h3><p>7 kavramın hepsini keşfet, bu rozeti kazan!</p>`;
+  kap.appendChild(rozet);
+
+  const pen = document.getElementById('pencere');
+  let simdiki = 0;
+  function ac(i) {
+    simdiki = i;
+    const k = KAVRAMLAR[i];
+    document.getElementById('p-ust').style.background = k.renk;
+    document.getElementById('p-resim').innerHTML = `<span class="${k.termo ? 'termo' : 'ikon'}" style="display:block">${resim(k)}</span>`;
+    document.getElementById('p-sira').textContent = `Kavram ${i + 1} / ${KAVRAMLAR.length}`;
+    document.getElementById('p-baslik').textContent = k.ad;
+    document.getElementById('p-gorsel').innerHTML = `<div><span class="${k.termo ? 'termo' : 'ikon'}">${resim(k)}</span>Görsel alanı: küçük bir çizim ya da animasyon</div>`;
+    sekmeSec('kisa');
+    document.querySelectorAll('#secenekler button').forEach((x) => (x.className = ''));
+    document.getElementById('geri').innerHTML = '';
+    document.getElementById('onceki').disabled = i === 0;
+    document.getElementById('sonraki').disabled = i === KAVRAMLAR.length - 1;
+    if (!pen.open) pen.showModal();
+    pen.scrollTop = 0;
+    gorulen.add(i);
+    kap.children[i].classList.add('gorulen');
+    const n = gorulen.size;
+    document.getElementById('sayac').textContent = `${n} / ${KAVRAMLAR.length} kavram keşfedildi`;
+    document.getElementById('dolum').style.width = `${(n / KAVRAMLAR.length) * 100}%`;
+    rozet.classList.toggle('kazanildi', n === KAVRAMLAR.length);
+  }
+  function sekmeSec(ad) {
+    document.querySelectorAll('[data-sekme]').forEach((b) => b.setAttribute('aria-selected', b.dataset.sekme === ad));
+    document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== ad));
+  }
+  document.querySelectorAll('[data-sekme]').forEach((b) => (b.onclick = () => sekmeSec(b.dataset.sekme)));
+  document.getElementById('kapat').onclick = () => pen.close();
+  pen.addEventListener('click', (e) => { if (e.target === pen) pen.close(); });
+  document.getElementById('onceki').onclick = () => ac(simdiki - 1);
+  document.getElementById('sonraki').onclick = () => ac(simdiki + 1);
+
+  // Yanlış cevapta ceza yok, ipucu var (Termo oyunundaki ilke)
+  document.querySelectorAll('#secenekler button').forEach((b) => (b.onclick = () => {
+    const geri = document.getElementById('geri');
+    if (b.dataset.dogru === '1') {
+      b.className = 'dogru';
+      geri.innerHTML = `<span class="termo">${termoSVG('serin')}</span>Harika! Termo serinledi.`;
+    } else {
+      b.className = 'yanlis';
+      geri.innerHTML = `<span class="termo">${termoSVG('mutlu')}</span>Bir daha düşün! İpucu: <span class="yer" style="display:inline">Uraz yazacak</span>`;
+    }
+  }));
+</script>
+</body>
+</html>

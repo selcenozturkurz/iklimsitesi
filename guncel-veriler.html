@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Güncel Veriler · iklimsitesi (taslak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<script src="veriler.js"></script>
+<style>
+  :root { --yaprak: #2FB36F; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D; --murekkep: #23264A; --soluk: #565D80; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: #BFE6F5; }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; }
+  .taslak-not { background: var(--murekkep); color: #fff; text-align: center; font-size: 13px; padding: 6px; }
+
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; text-decoration: none; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; text-decoration: none; }
+  nav a.aktif { background: var(--yaprak); color: #fff; }
+
+  .manzara { position: relative; height: 330px; overflow: hidden; }
+  .manzara svg.arka { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sahne { position: absolute; left: 0; right: 0; bottom: 34px; max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .yol { font-weight: 800; font-size: 14px; opacity: .75; margin-bottom: 6px; }
+  .sahne h1 { font-size: clamp(34px, 5vw, 54px); color: #fff; text-shadow: 0 3px 0 rgba(35,38,74,.45); }
+  .sahne p.alt { margin: 6px 0 0; font-weight: 800; color: #fff; font-size: 18px; text-shadow: 0 2px 0 rgba(35,38,74,.35); }
+  .termo-kose { display: flex; align-items: flex-end; gap: 10px; }
+  .termo-kose .termo { width: 110px; height: 114px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-8px); } }
+  .balon { background: #fff; border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 260px; margin-bottom: 64px; box-shadow: 0 4px 0 var(--murekkep); }
+
+  .katman { padding: 28px 0 36px; color: #fff; }
+  .k1 { background: linear-gradient(#2FB36F, #25A062); }
+  .k2 { background: linear-gradient(#25A062, #1E8A52); }
+  .k3 { background: linear-gradient(#8A5A34, #6E4527); }
+  .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .katman > .ic > h2 { font-size: 30px; display: flex; align-items: center; gap: 10px; }
+  .katman > .ic > h2 .ikon { width: 38px; height: 38px; }
+  .katman > .ic > p.alt { margin: 4px 0 16px; font-weight: 700; opacity: .9; }
+
+  .kart { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 22px; box-shadow: 0 5px 0 rgba(0,0,0,.25); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .kart h3 { font-size: 23px; display: flex; align-items: center; gap: 8px; }
+  .kart h3 .ikon { width: 34px; height: 34px; flex: none; }
+  .deger { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 44px; line-height: 1; }
+  .deger small { font-size: 20px; color: var(--soluk); }
+  .aciklama { font-weight: 700; color: var(--soluk); font-size: 15px; margin: 0; }
+  .grafik svg { display: block; width: 100%; height: auto; }
+  .eksen { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: var(--soluk); margin-top: 4px; }
+  .karsilastir { background: #F4F6FA; border-radius: 14px; padding: 8px 12px; font-weight: 700; font-size: 14.5px; }
+  .karsilastir b { font-size: 16px; }
+  .yer { font-weight: 700; color: var(--soluk); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(35,38,74,.05) 8px 16px); border-radius: 10px; padding: 8px 10px; margin: 0; font-size: 14.5px; }
+  .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
+  .kaynak { margin-top: auto; border-top: 2px dashed #D5DCE4; padding-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--soluk); }
+  .kaynak a { font-weight: 800; color: #1F6FB2; }
+
+  /* Bugün kartı */
+  .bugun { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
+  .termometre { width: 132px; height: 250px; }
+  .bugun .sayilar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kutu { border: 3px solid var(--murekkep); border-radius: 18px; padding: 12px 14px; }
+  .kutu .etiket { font-weight: 800; font-size: 14px; color: var(--soluk); }
+  .kutu .deger { font-size: 40px; }
+  .k-bugun { background: #FFE1D6; } .k-normal { background: #DDF3FF; } .k-fark { background: #FFC93C; }
+  .bugun .termo { width: 130px; height: 134px; }
+
+  .ikili { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .cetvel { display: flex; align-items: center; gap: 18px; flex: 1; }
+
+  .haber .ikon { width: 70px; height: 70px; }
+  .haberler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .rozet-cop { align-self: flex-start; background: var(--ates); color: #fff; border-radius: 999px; padding: 3px 12px; font-weight: 800; font-size: 13px; }
+
+  footer { background: #3F2616; color: #F2DCC4; text-align: center; font-weight: 700; padding: 22px 20px 34px; font-size: 14px; }
+  footer a { color: #fff; }
+
+  @media (max-width: 900px) {
+    .ikili, .haberler { grid-template-columns: minmax(0, 1fr); }
+    .bugun { grid-template-columns: auto 1fr; } .bugun .termo { display: none; }
+  }
+  @media (max-width: 600px) {
+    header { position: static; background: #BFE6F5; }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    .logo { color: var(--murekkep); text-shadow: none; }
+    nav { margin-left: 0; }
+    .manzara { height: 250px; } .sahne { bottom: 26px; }
+    .termo-kose .termo { width: 76px; height: 80px; } .balon { display: none; }
+    .bugun { grid-template-columns: minmax(0, 1fr); }
+    .termometre { display: none; }
+    .bugun .sayilar { grid-template-columns: minmax(0, 1fr); }
+    .kutu .deger { font-size: 34px; }
+    .deger { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK B · İç sayfa: Güncel Veriler. Sayılar gerçek ve kaynaklı; "Uraz yazacak" alanları sonra doldurulacak.</div>
+<header>
+  <div class="ust">
+    <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a><a href="#">Başlamadan Önce</a><a href="temel-kavramlar.html">Temel Kavramlar</a><a class="aktif" href="guncel-veriler.html">Güncel Veriler</a>
+      <a href="#">Challengelar</a><a href="#">Videolar</a><a href="#">Lab</a><a href="#">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="manzara">
+  <svg class="arka" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB6E8"/><stop offset="1" stop-color="#FFE9C2"/></linearGradient></defs>
+    <rect width="1200" height="330" fill="url(#gok)"/>
+    <g transform="translate(1060 90)"><circle r="48" fill="#FFB23C"/><circle r="70" fill="#FF9F3C" opacity=".22"/></g>
+    <path d="M0 230 C180 190 330 200 470 225 C620 250 760 180 920 195 C1040 205 1120 185 1200 200 V330 H0Z" fill="#8BE0AE"/>
+    <path d="M0 285 C220 245 400 255 580 275 C780 297 980 250 1200 268 V330 H0Z" fill="#2FB36F"/>
+  </svg>
+  <div class="sahne">
+    <div>
+      <div class="yol"><a href="index.html">Ana Sayfa</a> › Güncel Veriler</div>
+      <h1>Güncel Veriler</h1>
+      <p class="alt">Dünya'nın nabzı: resmî kaynaklardan gerçek sayılar</p>
+    </div>
+    <div class="termo-kose">
+      <div class="balon" id="balon">…</div>
+      <span class="termo" data-termo="sicak"></span>
+    </div>
+  </div>
+</section>
+
+<!-- 1. Bugün -->
+<section class="katman k1">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="gunes"></span>Dünya'nın bugünkü ateşi</h2>
+    <p class="alt">Bütün Dünya'nın ortalama hava sıcaklığı, her gün ölçülüyor</p>
+    <div class="kart">
+      <div class="bugun">
+        <svg class="termometre" id="termometre" viewBox="0 0 132 250" aria-hidden="true"></svg>
+        <div>
+          <div class="sayilar">
+            <div class="kutu k-bugun"><div class="etiket" id="g-tarih">Bugün</div><div class="deger" id="g-sicaklik">–</div></div>
+            <div class="kutu k-normal"><div class="etiket">Bu gün için normal<br><small>(1991–2020 ortalaması)</small></div><div class="deger" id="g-normal">–</div></div>
+            <div class="kutu k-fark"><div class="etiket">Fark</div><div class="deger" id="g-fark">–</div></div>
+          </div>
+          <p class="yer" style="margin-top:12px"><b>Uraz yazacak</b> Bu ne demek? 1 derece az gibi görünüyor ama bütün Dünya için neden çok? (Termo'nun ateşi benzetmesi kullanılabilir.)</p>
+        </div>
+        <span class="termo" data-termo="sicak"></span>
+      </div>
+      <div class="kaynak">Kaynak: <a href="https://pulse.climate.copernicus.eu/" target="_blank" rel="noopener">Copernicus İklim Değişikliği Servisi, Climate Pulse</a> (ERA5 günlük küresel ortalama yüzey hava sıcaklığı) · Veri günü: <span id="k-gunluk"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Dört gösterge -->
+<section class="katman k2">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="grafik"></span>Dünya'nın 4 önemli göstergesi</h2>
+    <p class="alt">Uzun yıllar boyunca nasıl değiştiler?</p>
+    <div class="ikili">
+      <div class="kart">
+        <h3><span class="ikon" data-ikon="gunes"></span>Küresel sıcaklık</h3>
+        <div class="deger" id="s-son">–</div>
+        <p class="aciklama" id="s-aciklama"></p>
+        <div class="grafik" id="s-grafik"></div><div class="eksen" id="s-eksen"></div>
+        <div class="karsilastir">Isınma çizgileri: her çizgi bir yıl. <b style="color:#2B6CB0">Mavi</b> serin yıllar, <b style="color:#C0392B">kırmızı</b> sıcak yıllar.</div>
+        <p class="yer"><b>Uraz yazacak</b> Çizgiler neden sağa doğru kızarıyor? 1–2 cümle.</p>
+        <div class="kaynak">Kaynak: <a href="https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/" target="_blank" rel="noopener">NASA, Global Temperature</a> · veri: <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">NASA GISS GISTEMP v4</a> · İndirme: <span class="indirme" data-ad="sicaklik"></span></div>
+      </div>
+
+      <div class="kart">
+        <h3><span class="ikon" data-ikon="ayakizi"></span>Havadaki karbondioksit (CO₂)</h3>
+        <div class="deger" id="c-son">–</div>
+        <p class="aciklama" id="c-aciklama"></p>
+        <div class="grafik" id="c-grafik"></div><div class="eksen" id="c-eksen"></div>
+        <div class="karsilastir" id="c-karsilastir"></div>
+        <p class="yer"><b>Uraz yazacak</b> ppm ne demek? CO₂ arttıkça Dünya neden ısınır? 1–2 cümle.</p>
+        <div class="kaynak">Kaynak: <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener">NOAA Global Monitoring Laboratory</a> ve Scripps Oşinografi Enstitüsü, Mauna Loa Gözlemevi (Hawaii) · İndirme: <span class="indirme" data-ad="co2_aylik"></span></div>
+      </div>
+
+      <div class="kart">
+        <h3><span class="ikon" data-ikon="buz"></span>Kuzey Kutbu'ndaki deniz buzu</h3>
+        <div class="deger" id="b-son">–</div>
+        <p class="aciklama">Her yıl buzun en az olduğu ay olan Eylül'de ölçülen alan</p>
+        <div class="grafik" id="b-grafik"></div><div class="eksen" id="b-eksen"></div>
+        <div class="karsilastir" id="b-karsilastir"></div>
+        <p class="yer"><b>Uraz yazacak</b> Buz eriyince ne olur? (Buzul Dedektifi oyununa bağlantı verilebilir.)</p>
+        <div class="kaynak">Kaynak: <a href="https://nsidc.org/data/g02135" target="_blank" rel="noopener">NSIDC, Sea Ice Index (Sürüm 4)</a> · ayrıca <a href="https://science.nasa.gov/earth/explore/earth-indicators/arctic-sea-ice-minimum-extent/" target="_blank" rel="noopener">NASA</a> · İndirme: <span class="indirme" data-ad="buz"></span></div>
+      </div>
+
+      <div class="kart">
+        <h3><span class="ikon" data-ikon="damla"></span>Deniz seviyesi</h3>
+        <div class="cetvel">
+          <svg id="cetvel" viewBox="0 0 70 170" width="120" height="290" aria-hidden="true"></svg>
+          <div>
+            <div class="deger" id="d-son">–</div>
+            <p class="aciklama" id="d-aciklama"></p>
+          </div>
+        </div>
+        <p class="yer"><b>Uraz yazacak</b> Deniz neden yükseliyor? (İki sebep: eriyen buzullar ve ısınınca genleşen su.) Kıyıdaki şehirler için ne demek?</p>
+        <div class="kaynak">Kaynak: <a href="https://science.nasa.gov/earth/explore/earth-indicators/sea-leve/" target="_blank" rel="noopener">NASA, Sea Level</a> (uydu ölçümleri) · İndirme: <span class="indirme" data-ad="deniz"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Türkiye ve haberler -->
+<section class="katman k3" id="haberler">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="megafon"></span>Türkiye ve dünyadan haberler</h2>
+    <p class="alt">COP zirveleri ve resmî raporlar</p>
+    <div class="haberler">
+      <div class="kart haber">
+        <span class="rozet-cop">TÜRKİYE</span>
+        <h3>Türkiye'de geçen yıl</h3>
+        <p class="yer"><b>Uraz yazacak</b> MGM'nin yıllık iklim değerlendirmesinden: Türkiye'nin 2025 ortalama sıcaklığı, normalden farkı, yağış durumu.</p>
+        <div class="kaynak">Kaynak: <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü</a></div>
+      </div>
+      <div class="kart haber">
+        <span class="rozet-cop">COP31 · ANTALYA</span>
+        <h3>İklim zirvesi Türkiye'de</h3>
+        <p class="yer"><b>Uraz yazacak</b> COP nedir? COP31'de neler konuşuldu, hangi kararlar alındı? (Resmî sitelerden kontrol edilerek.)</p>
+        <div class="kaynak">Kaynak: <a href="https://unfccc.int/" target="_blank" rel="noopener">UNFCCC</a> · <a href="https://iklim.gov.tr/" target="_blank" rel="noopener">T.C. İklim Değişikliği Başkanlığı</a></div>
+      </div>
+      <div class="kart haber">
+        <span class="rozet-cop">RAPOR</span>
+        <h3>İklimin durumu raporu</h3>
+        <p class="yer"><b>Uraz yazacak</b> Dünya Meteoroloji Örgütü'nün COP31 için hazırladığı rapordan çocuklar için 2–3 önemli bilgi.</p>
+        <div class="kaynak">Kaynak: <a href="https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" target="_blank" rel="noopener">WMO, State of the Climate Update for COP31</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>Veriler en son <span id="guncelleme"></span> tarihinde kaynaklardan indirildi. · <a href="kaynaklar.html">Tüm kaynaklar</a><br>iklimsitesi · Uraz'ın TÜBİTAK 2204-B projesi</footer>
+
+<script>
+  const V = window.VERILER;
+  const sayi = (x, b = 2) => x.toLocaleString('tr-TR', { minimumFractionDigits: b, maximumFractionDigits: b });
+  const isaretli = (x, b = 2) => (x > 0 ? '+' : '') + sayi(x, b);
+  const $ = (id) => document.getElementById(id);
+
+  // --- Bugün ---
+  const g = V.gunluk;
+  $('g-tarih').textContent = g.tarih;
+  $('g-sicaklik').innerHTML = `${sayi(g.sicaklik)} <small>°C</small>`;
+  $('g-normal').innerHTML = `${sayi(g.normal)} <small>°C</small>`;
+  $('g-fark').innerHTML = `${isaretli(g.fark)} <small>°C</small>`;
+  $('k-gunluk').textContent = g.tarih;
+  $('balon').textContent = `Dünya ${g.tarih} günü normalden ${sayi(g.fark, 1)} °C daha sıcaktı!`;
+  (function termometre() {
+    const alt = 11.5, ust = 14.5, y = (t) => 190 - ((t - alt) / (ust - alt)) * 170;
+    const yb = y(g.sicaklik), yn = y(g.normal);
+    $('termometre').innerHTML = `
+      <rect x="31" y="12" width="30" height="196" rx="15" fill="#fff" stroke="#23264A" stroke-width="4"/>
+      <rect x="39" y="${yb}" width="14" height="${208 - yb}" rx="7" fill="#FF6B3D"/>
+      <circle cx="46" cy="222" r="22" fill="#FF6B3D" stroke="#23264A" stroke-width="4"/>
+      <line x1="20" x2="72" y1="${yn}" y2="${yn}" stroke="#2B6CB0" stroke-width="4" stroke-dasharray="6 4"/>
+      <text x="74" y="${yn + 4}" font-size="11" font-weight="800" fill="#2B6CB0" font-family="Nunito">normal</text>`;
+  })();
+
+  // --- Grafik yardımcıları ---
+  function seritler(yillar, deg) {
+    const renk = (v) => {
+      const k = [[-0.5, [43, 108, 176]], [0, [244, 246, 250]], [0.6, [255, 107, 61]], [1.3, [192, 57, 43]]];
+      let i = 0; while (i < k.length - 2 && v > k[i + 1][0]) i++;
+      const [a, ra] = k[i], [b, rb] = k[i + 1], t = Math.max(0, Math.min(1, (v - a) / (b - a)));
+      return `rgb(${ra.map((c, j) => Math.round(c + (rb[j] - c) * t)).join(',')})`;
+    };
+    const w = 600 / deg.length;
+    return `<svg viewBox="0 0 600 110" preserveAspectRatio="none" style="border-radius:12px;border:3px solid #23264A">${deg.map((v, i) => `<rect x="${(i * w).toFixed(2)}" y="0" width="${(w + 0.6).toFixed(2)}" height="110" fill="${renk(v)}"><title>${yillar[i]}: ${isaretli(v)} °C</title></rect>`).join('')}</svg>`;
+  }
+  function cizgi(yillar, deg, renk, altSinir) {
+    const W = 600, H = 170, min = altSinir ?? Math.min(...deg), max = Math.max(...deg);
+    const x = (i) => (i / (deg.length - 1)) * W, y = (v) => H - 8 - ((v - min) / (max - min)) * (H - 20);
+    const yol = deg.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+    return `<svg viewBox="0 0 ${W} ${H}"><path d="${yol} L${W} ${H} L0 ${H}Z" fill="${renk}" opacity=".18"/><path d="${yol}" fill="none" stroke="${renk}" stroke-width="5" stroke-linejoin="round"/><circle cx="${x(deg.length - 1)}" cy="${y(deg[deg.length - 1])}" r="8" fill="${renk}" stroke="#23264A" stroke-width="3"/></svg>`;
+  }
+  function cubuk(yillar, deg, renk) {
+    const W = 600, H = 170, max = Math.max(...deg), w = W / deg.length;
+    return `<svg viewBox="0 0 ${W} ${H}">${deg.map((v, i) => { const h = (v / max) * (H - 6); return `<rect x="${(i * w + 1).toFixed(1)}" y="${(H - h).toFixed(1)}" width="${(w - 2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${renk}"><title>${yillar[i]}: ${sayi(v)} milyon km²</title></rect>`; }).join('')}</svg>`;
+  }
+  const eksen = (yillar) => `<span>${yillar[0]}</span><span>${yillar[yillar.length - 1]}</span>`;
+
+  // --- Küresel sıcaklık ---
+  const s = V.sicaklik;
+  $('s-son').innerHTML = `${isaretli(s.son)} <small>°C · ${s.son_yil}</small>`;
+  $('s-aciklama').textContent = `${s.son_yil} yılında Dünya, 1951–1980 ortalamasından ${sayi(s.son)} °C daha sıcaktı. Ölçümlerin başladığı ${s.yillar[0]}'den beri en sıcak yıl: ${s.en_sicak_yil} (${isaretli(s.en_sicak)} °C).`;
+  $('s-grafik').innerHTML = seritler(s.yillar, s.degerler);
+  $('s-eksen').innerHTML = eksen(s.yillar);
+
+  // --- CO2 ---
+  const c = V.co2;
+  $('c-son').innerHTML = `${sayi(c.son)} <small>ppm · ${c.son_ay}</small>`;
+  $('c-aciklama').textContent = `Havadaki her 1 milyon molekülden yaklaşık ${Math.round(c.son)} tanesi CO₂.`;
+  $('c-grafik').innerHTML = cizgi(c.yillar, c.degerler, '#6A7094');
+  $('c-eksen').innerHTML = eksen(c.yillar);
+  $('c-karsilastir').innerHTML = `${c.yillar[0]}: <b>${sayi(c.degerler[0])} ppm</b> → ${c.yillar[c.yillar.length - 1]}: <b>${sayi(c.degerler[c.degerler.length - 1])} ppm</b> (yıllık ortalamalar)`;
+
+  // --- Deniz buzu ---
+  const b = V.buz, bIlk = b.degerler[0], bSon = b.degerler[b.degerler.length - 1];
+  $('b-son').innerHTML = `${sayi(bSon)} <small>milyon km² · Eylül ${b.yillar[b.yillar.length - 1]}</small>`;
+  $('b-grafik').innerHTML = cubuk(b.yillar, b.degerler, '#4FB6E8');
+  $('b-eksen').innerHTML = eksen(b.yillar);
+  const TURKIYE = 0.783562; // Türkiye'nin yüzölçümü, milyon km²
+  $('b-karsilastir').innerHTML = `${b.yillar[0]}: <b>${sayi(bIlk)}</b> → ${b.yillar[b.yillar.length - 1]}: <b>${sayi(bSon)} milyon km²</b>. Aradaki fark yaklaşık <b>${sayi((bIlk - bSon) / TURKIYE, 1)} Türkiye</b> büyüklüğünde.<br><small>Hesap: (${sayi(bIlk)} − ${sayi(bSon)}) ÷ 0,78 milyon km² (Türkiye'nin yüzölçümü)</small>`;
+
+  // --- Deniz seviyesi ---
+  const d = V.deniz;
+  $('d-son').innerHTML = `${sayi(d.son, 1)} <small>mm · ${d.tarih}</small>`;
+  $('d-aciklama').textContent = `Uydularla ölçülen küresel ortalama deniz seviyesi değişimi (± ${sayi(d.hata, 1)} mm). Yaklaşık ${sayi(d.son / 10, 1)} cm.`;
+  (function cetvel() {
+    const H = 150, cm = 15, sv = 160 - (d.son / 10 / cm) * H;
+    let ciz = '';
+    for (let i = 0; i <= cm; i++) { const y = 160 - (i / cm) * H; ciz += `<line x1="${i % 5 ? 50 : 42}" x2="62" y1="${y}" y2="${y}" stroke="#23264A" stroke-width="2"/>${i % 5 ? '' : `<text x="4" y="${y + 4}" font-size="11" font-weight="800" fill="#565D80" font-family="Nunito">${i} cm</text>`}`; }
+    $('cetvel').innerHTML = `<rect x="40" y="6" width="24" height="158" rx="4" fill="#FFF1B8" stroke="#23264A" stroke-width="3"/><rect x="42" y="${sv}" width="20" height="${162 - sv}" fill="#4FB6E8" opacity=".85"/>${ciz}`;
+  })();
+
+  // --- İndirme tarihleri ---
+  document.querySelectorAll('.indirme').forEach((el) => (el.textContent = V.indirme_tarihleri[el.dataset.ad] || V.guncelleme));
+  $('guncelleme').textContent = V.guncelleme;
+</script>
+</body>
+</html>

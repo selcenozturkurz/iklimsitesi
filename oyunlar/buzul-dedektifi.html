@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buzul Dedektifi · iklimsitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oyun.css">
+<style>
+  /* İLK SÜRÜM: oyun fikri ve kodu Claude'un örneği. Uraz oynayıp değiştirecek. */
+  .sahne { background: linear-gradient(#DDF3FF, #F4FBFF 60%, #fff); overflow: auto; }
+  .masa { max-width: 860px; margin: 0 auto; padding: 18px 14px 110px; text-align: center; }
+  .soru { font-family: 'Baloo 2', sans-serif; font-size: 28px; margin: 4px 0 2px; }
+  .alt-soru { font-weight: 700; color: var(--soluk); margin: 0 0 14px; }
+  .fotolar { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 620px; margin: 0 auto; }
+  .fotolar.dort { max-width: 440px; gap: 14px; }
+  .foto { background: #fff; border: 3px solid var(--murekkep); border-radius: 10px; padding: 10px 10px 6px; box-shadow: 0 5px 0 var(--murekkep); position: relative; transition: transform .15s; }
+  .foto:nth-child(odd) { transform: rotate(-1.5deg); } .foto:nth-child(even) { transform: rotate(1.2deg); }
+  .foto:hover { transform: rotate(0) translateY(-3px); }
+  .foto svg { width: 100%; height: auto; display: block; border-radius: 6px; }
+  .foto .etiket { font-family: 'Baloo 2', sans-serif; font-size: 22px; margin-top: 4px; }
+  .foto .deger { font-weight: 800; font-size: 14px; color: var(--soluk); min-height: 20px; }
+  .foto .bant { position: absolute; top: -12px; left: 50%; width: 70px; height: 22px; margin-left: -35px; background: rgba(255,201,60,.8); border: 2px solid var(--murekkep); transform: rotate(-3deg); }
+  .foto .sira-no { position: absolute; top: 6px; right: 6px; width: 40px; height: 40px; border-radius: 50%; background: var(--gunes); border: 3px solid var(--murekkep); font: 800 22px 'Baloo 2', sans-serif; display: grid; place-items: center; }
+  .foto.dogru { border-color: var(--yaprak); box-shadow: 0 5px 0 var(--yaprak); }
+  .foto.salla { animation: salla .35s; }
+  @keyframes salla { 25% { transform: translateX(-7px); } 75% { transform: translateX(7px); } }
+  .sonuc { margin: 18px auto 0; max-width: 620px; }
+
+  /* Şüpheliler */
+  .supheliler { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; max-width: 720px; margin: 0 auto; }
+  .suphe { background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; box-shadow: 0 5px 0 var(--murekkep); padding: 12px 10px; font-weight: 800; font-size: 16px; }
+  .suphe .simge { font-size: 46px; display: block; line-height: 1.1; }
+  .suphe.secili { background: var(--ates-acik); }
+  .suphe.masum { opacity: .45; text-decoration: line-through; }
+  .suphe .damga { display: none; margin-top: 6px; font-family: 'Baloo 2', sans-serif; color: var(--ates); border: 2.5px solid var(--ates); border-radius: 8px; padding: 0 6px; transform: rotate(-6deg); }
+  .suphe.secili .damga { display: inline-block; }
+
+  /* Grafik */
+  .grafik { background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; padding: 10px; margin-top: 14px; }
+  .grafik svg { width: 100%; height: auto; display: block; }
+  .kaynak { font-size: 13px; color: var(--soluk); font-weight: 700; margin-top: 6px; }
+  .kanit { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 10px 0; }
+  .kanit div { background: #fff; border: 3px solid var(--murekkep); border-radius: 16px; padding: 8px 14px; font-weight: 800; }
+  .kanit b { display: block; font-family: 'Baloo 2', sans-serif; font-size: 26px; color: var(--ates); }
+  @media (max-width: 600px) {
+    .soru { font-size: 22px; }
+    .fotolar { gap: 12px; } .foto { padding: 6px 6px 4px; } .foto .etiket { font-size: 18px; }
+    .foto .sira-no { width: 32px; height: 32px; font-size: 18px; }
+    .suphe { font-size: 14px; } .suphe .simge { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+<header class="oyun-ust">
+  <a class="geri" href="index.html">← Oyunlar</a>
+  <h1><span class="termo" data-termo="serin"></span>Buzul Dedektifi</h1>
+  <div class="bilgi"><span class="rozetcik" id="vaka-no">Vaka 1/3</span><span class="rozetcik" id="ipucu-say">🔍 0</span><button class="ses-dugme" aria-label="Sesi aç/kapat"></button></div>
+</header>
+<main class="sahne"><div class="masa" id="masa"></div></main>
+
+<script src="../ortak.js"></script>
+<script src="../veriler.js"></script>
+<script src="oyun.js"></script>
+<script>
+/* Veri: NSIDC Sea Ice Index v4, Kuzey Kutbu, Eylül ortalaması (milyon km²). veriler.js içinden okunur. */
+const BUZ = {};
+VERILER.buz.yillar.forEach((y, i) => (BUZ[y] = VERILER.buz.degerler[i]));
+const EN_COK = Math.max(...VERILER.buz.degerler);
+const TURKIYE = 0.783562; // Türkiye'nin yüzölçümü, milyon km²
+const sayi = (x, k = 2) => x.toLocaleString('tr-TR', { maximumFractionDigits: k });
+const masa = document.getElementById('masa');
+let hata = 0, bulunan = 0;
+
+/* Uydu fotoğrafı gibi görünen kutup haritası. Beyaz alan gerçek buz miktarıyla orantılı. */
+function harita(yil) {
+  const r = 72 * Math.sqrt(BUZ[yil] / EN_COK);
+  let tohum = yil * 9301;
+  const rast = () => ((tohum = (tohum * 9301 + 49297) % 233280) / 233280);
+  const n = 26, nokta = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const k = r * (1 + 0.1 * Math.sin(3 * a + yil) + 0.06 * Math.sin(7 * a + yil * 2) + (rast() - 0.5) * 0.12);
+    nokta.push([100 + Math.cos(a) * k * 1.05, 100 + Math.sin(a) * k * 0.95]);
+  }
+  const orta = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  let d = `M${orta(nokta[n - 1], nokta[0]).join(' ')}`;
+  nokta.forEach((p, i) => { const m = orta(p, nokta[(i + 1) % n]); d += ` Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; });
+  const id = 'k' + yil + Math.floor(Math.random() * 1e6);
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="Kuzey Kutbu uydu görüntüsü">
+    <defs><clipPath id="${id}"><rect width="200" height="200" rx="8"/></clipPath></defs>
+    <g clip-path="url(#${id})">
+      <rect width="200" height="200" fill="#1F5F8B"/>
+      <path d="${d}" fill="#fff" stroke="#BFE6F5" stroke-width="3"/>
+      <g fill="#7BBF6A" stroke="#23264A" stroke-width="2.5">
+        <path d="M-5 -5 H70 Q60 25 30 30 Q10 40 -5 60 Z"/>
+        <path d="M150 -5 H205 V70 Q180 60 172 35 Q160 20 150 -5 Z"/>
+        <path d="M205 140 V205 H120 Q130 180 160 172 Q185 160 205 140 Z"/>
+        <path d="M-5 150 Q25 150 40 175 Q48 195 60 205 H-5 Z"/>
+      </g>
+      <circle cx="100" cy="100" r="4" fill="#FF6B3D" stroke="#23264A" stroke-width="2"/>
+    </g></svg>`;
+}
+
+function foto(yil, gizli = true) {
+  return `<button class="foto" data-yil="${yil}"><span class="bant"></span>${harita(yil)}
+    <div class="etiket">${gizli ? 'Yıl: ????' : yil}</div><div class="deger">${gizli ? '' : sayi(BUZ[yil]) + ' milyon km²'}</div></button>`;
+}
+function ac(el) {
+  const y = +el.dataset.yil;
+  el.querySelector('.etiket').textContent = y;
+  el.querySelector('.deger').textContent = sayi(BUZ[y]) + ' milyon km² buz';
+}
+function ipucuEkle() { bulunan++; document.getElementById('ipucu-say').textContent = '🔍 ' + bulunan; }
+function yanlis(el, metin) { hata++; Oyun.ses.hafif(); el.classList.remove('salla'); void el.offsetWidth; el.classList.add('salla'); Oyun.ipucu(metin, 'mutlu', 3200); }
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/* VAKA 1: Hangisi daha eski fotoğraf? (3 tur) */
+async function vaka1() {
+  document.getElementById('vaka-no').textContent = 'Vaka 1/3';
+  const turlar = [[1980, 2012], [1986, 2020], [1996, 2016]].filter(([e, y]) => BUZ[e] > BUZ[y]);
+  for (let t = 0; t < turlar.length; t++) {
+    const [eski, yeni] = turlar[t];
+    const cift = Oyun.karistir([eski, yeni]);
+    masa.innerHTML = `<p class="soru">Hangi fotoğraf daha eski?</p>
+      <p class="alt-soru">Fotoğraf ${t + 1}/${turlar.length} · Fotoğrafların yılı silinmiş! Eylül ayında çekilmişler.</p>
+      <div class="fotolar">${cift.map((y) => foto(y)).join('')}</div><div class="sonuc"></div>`;
+    await new Promise((coz) => {
+      masa.querySelectorAll('.foto').forEach((el) => (el.onclick = () => {
+        if (+el.dataset.yil !== eski) return yanlis(el, 'İpucu: Beyaz alan buz. Eskiden daha çok buz vardı.');
+        Oyun.ses.dogru(); ipucuEkle(); Oyun.ipucuKapat();
+        masa.querySelectorAll('.foto').forEach((f) => { ac(f); f.onclick = null; });
+        el.classList.add('dogru');
+        const fark = BUZ[eski] - BUZ[yeni];
+        masa.querySelector('.sonuc').innerHTML = `<div class="bilgi-kart"><span class="resim termo">${termoSVG('serin')}</span>
+          <span><b>Doğru, dedektif!</b>${eski} ile ${yeni} arasında ${sayi(fark)} milyon km² buz kayboldu. Bu yaklaşık <b style="display:inline;font-size:inherit">${sayi(fark / TURKIYE, 1)} Türkiye</b> büyüklüğünde.</span></div>
+          <button class="dugme" id="devam">Devam</button>`;
+        document.getElementById('devam').onclick = () => { Oyun.ses.tik(); coz(); };
+      }));
+    });
+  }
+}
+
+/* VAKA 2: Dört fotoğrafı eskiden yeniye sırala */
+async function vaka2() {
+  document.getElementById('vaka-no').textContent = 'Vaka 2/3';
+  const yillar = [1980, 1995, 2007, 2012].filter((y) => BUZ[y]);
+  const dogruSira = [...yillar].sort((a, b) => BUZ[b] - BUZ[a]); // en çok buzdan en aza
+  masa.innerHTML = `<p class="soru">Fotoğrafları sırala</p>
+    <p class="alt-soru">En çok buzlu olandan en az buzlu olana doğru dokun: 1, 2, 3, 4</p>
+    <div class="fotolar dort">${Oyun.karistir(yillar).map((y) => foto(y)).join('')}</div><div class="sonuc"></div>`;
+  let sira = 0;
+  await new Promise((coz) => {
+    masa.querySelectorAll('.foto').forEach((el) => (el.onclick = () => {
+      if (el.querySelector('.sira-no')) return;
+      if (+el.dataset.yil !== dogruSira[sira]) return yanlis(el, 'Kalan fotoğraflardan en çok beyaz olanı bul.');
+      Oyun.ses.topla();
+      el.insertAdjacentHTML('beforeend', `<span class="sira-no">${++sira}</span>`);
+      ac(el); el.classList.add('dogru');
+      if (sira === dogruSira.length) { ipucuEkle(); Oyun.ipucuKapat(); Oyun.ses.dogru(); grafikGoster(coz); }
+    }));
+  });
+}
+
+/* Gerçek verinin tamamı: 1979'dan bugüne her Eylül */
+function grafikGoster(coz) {
+  const y = VERILER.buz.yillar, v = VERILER.buz.degerler, G = 600, Y = 200, s = G / y.length;
+  const cubuklar = y.map((yil, i) => {
+    const h = (v[i] / 8) * (Y - 30);
+    const renk = yil === 2012 ? '#FF6B3D' : '#4FB6E8';
+    return `<rect x="${(i * s + 1).toFixed(1)}" y="${(Y - 18 - h).toFixed(1)}" width="${(s - 2).toFixed(1)}" height="${h.toFixed(1)}" fill="${renk}" stroke="#23264A" stroke-width="1"/>`;
+  }).join('');
+  masa.querySelector('.sonuc').innerHTML = `<div class="grafik"><b>Gerçek veriler: her yıl Eylül ayındaki buz</b>
+    <svg viewBox="0 0 ${G} ${Y}">${cubuklar}
+      <text x="0" y="${Y - 2}" font-size="13" font-weight="800" fill="#23264A">${y[0]}</text>
+      <text x="${G}" y="${Y - 2}" font-size="13" font-weight="800" fill="#23264A" text-anchor="end">${y[y.length - 1]}</text>
+      <text x="${(y.indexOf(2012) + 0.5) * s}" y="${Y - 2}" font-size="13" font-weight="800" fill="#FF6B3D" text-anchor="middle">2012</text></svg>
+    <div class="kaynak">Kaynak: NSIDC Sea Ice Index v4 · Eylül, buzun en az olduğu aydır. Turuncu çubuk: en az buzlu yıl.</div></div>
+    <p style="font-weight:800">Çubuklar zamanla kısalıyor. Peki buzu kim eritiyor?</p>
+    <button class="dugme" id="devam">Suçluyu bul →</button>`;
+  document.getElementById('devam').onclick = () => { Oyun.ses.tik(); coz(); };
+}
+
+/* VAKA 3: Şüpheliler. Gerçek suçlular: fazla CO₂ ve ısınan hava/deniz. */
+async function vaka3() {
+  document.getElementById('vaka-no').textContent = 'Vaka 3/3';
+  const supheliler = Oyun.karistir([
+    { ad: 'Havada artan CO₂', simge: '🏭', sucl: true, neden: '' },
+    { ad: 'Isınan hava ve deniz', simge: '🌡️', sucl: true, neden: '' },
+    { ad: 'Penguenler', simge: '🐧', sucl: false, neden: 'Penguenler Kuzey Kutbu\'nda yaşamaz, onlar Güney Kutbu\'nda!' },
+    { ad: 'Kutup ayıları', simge: '🐻‍❄️', sucl: false, neden: 'Kutup ayıları buzu eritmez. Onlar buza muhtaç!' },
+    { ad: 'Ay ışığı', simge: '🌙', sucl: false, neden: 'Ay ışığı buzu ısıtacak kadar güçlü değil.' },
+    { ad: 'Balinalar', simge: '🐋', sucl: false, neden: 'Balinalar masum. Buz azalınca onların evi de değişiyor.' },
+  ]);
+  masa.innerHTML = `<p class="soru">Buzu kim eritiyor?</p>
+    <p class="alt-soru">Altı şüpheli var. İki gerçek suçluyu bul!</p>
+    <div class="supheliler">${supheliler.map((s, i) => `<button class="suphe" data-i="${i}"><span class="simge">${s.simge}</span>${s.ad}<br><span class="damga">SUÇLU!</span></button>`).join('')}</div>
+    <div class="sonuc"></div>`;
+  let yakalanan = 0;
+  await new Promise((coz) => {
+    masa.querySelectorAll('.suphe').forEach((el) => (el.onclick = () => {
+      const s = supheliler[el.dataset.i];
+      if (el.classList.contains('secili') || el.classList.contains('masum')) return;
+      if (!s.sucl) { el.classList.add('masum'); return yanlis(el, s.neden); }
+      el.classList.add('secili'); Oyun.ses.dogru(); yakalanan++;
+      if (yakalanan === 2) { ipucuEkle(); Oyun.ipucuKapat(); kanitGoster(coz); }
+    }));
+  });
+}
+
+function kanitGoster(coz) {
+  const c = VERILER.co2, i80 = c.yillar.indexOf(1980), t = VERILER.sicaklik;
+  masa.querySelector('.sonuc').innerHTML = `<div class="kanit">
+      <div>1980'de havadaki CO₂<b>${sayi(c.degerler[i80], 0)} ppm</b></div>
+      <div>${c.yillar[c.yillar.length - 1]}'te havadaki CO₂<b>${sayi(c.degerler[c.degerler.length - 1], 0)} ppm</b></div>
+      <div>${t.son_yil} yılında Dünya<b>+${sayi(t.son, 2)} °C</b>daha sıcak</div></div>
+    <div class="kaynak">Kanıtlar: NOAA Mauna Loa CO₂ ölçümleri · NASA GISTEMP (1951–1980 ortalamasına göre)</div>
+    <button class="dugme" id="devam" style="margin-top:12px">Dosyayı kapat</button>`;
+  document.getElementById('devam').onclick = () => { Oyun.ses.tik(); coz(); };
+}
+
+async function oyna() {
+  hata = 0; bulunan = 0; document.getElementById('ipucu-say').textContent = '🔍 0';
+  masa.innerHTML = '';
+  await Oyun.perde(`<span class="termo" data-termo="serin"></span><h2>Buzul Dedektifi</h2>
+    <p>Kuzey Kutbu'ndaki buzlar kayboluyor! Uydu fotoğraflarını incele, ipuçlarını topla, suçluyu bul.</p>
+    <ol class="nasil"><li>Fotoğraflara dokun ve karşılaştır.</li><li>Yanlış seçersen Termo ipucu verir.</li><li>Üç vakayı çöz, rozetini al!</li></ol>`, [{ yazi: 'Soruşturmaya başla', deger: 1 }]);
+  await vaka1(); await vaka2(); await vaka3();
+  const yildiz = hata <= 1 ? 3 : hata <= 4 ? 2 : 1;
+  const sonuc = await Oyun.bitir({
+    ad: 'buzul-dedektifi', baslik: 'Vaka çözüldü!', yildiz, rozetAdi: 'Buzul Dedektifi',
+    ozet: [`🔍 ${bulunan} ipucu`, `💡 ${hata} kez Termo'ya danıştın`],
+    gorev: 'Bugün evde boşuna yanan bir lamba ya da prizde unutulmuş bir şarj aleti bul ve kapat. Sonra ailene buzların neden eridiğini anlat.',
+  });
+  if (sonuc === 'tekrar') oyna();
+}
+document.addEventListener('DOMContentLoaded', oyna);
+</script>
+</body>
+</html>

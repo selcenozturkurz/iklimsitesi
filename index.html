@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Taslak B — Manzara · iklimsitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<script src="veriler.js"></script>
+<style>
+  :root {
+    --yaprak: #2FB36F; --yaprak-koyu: #1E8A52; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D;
+    --toprak: #8A5A34; --murekkep: #23264A; --soluk: #565D80;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: #BFE6F5; }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; text-decoration: none; }
+  .taslak-not { background: var(--murekkep); color: #fff; text-align: center; font-size: 13px; padding: 6px; }
+
+  /* Menü manzaranın üstünde, gökyüzünde */
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  nav a.aktif { background: var(--yaprak); color: #fff; }
+
+  /* Manzara */
+  .manzara { position: relative; height: 470px; overflow: hidden; }
+  .manzara svg.arka { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bulut { animation: suz 40s linear infinite; }
+  @keyframes suz { from { transform: translateX(-200px); } to { transform: translateX(1400px); } }
+  .pervane { transform-box: fill-box; transform-origin: center; animation: don 4s linear infinite; }
+  @keyframes don { to { transform: rotate(360deg); } }
+  .sahne { position: absolute; left: 0; right: 0; bottom: 70px; max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: flex-end; gap: 14px; }
+  .sahne .termo { width: 150px; height: 155px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-10px); } }
+  .balon { background: #fff; border: 3px solid var(--murekkep); border-radius: 24px; padding: 16px 22px; margin-bottom: 70px; max-width: 520px; box-shadow: 0 5px 0 var(--murekkep); }
+  .balon h1 { font-size: clamp(26px, 3.6vw, 40px); }
+  .balon p { margin: 6px 0 12px; font-weight: 700; color: var(--soluk); font-size: 17px; }
+  .dugme { display: inline-flex; align-items: center; gap: 8px; background: var(--gunes); border: 3px solid var(--murekkep); border-radius: 999px; padding: 8px 18px; font-weight: 800; box-shadow: 0 3px 0 var(--murekkep); }
+
+  /* Katmanlar: gök → çimen → toprak */
+  .katman { padding: 28px 0 34px; }
+  .katman .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .katman h2 { font-size: 30px; display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .katman h2 .ikon { width: 38px; height: 38px; }
+  .katman .alt { font-weight: 700; margin: 0 0 16px; opacity: .85; }
+  .k-gok { background: #2FB36F; color: #fff; }
+  .k-cimen { background: linear-gradient(#25A062, #1E8A52); color: #fff; }
+  .k-toprak { background: linear-gradient(#8A5A34, #6E4527); color: #fff; }
+  .k-derin { background: #5A3820 radial-gradient(circle, rgba(255,255,255,.07) 3px, transparent 4px) 0 0 / 46px 46px; color: #fff; }
+
+  .sira { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .kare { background: #fff; color: var(--murekkep); border-radius: 22px; overflow: hidden; border: 3px solid var(--murekkep); box-shadow: 0 5px 0 rgba(0,0,0,.25); transition: transform .15s; display: flex; flex-direction: column; }
+  .kare:hover { transform: translateY(-5px); }
+  .kare .resim { aspect-ratio: 1 / .78; display: grid; place-items: center; position: relative; }
+  .kare .resim .ikon { width: 55%; height: 75%; }
+  .kare .resim .termo { width: 60%; height: 85%; }
+  .kare .yazi { padding: 10px 14px 14px; border-top: 3px solid var(--murekkep); }
+  .kare h3 { font-size: 20px; }
+  .kare p { margin: 2px 0 0; font-size: 14px; font-weight: 700; color: var(--soluk); }
+  .sure { position: absolute; left: 10px; top: 10px; background: var(--murekkep); color: #fff; border-radius: 999px; padding: 3px 10px; font-weight: 800; font-size: 13px; }
+  .oynat { position: absolute; right: 10px; bottom: 10px; width: 46px; height: 46px; border-radius: 50%; background: var(--gunes); border: 3px solid var(--murekkep); display: grid; place-items: center; }
+  .oynat::after { content: ''; border-left: 14px solid var(--murekkep); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+
+  .biliyor { margin-top: 18px; display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.14); border: 2px dashed rgba(255,255,255,.6); border-radius: 20px; padding: 14px 18px; font-weight: 800; font-size: 17px; }
+  .biliyor .ikon { width: 52px; height: 52px; flex: none; }
+
+  footer { background: #3F2616; color: #F2DCC4; text-align: center; font-weight: 700; padding: 22px 20px 34px; font-size: 14px; }
+
+  .sira.bes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sira.uc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sira.uc .kare .resim { aspect-ratio: 1 / .55; }
+  .sira.uc .kare .resim .ikon { width: 38%; height: 68%; }
+  @media (max-width: 900px) { .sira, .sira.bes, .sira.uc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    header { position: static; background: #BFE6F5; }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    .logo { color: var(--murekkep); text-shadow: none; }
+    nav { margin-left: 0; }
+    .manzara { height: 400px; }
+    .sahne { flex-direction: column-reverse; align-items: flex-start; bottom: 40px; }
+    .sahne .termo { width: 96px; height: 100px; }
+    .balon { margin-bottom: 0; }
+    .balon p { font-size: 15px; }
+    .sira.uc .kare .resim { aspect-ratio: 1 / .78; }
+    .sira, .sira.bes, .sira.uc { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 46%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .kare { scroll-snap-align: start; }
+  }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK B · Manzara. Yazılar örnektir, içerik sonra Uraz tarafından yazılacak.</div>
+<header>
+  <div class="ust">
+    <a class="logo" href="#"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a class="aktif" href="#">Ana Sayfa</a><a href="#">Başlamadan Önce</a><a href="temel-kavramlar.html">Temel Kavramlar</a><a href="guncel-veriler.html">Güncel Veriler</a>
+      <a href="#">Challengelar</a><a href="#">Videolar</a><a href="#">Lab</a><a href="#">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="manzara">
+  <svg class="arka" viewBox="0 0 1200 470" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB6E8"/><stop offset="1" stop-color="#BFE6F5"/></linearGradient>
+    </defs>
+    <rect width="1200" height="470" fill="url(#gok)"/>
+    <g transform="translate(1010 110)"><circle r="54" fill="#FFC93C"/><circle r="74" fill="#FFC93C" opacity=".25"/></g>
+    <g class="bulut" fill="#fff" opacity=".9"><ellipse cx="120" cy="120" rx="60" ry="20"/><ellipse cx="150" cy="104" rx="36" ry="24"/></g>
+    <g class="bulut" fill="#fff" opacity=".8" style="animation-delay:-18s"><ellipse cx="420" cy="80" rx="70" ry="22"/><ellipse cx="455" cy="62" rx="40" ry="26"/></g>
+    <!-- uzak tepeler -->
+    <path d="M0 330 C150 270 300 280 430 320 C560 360 700 250 860 270 C1000 290 1100 250 1200 280 V470 H0Z" fill="#8BE0AE"/>
+    <!-- rüzgâr türbinleri -->
+    <g stroke="#23264A" stroke-width="3" stroke-linecap="round">
+      <g transform="translate(880 270)"><path d="M0 0 V-120" /><g transform="translate(0 -120)"><g class="pervane"><path d="M0 0 L-4 -58 Q0 -62 4 -58Z M0 0 L-48 33 Q-49 27 -45 25Z M0 0 L48 33 Q49 27 45 25Z" fill="#fff"/></g><circle r="6" fill="#FFC93C"/></g></g>
+      <g transform="translate(980 285) scale(.75)"><path d="M0 0 V-120" /><g transform="translate(0 -120)"><g class="pervane" style="animation-duration:5s"><path d="M0 0 L-4 -58 Q0 -62 4 -58Z M0 0 L-48 33 Q-49 27 -45 25Z M0 0 L48 33 Q49 27 45 25Z" fill="#fff"/></g><circle r="6" fill="#FFC93C"/></g></g>
+    </g>
+    <!-- yakın tepe ve ağaçlar -->
+    <path d="M0 400 C200 340 380 350 560 380 C760 410 960 350 1200 370 V470 H0Z" fill="#2FB36F"/>
+    <g stroke="#23264A" stroke-width="3">
+      <g transform="translate(640 380)"><path d="M0 0 V-30"/><circle cy="-48" r="26" fill="#1E8A52"/></g>
+      <g transform="translate(700 392)"><path d="M0 0 V-22"/><circle cy="-36" r="19" fill="#25A062"/></g>
+      <g transform="translate(1120 372)"><path d="M0 0 V-30"/><circle cy="-50" r="28" fill="#1E8A52"/></g>
+    </g>
+    <!-- güneş paneli -->
+    <g transform="translate(760 395)" stroke="#23264A" stroke-width="3"><path d="M10 0 V-14"/><path d="M-26 -14 L46 -14 L36 -40 L-16 -40Z" fill="#3B8BEB"/><path d="M-4 -40 L-8 -14 M20 -40 L22 -14 M-21 -27 H41" stroke="#BFE6F5" stroke-width="2"/></g>
+  </svg>
+  <div class="sahne">
+    <span class="termo" data-termo="serin"></span>
+    <div class="balon">
+      <h1>Merhaba, ben Termo!</h1>
+      <p>Gökyüzünden toprağa, Dünya'mızı birlikte keşfedelim.</p>
+      <a class="dugme" href="#">▶ 2 dakikalık bir keşif başlat</a>
+    </div>
+  </div>
+</section>
+
+<section class="katman k-gok">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="video"></span>2 dakikanı alacak</h2>
+    <p class="alt">Bir karar ver, sonucunu gör. İpucu yok, keşif sende!</p>
+    <div class="sira">
+      <a class="kare" href="#"><div class="resim" style="background:#DDF3FF"><span class="sure">2 dk</span><span class="ikon" data-ikon="buz"></span><span class="oynat"></span></div><div class="yazi"><h3>Buzullar neden eriyor?</h3><p>Örnek başlık</p></div></a>
+      <a class="kare" href="#"><div class="resim" style="background:#DDF5E7"><span class="sure">2 dk</span><span class="ikon" data-ikon="agac"></span><span class="oynat"></span></div><div class="yazi"><h3>Orman olmasaydı?</h3><p>Örnek başlık</p></div></a>
+      <a class="kare" href="#"><div class="resim" style="background:#FFF1B8"><span class="sure">2 dk</span><span class="ikon" data-ikon="gunes"></span><span class="oynat"></span></div><div class="yazi"><h3>Evin enerjisi sende</h3><p>Örnek başlık</p></div></a>
+      <a class="kare" href="#"><div class="resim" style="background:#E8F0FF"><span class="sure">2 dk</span><span class="ikon" data-ikon="ruzgar"></span><span class="oynat"></span></div><div class="yazi"><h3>Rüzgârla şehir kur</h3><p>Örnek başlık</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="katman k-cimen">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="ampul"></span>Keşfet ve öğren</h2>
+    <p class="alt">Bilgi köşesi, haberler ve rakamlar</p>
+    <div class="sira">
+      <a class="kare" href="#"><div class="resim" style="background:#F8E7B0"><span class="ikon" data-ikon="kumsaati"></span></div><div class="yazi"><h3>Başlamadan Önce</h3><p>İklimin hikâyesi</p></div></a>
+      <a class="kare" href="temel-kavramlar.html"><div class="resim" style="background:#DDF5E7"><span class="ikon" data-ikon="yaprak"></span></div><div class="yazi"><h3>Bilgi Köşesi</h3><p>Temel kavramlar</p></div></a>
+      <a class="kare" href="guncel-veriler.html#haberler"><div class="resim" style="background:#FFE1D6"><span class="ikon" data-ikon="megafon"></span></div><div class="yazi"><h3>Flaş Haberler</h3><p>NASA ve COP'tan</p></div></a>
+      <a class="kare" href="guncel-veriler.html"><div class="resim" style="background:#FFF1B8"><span class="termo" data-termo="sicak"></span></div><div class="yazi"><h3>Güncel Veriler</h3><p id="ana-ates">Dünya'nın ateşi</p></div></a>
+    </div>
+    <div class="biliyor"><span class="ikon" data-ikon="damla"></span>Biliyor muydun? Dişini fırçalarken musluğu açık bırakırsan her seferinde yaklaşık 15 litre su boşa gidebilir.</div>
+  </div>
+</section>
+
+<section class="katman k-toprak">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="lab"></span>Yap ve dene</h2>
+    <p class="alt">Laboratuvar, STEM fikirleri ve görevler</p>
+    <div class="sira uc">
+      <a class="kare" href="#"><div class="resim" style="background:#DDF3FF"><span class="ikon" data-ikon="lab"></span></div><div class="yazi"><h3>Laboratuvar</h3><p>Ekosistem kur, sürdürülebilirliği test et</p></div></a>
+      <a class="kare" href="#"><div class="resim" style="background:#FFF1B8"><span class="ikon" data-ikon="stem"></span></div><div class="yazi"><h3>STEM Fikirleri</h3><p>Evde yap, dene</p></div></a>
+      <a class="kare" href="#"><div class="resim" style="background:#FFE1D6"><span class="ikon" data-ikon="hedef"></span></div><div class="yazi"><h3>Challengelar</h3><p>Bugünün görevi</p></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="katman k-derin">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="oyun"></span>Oyunlar</h2>
+    <p class="alt">Öğrendiklerini oynayarak dene · <a href="oyunlar/index.html" style="color:inherit">Tüm oyunlar →</a></p>
+    <div class="sira bes">
+      <a class="kare" href="https://urazoz1520.itch.io/termo"><div class="resim" style="background:#FFC93C"><span class="termo" data-termo="mutlu"></span></div><div class="yazi"><h3>Termo</h3><p>Mahalle Macerası</p></div></a>
+      <a class="kare" href="oyunlar/buzul-dedektifi.html"><div class="resim" style="background:#DDF3FF"><span class="ikon" data-ikon="buzulDedektif"></span></div><div class="yazi"><h3>Buzul Dedektifi</h3><p>Oyun</p></div></a>
+      <a class="kare" href="oyunlar/super-ari.html"><div class="resim" style="background:#FFF1B8"><span class="ikon" data-ikon="ari"></span></div><div class="yazi"><h3>Süper Arı Simülasyonu</h3><p>Oyun</p></div></a>
+      <a class="kare" href="oyunlar/istilaci-avi.html"><div class="resim" style="background:#FFE1D6"><span class="ikon" data-ikon="istilaci"></span></div><div class="yazi"><h3>İstilacı Avı</h3><p>Oyun</p></div></a>
+      <a class="kare" href="oyunlar/iklims-3d.html"><div class="resim" style="background:#DDF5E7"><span class="ikon" data-ikon="kup3d"></span></div><div class="yazi"><h3>İklims 3D</h3><p>Oyun</p></div></a>
+    </div>
+  </div>
+</section>
+<footer>iklimsitesi · Uraz'ın TÜBİTAK 2204-B projesi · <a href="kaynaklar.html" style="color:inherit">Kaynaklar</a></footer>
+<script>
+  // Güncel Veriler karesinde gerçek sayı (Copernicus)
+  if (window.VERILER) { const g = VERILER.gunluk; document.getElementById('ana-ates').textContent = `Dünya bugün normalden +${g.fark.toLocaleString('tr-TR', { maximumFractionDigits: 1 })} °C sıcak`; }
+</script>
+</body>
+</html>

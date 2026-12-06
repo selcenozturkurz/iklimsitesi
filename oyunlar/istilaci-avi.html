@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>İstilacı Avı · iklimsitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oyun.css">
+<style>
+  /* İLK SÜRÜM: oyun fikri ve kodu Claude'un örneği. Uraz oynayıp değiştirecek. */
+  .sahne { background: linear-gradient(#5CC8E0, #1F7FA8 70%, #155F82); transition: background .6s; }
+  .sahne.karadeniz { background: linear-gradient(#4A9CB0, #1D5A72 70%, #12384D); }
+  .dip { position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none; }
+  .dip svg { width: 100%; height: 100%; display: block; }
+  .isik { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(100deg, rgba(255,255,255,.07) 0 40px, transparent 40px 120px); }
+  .canli { position: absolute; left: 0; top: 0; border: 0; background: none; padding: 0; cursor: pointer; will-change: transform; -webkit-tap-highlight-color: transparent; }
+  .canli svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .canli.yakalandi { transition: transform .5s ease-in, opacity .5s; opacity: 0; }
+  .canli .kalp { position: absolute; left: 50%; top: -20px; font-size: 22px; animation: kalp 1s forwards; }
+  @keyframes kalp { to { transform: translateY(-30px); opacity: 0; } }
+  .ag { position: absolute; right: 14px; top: 12px; width: 74px; height: 74px; pointer-events: none; z-index: 5; }
+  .tur-kart { display: flex; gap: 14px; align-items: center; text-align: left; background: var(--ates-acik); border: 3px solid var(--murekkep); border-radius: 18px; padding: 10px 14px; margin: 10px 0; }
+  .tur-kart .resim { width: 120px; height: 80px; flex: none; }
+  .tur-kart b { font-family: 'Baloo 2', sans-serif; font-size: 22px; display: block; line-height: 1.15; }
+  .tur-kart.yerli { background: var(--yaprak-acik); }
+  .tablo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; text-align: left; margin: 10px 0; font-weight: 700; }
+  .tablo div { border: 3px solid var(--murekkep); border-radius: 14px; padding: 8px 10px; }
+  .tablo b { font-family: 'Baloo 2', sans-serif; display: block; font-size: 18px; }
+  @media (max-width: 600px) { .tur-kart .resim { width: 84px; height: 56px; } .ag { width: 52px; height: 52px; } }
+</style>
+</head>
+<body>
+<header class="oyun-ust">
+  <a class="geri" href="index.html">← Oyunlar</a>
+  <h1><span class="termo" data-termo="mutlu"></span>İstilacı Avı</h1>
+  <div class="bilgi">
+    <span class="rozetcik" id="h-deniz">Akdeniz</span>
+    <span class="rozetcik">🥅 <b id="h-av">0</b></span>
+    <span class="rozetcik">⏱ <b id="h-sure">40</b></span>
+    <button class="ses-dugme" aria-label="Sesi aç/kapat"></button>
+  </div>
+</header>
+<main class="sahne" id="sahne">
+  <div class="isik"></div>
+  <div class="dip" id="dip"></div>
+  <svg class="ag" viewBox="0 0 64 64" fill="none" stroke="#23264A" stroke-width="3" stroke-linecap="round"><path d="M10 54 L32 10 L54 54 Z" fill="rgba(255,255,255,.6)"/><path d="M17 40 H47 M22 30 H42 M24 54 L36 18 M40 54 L28 18"/></svg>
+</main>
+
+<script src="../ortak.js"></script>
+<script src="oyun.js"></script>
+<script>
+/* Türler. istilaci: true olanlar yakalanacak. Bilgiler kaynaklı: KAYNAKLAR.md'ye eklenecek (Tarım ve Orman Bakanlığı, FAO, IUCN). */
+const T = {
+  aslan: { ad: 'Aslan balığı', istilaci: true, w: 120, h: 80, hiz: 55,
+    bilgi: 'Kızıldeniz\'den Süveyş Kanalı yoluyla Akdeniz\'e geldi. Isınan deniz onun işine yarıyor. Dikenleri zehirli, dokunma!',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M40 22 L30 0 M50 20 L46 -2 M60 20 L62 -2 M70 22 L78 2 M44 58 L34 78 M60 60 L62 80 M72 56 L82 74" stroke-width="3"/><path d="M95 40 L118 26 L114 40 L118 54 Z" fill="#F4A261"/><ellipse cx="62" cy="40" rx="38" ry="20" fill="#fff"/><path d="M38 24 V56 M50 21 V59 M62 20 V60 M74 21 V59 M86 25 V55" stroke="#C0392B" stroke-width="6"/><ellipse cx="62" cy="40" rx="38" ry="20" fill="none"/><circle cx="34" cy="36" r="3.5" fill="#23264A"/></g>` },
+  balon: { ad: 'Balon balığı', istilaci: true, w: 110, h: 70, hiz: 65,
+    bilgi: 'Kızıldeniz\'den geldi. Çok zehirli, asla yenmez! Keskin dişleriyle balıkçı ağlarını keser.',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M88 35 L108 22 L104 35 L108 48 Z" fill="#B7C4CF"/><ellipse cx="52" cy="35" rx="40" ry="26" fill="#D9E2EA"/><path d="M14 30 Q50 6 90 30" fill="#9BB06A" stroke="none"/><ellipse cx="52" cy="35" rx="40" ry="26" fill="none"/><g fill="#23264A" stroke="none"><circle cx="45" cy="20" r="2.5"/><circle cx="58" cy="17" r="2.5"/><circle cx="70" cy="22" r="2.5"/><circle cx="52" cy="26" r="2"/></g><circle cx="26" cy="30" r="5" fill="#FFC93C"/><circle cx="25" cy="30" r="2.5" fill="#23264A"/><path d="M12 40 h6" stroke-width="3"/></g>` },
+  orfoz: { ad: 'Orfoz', istilaci: false, w: 140, h: 80, hiz: 35, bilgi: 'Bu orfoz, Akdeniz\'in yerli balığı. Onu koru!',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M110 40 L136 24 L132 40 L136 56 Z" fill="#7A4E32"/><ellipse cx="64" cy="40" rx="50" ry="26" fill="#8A5A3C"/><g fill="#C69C72" stroke="none"><circle cx="60" cy="30" r="5"/><circle cx="80" cy="44" r="6"/><circle cx="48" cy="48" r="4"/><circle cx="92" cy="30" r="4"/></g><ellipse cx="64" cy="40" rx="50" ry="26" fill="none"/><path d="M14 44 Q26 52 34 44" fill="none" stroke-width="3"/><circle cx="30" cy="32" r="3.5" fill="#23264A"/></g>` },
+  barbunya: { ad: 'Barbunya', istilaci: false, w: 100, h: 50, hiz: 70, bilgi: 'Barbunya yerli bir balık. Bırak yüzsün!',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M78 25 L98 12 L94 25 L98 38 Z" fill="#FF8C7A"/><ellipse cx="46" cy="25" rx="36" ry="14" fill="#FF7A7A"/><path d="M20 22 H72" stroke="#FFD166" stroke-width="3"/><ellipse cx="46" cy="25" rx="36" ry="14" fill="none"/><path d="M14 32 L8 44 M18 33 L14 45" stroke-width="2"/><circle cx="20" cy="20" r="3" fill="#23264A"/></g>` },
+  caretta: { ad: 'Caretta caretta', istilaci: false, w: 130, h: 80, hiz: 40, bilgi: 'Caretta caretta! Koruma altındaki deniz kaplumbağası.',
+    svg: `<g transform="translate(130 0) scale(-1 1)" stroke="#23264A" stroke-width="2.5"><path d="M42 54 L22 74 L46 62 Z M80 54 L100 74 L76 62 Z M44 24 L28 6 L52 18 Z M82 24 L100 8 L76 18 Z" fill="#9BB06A"/><ellipse cx="62" cy="40" rx="38" ry="24" fill="#C8792E"/><path d="M40 30 L62 22 L84 30 L84 50 L62 58 L40 50 Z M62 22 V58" fill="none" stroke="#7A4515"/><ellipse cx="62" cy="40" rx="38" ry="24" fill="none"/><ellipse cx="108" cy="38" rx="14" ry="11" fill="#9BB06A"/><circle cx="114" cy="34" r="2.5" fill="#23264A"/></g>` },
+  ahtapot: { ad: 'Ahtapot', istilaci: false, w: 90, h: 100, hiz: 30, bilgi: 'Ahtapot buranın yerlisi. Çok akıllıdır!',
+    svg: `<g stroke="#23264A" stroke-width="2.5" fill="#D2577A"><path d="M24 50 Q10 80 22 96 M38 56 Q30 86 42 98 M52 56 Q58 86 50 98 M66 50 Q82 80 70 96" fill="none" stroke="#D2577A" stroke-width="9"/><path d="M24 50 Q10 80 22 96 M38 56 Q30 86 42 98 M52 56 Q58 86 50 98 M66 50 Q82 80 70 96" fill="none" stroke-width="2.5"/><path d="M45 4 C72 4 80 30 70 52 L20 52 C10 30 18 4 45 4 Z"/><circle cx="34" cy="34" r="4" fill="#fff"/><circle cx="56" cy="34" r="4" fill="#fff"/><circle cx="34" cy="35" r="2" fill="#23264A"/><circle cx="56" cy="35" r="2" fill="#23264A"/></g>` },
+  rapana: { ad: 'Rapana (deniz salyangozu)', istilaci: true, w: 90, h: 70, hiz: 22, dipte: true,
+    bilgi: 'Gemilerle Japon Denizi kıyılarından Karadeniz\'e geldi. Midyeleri yiyerek azaltıyor.',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M8 62 Q40 54 82 62 L84 68 H6 Z" fill="#E8C79A"/><path d="M14 60 C6 30 30 6 52 10 C78 14 86 44 70 60 Z" fill="#D9822B"/><path d="M52 10 C40 22 44 40 60 40 C70 40 72 28 62 24 C56 22 52 30 58 32" fill="none"/><path d="M20 50 Q40 44 70 52" fill="none" stroke="#7A4515"/></g>` },
+  meduz: { ad: 'Taraklı medüz', istilaci: true, w: 70, h: 90, hiz: 28, suzul: true,
+    bilgi: 'Gemilerin taşıdığı suyla Amerika kıyılarından geldi. Hamsinin yiyeceğini ve yumurtalarını yiyor.',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M35 4 C62 4 66 50 58 80 Q35 92 12 80 C4 50 8 4 35 4 Z" fill="rgba(220,240,255,.65)"/><g stroke-width="3.5"><path d="M20 14 V76" stroke="#FF6B3D"/><path d="M30 8 V84" stroke="#FFC93C"/><path d="M40 8 V84" stroke="#2FB36F"/><path d="M50 14 V76" stroke="#4FB6E8"/></g></g>` },
+  hamsi: { ad: 'Hamsi', istilaci: false, w: 70, h: 30, hiz: 95, bilgi: 'Hamsi Karadeniz\'in yerlisi. Sürü hâlinde yüzer.',
+    svg: `<g stroke="#23264A" stroke-width="2"><path d="M56 15 L68 7 L66 15 L68 23 Z" fill="#8FB8D0"/><ellipse cx="32" cy="15" rx="26" ry="7" fill="#C8DCEA"/><path d="M8 13 H56" stroke="#4F7FA0" stroke-width="2.5"/><ellipse cx="32" cy="15" rx="26" ry="7" fill="none"/><circle cx="12" cy="13" r="2" fill="#23264A"/></g>` },
+  yunus: { ad: 'Yunus', istilaci: false, w: 160, h: 80, hiz: 90, bilgi: 'Karadeniz yunusları yerli ve koruma altında.',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M132 40 L158 24 L152 44 L158 60 Z" fill="#6F8FA3"/><path d="M70 20 L82 2 L92 22 Z" fill="#6F8FA3"/><path d="M10 44 Q12 34 28 32 Q60 16 110 30 Q140 40 136 46 Q100 64 50 58 Q26 56 10 44 Z" fill="#8AA8BB"/><path d="M28 48 Q70 60 120 46" fill="none" stroke="#DDE8EF" stroke-width="5"/><circle cx="36" cy="38" r="3" fill="#23264A"/></g>` },
+  kalkan: { ad: 'Kalkan', istilaci: false, w: 110, h: 60, hiz: 25, dipte: true, bilgi: 'Kalkan balığı Karadeniz\'in yerlisi. Kumun üstünde saklanır.',
+    svg: `<g stroke="#23264A" stroke-width="2.5"><path d="M86 30 L108 18 L104 30 L108 42 Z" fill="#A08060"/><path d="M8 30 L46 6 L86 30 L46 54 Z" fill="#B8956E"/><g fill="#7A5A3A" stroke="none"><circle cx="40" cy="22" r="3"/><circle cx="56" cy="34" r="3.5"/><circle cx="38" cy="40" r="2.5"/><circle cx="62" cy="22" r="2"/></g><circle cx="22" cy="24" r="3" fill="#23264A"/><circle cx="26" cy="32" r="3" fill="#23264A"/></g>` },
+};
+T.hamsi.suru = true;
+
+const DENIZLER = [
+  { ad: 'Akdeniz', sinif: '', turler: ['aslan', 'balon', 'aslan', 'balon', 'orfoz', 'barbunya', 'caretta', 'ahtapot', 'barbunya'] },
+  { ad: 'Karadeniz', sinif: 'karadeniz', turler: ['rapana', 'meduz', 'meduz', 'rapana', 'hamsi', 'hamsi', 'yunus', 'kalkan'] },
+];
+const SURE = 40;
+const sahne = document.getElementById('sahne');
+let canlilar = [], av = 0, kacan = 0, yerliDokunma = 0, sure = SURE, uretSaat, calisiyor = false, duraklat = false, sonZaman = 0, gorulen = {}, deniz;
+const olcek = () => Math.min(1, Math.max(0.65, sahne.clientWidth / 900));
+
+function dipCiz(karadeniz) {
+  document.getElementById('dip').innerHTML = `<svg viewBox="0 0 1000 90" preserveAspectRatio="none">
+    <path d="M0 40 Q120 20 250 38 T520 34 T800 40 T1000 30 V90 H0 Z" fill="${karadeniz ? '#8C7B5E' : '#E8D5A8'}" stroke="#23264A" stroke-width="3"/>
+    <g fill="${karadeniz ? '#2E6B4F' : '#3FA36B'}" stroke="#23264A" stroke-width="2.5">
+      <path d="M80 40 Q70 10 84 -20 Q90 10 92 40 Z"/><path d="M96 40 Q104 0 96 -30 Q112 0 106 40 Z"/>
+      <path d="M640 38 Q630 0 646 -26 Q652 10 652 38 Z"/><path d="M880 36 Q890 6 878 -18 Q896 6 892 36 Z"/></g>
+    <g fill="#A9A9B5" stroke="#23264A" stroke-width="2.5"><ellipse cx="380" cy="42" rx="40" ry="18"/><ellipse cx="420" cy="48" rx="24" ry="12"/></g></svg>`;
+}
+
+function uret() {
+  const ad = deniz.turler[Math.floor(Math.random() * deniz.turler.length)];
+  const t = T[ad], k = olcek();
+  const soldan = Math.random() < 0.5, W = sahne.clientWidth, H = sahne.clientHeight;
+  const adet = t.suru ? 3 : 1;
+  const yMin = 60, yMax = H - 90 - t.h * k;
+  const y0 = t.dipte ? H - 40 - t.h * k : yMin + Math.random() * Math.max(10, yMax - yMin);
+  for (let i = 0; i < adet; i++) {
+    const el = document.createElement('button');
+    el.className = 'canli';
+    el.setAttribute('aria-label', t.ad);
+    el.style.width = t.w * k + 'px'; el.style.height = t.h * k + 'px';
+    el.innerHTML = `<svg viewBox="0 0 ${t.w} ${t.h}">${t.svg}</svg>`;
+    // çizimler sola bakıyor; sağa giderken çeviriyoruz
+    const c = { el, ad, t, x: soldan ? -t.w * k - i * 50 : W + i * 50, y: y0 + i * 18 * (i % 2 ? 1 : -1), yon: soldan ? 1 : -1, hiz: t.hiz * (0.8 + Math.random() * 0.4) * (0.7 + 0.3 * k), faz: Math.random() * 6, bitti: false };
+    el.onclick = () => dokun(c);
+    sahne.appendChild(el);
+    canlilar.push(c);
+  }
+}
+
+function yerlestir(c, zaman) {
+  const sallan = c.t.suzul ? Math.sin(zaman / 600 + c.faz) * 14 : c.t.dipte ? 0 : Math.sin(zaman / 400 + c.faz) * 5;
+  c.el.style.transform = `translate(${c.x}px, ${c.y + sallan}px) scaleX(${-c.yon})`;
+}
+
+async function dokun(c) {
+  if (c.bitti || !calisiyor || duraklat) return;
+  if (!c.t.istilaci) {
+    yerliDokunma++; Oyun.ses.hafif();
+    c.el.insertAdjacentHTML('beforeend', '<span class="kalp">💚</span>');
+    Oyun.ipucu(c.t.bilgi, 'mutlu', 2600);
+    return;
+  }
+  c.bitti = true; av++; Oyun.ses.dogru(); hud();
+  const ag = document.querySelector('.ag').getBoundingClientRect(), s = sahne.getBoundingClientRect();
+  c.el.classList.add('yakalandi');
+  c.el.style.transform = `translate(${ag.left - s.left}px, ${ag.top - s.top}px) scale(.3)`;
+  setTimeout(() => c.el.remove(), 550);
+  if (!gorulen[c.ad]) {
+    gorulen[c.ad] = 1; duraklat = true;
+    await Oyun.perde(`<p style="font-family:'Baloo 2';font-size:22px;color:var(--murekkep)">Yeni istilacı tür yakaladın!</p>
+      <div class="tur-kart"><span class="resim"><svg viewBox="0 0 ${c.t.w} ${c.t.h}" style="width:100%;height:100%;overflow:visible">${c.t.svg}</svg></span>
+      <span><b>${c.t.ad}</b>${c.t.bilgi}</span></div>`, [{ yazi: 'Avlamaya devam', deger: 1 }]);
+    duraklat = false; sonZaman = 0;
+  }
+}
+
+function hud() {
+  document.getElementById('h-av').textContent = av;
+  document.getElementById('h-sure').textContent = Math.max(0, Math.ceil(sure));
+}
+
+function dongu(zaman) {
+  if (!calisiyor) return;
+  const dt = sonZaman ? Math.min(0.05, (zaman - sonZaman) / 1000) : 0; sonZaman = zaman;
+  if (!duraklat) {
+    sure -= dt; uretSaat -= dt;
+    if (uretSaat <= 0 && sure > 3) { uret(); uretSaat = 0.9 + Math.random() * 0.7; }
+    const W = sahne.clientWidth;
+    for (const c of canlilar) {
+      if (c.bitti) continue;
+      c.x += c.yon * c.hiz * dt;
+      if ((c.yon > 0 && c.x > W + 60) || (c.yon < 0 && c.x < -c.t.w - 60)) {
+        c.bitti = true; c.el.remove();
+        if (c.t.istilaci) { kacan++; if (kacan === 1) Oyun.ipucu('Bir istilacı kaçtı. Sorun değil, sıradakini yakala!', 'mutlu'); }
+      }
+    }
+    canlilar = canlilar.filter((c) => !c.bitti || c.el.isConnected);
+    hud();
+  }
+  for (const c of canlilar) if (!c.bitti) yerlestir(c, zaman);
+  if (sure <= 0) return denizBitti();
+  requestAnimationFrame(dongu);
+}
+
+function temizle() { canlilar.forEach((c) => c.el.remove()); canlilar = []; }
+
+let denizSonu;
+function denizBitti() { calisiyor = false; temizle(); denizSonu && denizSonu(); }
+
+function denizOyna(i) {
+  deniz = DENIZLER[i];
+  sahne.className = 'sahne ' + deniz.sinif;
+  document.getElementById('h-deniz').textContent = `${deniz.ad} ${i + 1}/2`;
+  dipCiz(i === 1);
+  sure = SURE; uretSaat = 0.3; sonZaman = 0; calisiyor = true; hud();
+  requestAnimationFrame(dongu);
+  return new Promise((r) => (denizSonu = r));
+}
+
+function turKarti(ad) { const t = T[ad]; return `<div class="tur-kart ${t.istilaci ? '' : 'yerli'}"><span class="resim"><svg viewBox="0 0 ${t.w} ${t.h}" style="width:100%;height:100%;overflow:visible">${t.svg}</svg></span><span><b>${t.istilaci ? 'Yakala: ' : 'Dokunma: '}${t.ad}</b>${t.istilaci ? 'İstilacı tür' : 'Yerli tür'}</span></div>`; }
+
+async function oyna() {
+  av = 0; kacan = 0; yerliDokunma = 0; gorulen = {}; hud();
+  dipCiz(false);
+  await Oyun.perde(`<span class="termo" data-termo="mutlu"></span><h2>İstilacı Avı</h2>
+    <p>Başka denizlerden gelen bazı canlılar, bizim denizlerimizdeki canlılara zarar veriyor. Onlara <b>istilacı tür</b> denir.</p>
+    <ol class="nasil"><li>İstilacı canlılara dokun, ağa at.</li><li>Yerli canlılara dokunma; Termo sana kim olduğunu söyler.</li><li>İki deniz var: Akdeniz ve Karadeniz.</li></ol>
+    ${turKarti('aslan')}${turKarti('balon')}`, [{ yazi: 'Akdeniz\'e dal', deger: 1 }]);
+  await denizOyna(0);
+  await Oyun.perde(`<span class="termo" data-termo="serin"></span><h2>Akdeniz temizlendi!</h2>
+    <p>Şimdi Karadeniz'e gidiyoruz. Buradaki istilacılar gemilerle geldi.</p>
+    ${turKarti('rapana')}${turKarti('meduz')}`, [{ yazi: 'Karadeniz\'e dal', deger: 1 }]);
+  await denizOyna(1);
+  const oran = av / Math.max(1, av + kacan);
+  const yildiz = av === 0 ? 0 : oran >= 0.75 ? 3 : oran >= 0.45 ? 2 : 1;
+  const s = await Oyun.bitir({
+    ad: 'istilaci-avi', baslik: 'Denizler rahatladı!', yildiz, rozetAdi: 'İstilacı Avcısı',
+    metin: 'İstilacı türler gemilerle, kanallarla ve doğaya bırakılan evcil hayvanlarla yayılır. Isınan denizler de onların işini kolaylaştırır.',
+    ozet: [`🥅 ${av} istilacı yakaladın`, `💚 ${yerliDokunma} kez yerli canlıyı tanıdın`],
+    gorev: 'Akvaryum balığını, kaplumbağanı ya da evcil hayvanını asla doğaya, göle ya da denize bırakma. Bunu bir arkadaşına da anlat.',
+  });
+  if (s === 'tekrar') oyna();
+}
+document.addEventListener('DOMContentLoaded', oyna);
+</script>
+</body>
+</html>

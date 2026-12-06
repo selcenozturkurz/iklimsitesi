@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oyunlar · iklimsitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oyun.css">
+<style>
+  body { overflow: auto; background: #5A3820 radial-gradient(circle, rgba(255,255,255,.07) 3px, transparent 4px) 0 0 / 46px 46px; display: block; }
+  .ic { max-width: 1100px; margin: 0 auto; padding: 22px 16px 40px; color: #fff; }
+  .ic > h2 { font-size: 40px; display: flex; align-items: center; gap: 10px; }
+  .ic > h2 .termo { width: 60px; height: 62px; }
+  .ic > p { font-weight: 700; font-size: 18px; opacity: .9; margin: 4px 0 18px; }
+  .liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+  .kart { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 22px; overflow: hidden; text-decoration: none; box-shadow: 0 5px 0 rgba(0,0,0,.3); display: flex; flex-direction: column; transition: transform .15s; }
+  .kart:hover { transform: translateY(-5px); }
+  .kart .resim { aspect-ratio: 1 / .6; display: grid; place-items: center; position: relative; border-bottom: 3px solid var(--murekkep); }
+  .kart .resim .ikon { width: 40%; height: 75%; } .kart .resim .termo { width: 40%; height: 85%; }
+  .kart .yazi { padding: 10px 14px 14px; flex: 1; display: flex; flex-direction: column; }
+  .kart h3 { font-size: 22px; }
+  .kart p { margin: 4px 0 10px; font-weight: 700; color: var(--soluk); flex: 1; }
+  .yildiz { position: absolute; top: 8px; right: 10px; font-size: 22px; color: var(--gunes); -webkit-text-stroke: 1.5px var(--murekkep); }
+  .yildiz .bos { color: #fff; }
+  .etiketler { display: flex; gap: 6px; flex-wrap: wrap; }
+  .etiketler span { font-size: 12.5px; font-weight: 800; border: 2px solid var(--murekkep); border-radius: 999px; padding: 0 8px; }
+  .not { margin-top: 24px; background: rgba(255,255,255,.12); border: 2px dashed rgba(255,255,255,.5); border-radius: 16px; padding: 12px 16px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header class="oyun-ust">
+  <a class="geri" href="../index.html">← Ana sayfa</a>
+  <h1><span class="termo" data-termo="mutlu"></span>iklimsitesi</h1>
+</header>
+<div class="ic">
+  <h2><span class="ikon" data-ikon="oyun" style="width:52px;height:52px"></span>Oyunlar</h2>
+  <p>Öğrendiklerini oynayarak dene. Her oyunun sonunda bir rozet ve gerçek hayat görevi var!</p>
+  <div class="liste" id="liste"></div>
+  <!-- Uraz: bu not taslak aşaması için. Yayından önce sil ya da raporla uyumlu hâle getir. -->
+  <div class="not">🛠 Taslak: Buzul Dedektifi, Süper Arı, İstilacı Avı ve İklims 3D ilk sürümlerdir. Uraz oynayıp değiştirecek.</div>
+</div>
+<script src="../ortak.js"></script>
+<script>
+const OYUNLAR = [
+  { ad: 'Termo', alt: 'Mahalle Macerası', href: 'https://urazoz1520.itch.io/termo', renk: '#FFC93C', termo: 'mutlu', etiket: ['Uraz\'ın ilk oyunu', 'itch.io'] },
+  { ad: 'Buzul Dedektifi', kod: 'buzul-dedektifi', alt: 'Uydu fotoğraflarını incele, buzu kim eritiyor bul.', renk: '#DDF3FF', ikon: 'buzulDedektif', etiket: ['Gerçek NSIDC verisi', '7+'] },
+  { ad: 'Süper Arı Simülasyonu', kod: 'super-ari', alt: 'Çiçekleri tozla, kovanı balla doldur.', renk: '#FFF1B8', ikon: 'ari', etiket: ['Biyoçeşitlilik', '7+'] },
+  { ad: 'İstilacı Avı', kod: 'istilaci-avi', alt: 'Akdeniz ve Karadeniz\'de istilacı türleri yakala.', renk: '#FFE1D6', ikon: 'istilaci', etiket: ['Ekosistem', '8+'] },
+  { ad: 'İklims 3D', kod: 'iklims-3d', alt: 'Mahalleni kur, Termo\'yu serin tut.', renk: '#DDF5E7', ikon: 'kup3d', etiket: ['Yenilenebilir enerji', '9+'] },
+];
+const kayit = JSON.parse(localStorage.getItem('iklimsitesi_oyunlar') || '{}');
+document.getElementById('liste').innerHTML = OYUNLAR.map((o) => {
+  const y = o.kod ? kayit[o.kod] || 0 : null;
+  return `<a class="kart" href="${o.kod ? o.kod + '.html' : o.href}">
+    <div class="resim" style="background:${o.renk}">${o.termo ? `<span class="termo" data-termo="${o.termo}"></span>` : `<span class="ikon" data-ikon="${o.ikon}"></span>`}
+      ${y != null ? `<span class="yildiz">${[1, 2, 3].map((i) => `<span class="${i <= y ? '' : 'bos'}">★</span>`).join('')}</span>` : ''}</div>
+    <div class="yazi"><h3>${o.ad}</h3><p>${o.alt}</p><div class="etiketler">${o.etiket.map((e) => `<span>${e}</span>`).join('')}</div></div></a>`;
+}).join('');
+</script>
+</body>
+</html>
