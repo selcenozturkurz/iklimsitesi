@@ -73,3 +73,28 @@ a { color: var(--murekkep); }
 
 /* ortak.js çizimleri kutusunu doldursun */
 .termo > svg, .ikon > svg, .resim > svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- 3D oyunlar (oyun3d.js) ---------- */
+.o3-tuval { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: none; }
+.o3-kol { position: absolute; left: 18px; bottom: 18px; width: 132px; height: 132px; border-radius: 50%; background: rgba(255,255,255,.35); border: 3px solid rgba(35,38,74,.55); z-index: 12; touch-action: none; }
+.o3-topuz { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: #fff; border: 3px solid var(--murekkep); box-shadow: 0 3px 0 var(--murekkep); pointer-events: none; }
+.o3-dugmeler { position: absolute; right: 16px; bottom: 18px; display: grid; gap: 10px; z-index: 12; justify-items: end; }
+.o3-d { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--murekkep); background: rgba(255,255,255,.85); font-size: 22px; font-weight: 800; box-shadow: 0 3px 0 var(--murekkep); touch-action: none; }
+.o3-d.o3-eylem { width: auto; min-width: 84px; border-radius: 999px; padding: 0 16px; background: var(--gunes); font-size: 17px; }
+.o3-d.basili { transform: translateY(2px); box-shadow: 0 1px 0 var(--murekkep); }
+.gizli { display: none !important; }
+.o3-ok { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 11; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.92); border: 3px solid var(--murekkep); border-radius: 999px; padding: 2px 14px 2px 6px; font-weight: 800; pointer-events: none; }
+.o3-ok-ic { width: 34px; height: 34px; display: grid; place-items: center; font-size: 24px; color: var(--ates); transition: transform .1s linear; }
+.o3-ok-yazi { white-space: nowrap; }
+.o3-gorev { position: absolute; left: 10px; top: 10px; z-index: 11; background: rgba(255,255,255,.94); border: 3px solid var(--murekkep); border-radius: 16px; padding: 6px 12px; font-weight: 800; max-width: min(320px, 46vw); font-size: 15px; pointer-events: none; }
+.o3-gorev small { display: block; color: var(--soluk); font-size: 13px; }
+.o3-ust-sag { position: absolute; right: 10px; top: 10px; z-index: 11; display: grid; gap: 6px; justify-items: end; pointer-events: none; }
+.o3-ust-sag .rozetcik { background: rgba(255,241,184,.95); }
+.o3-ekran-tonu { position: absolute; inset: 0; pointer-events: none; z-index: 9; transition: background .4s; }
+.o3-klavye { position: absolute; left: 10px; bottom: 10px; z-index: 11; background: rgba(255,255,255,.85); border-radius: 12px; padding: 4px 10px; font-weight: 700; font-size: 13px; color: var(--soluk); pointer-events: none; }
+@media (max-width: 600px) {
+  .o3-kol { width: 112px; height: 112px; left: 12px; bottom: 12px; }
+  .o3-d { width: 56px; height: 56px; }
+  .o3-gorev { font-size: 13.5px; padding: 4px 9px; max-width: 58vw; }
+  .o3-ok { top: auto; bottom: 140px; font-size: 13px; }
+}
