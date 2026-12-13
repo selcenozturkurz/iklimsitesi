@@ -95,6 +95,8 @@
   .lejant .serit.genis { min-width: 120px; }
   .lejant .kare { width: 20px; height: 16px; border: 2px solid var(--murekkep); border-radius: 5px; }
   #b-harita { display: block; width: 100%; aspect-ratio: 1; touch-action: none; border: 3px solid var(--murekkep); border-radius: 14px; }
+  #d-harita { display: block; width: 100%; aspect-ratio: 2; touch-action: none; border: 3px solid var(--murekkep); border-radius: 14px; }
+  .sahne-kutu svg { display: block; width: 100%; height: auto; }
   .secenek { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; margin-top: 10px; cursor: pointer; }
   .secenek input { width: 20px; height: 20px; accent-color: var(--ates); margin: 0; }
   .cizgi-ornek { width: 30px; border-top: 3px dashed var(--ates); }
@@ -206,7 +208,7 @@
       <a class="makine" href="#co2"><span class="etiket">Aç</span><span class="ikon" data-ikon="grafik"></span><b>Havadaki CO₂</b><small>1958 → bugün</small></a>
       <a class="makine" href="#sicaklik"><span class="etiket">Aç</span><span class="ikon" data-ikon="gunes"></span><b>Sıcaklık şeritleri</b><small>1850 → bugün</small></a>
       <a class="makine" href="#buz"><span class="etiket">Aç</span><span class="ikon" data-ikon="buz"></span><b>Kutup buzu</b><small>1979 → bugün</small></a>
-      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="damla"></span><b>Deniz seviyesi</b><small>1993 → bugün</small></div>
+      <a class="makine" href="#deniz"><span class="etiket">Aç</span><span class="ikon" data-ikon="damla"></span><b>Deniz seviyesi</b><small>1880 → bugün</small></a>
     </div>
   </div>
 </section>
@@ -475,6 +477,73 @@
         Harita, günlük ve Eylül buz alanı: ABD Ulusal Kar ve Buz Veri Merkezi (NSIDC), Sea Ice Index, Sürüm 4 (<a href="https://nsidc.org/data/g02135/versions/4" target="_blank" rel="noopener">nsidc.org</a>; <span id="b-atif"></span>). Uydu ölçümü, 25 km ızgara.
         Kıyılar: Natural Earth 1:50m. İndirme: <span id="b-indirme"></span>.
         Buz alanı (extent): en az %15'i buzla kaplı deniz hücrelerinin toplam alanı. 1987'ye kadar uydu, Kuzey Kutbu'nun çevresindeki küçük bir daireyi göremiyordu; NSIDC'nin yaptığı gibi o daire buzla kaplı sayıldı.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Deniz seviyesi makinesi -->
+<section class="katman k2" id="deniz" hidden>
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="damla"></span>Deniz Seviyesi Zaman Makinesi</h2>
+    <p class="alt">Dünya denizleri 1880'den bugüne ne kadar yükseldi?</p>
+    <div class="kart">
+      <div class="ozon">
+        <div>
+          <div class="sahne-kutu" id="d-sahne"></div>
+          <div class="oynatici">
+            <button class="dugme" id="d-geri" aria-label="Bir yıl geri">◀</button>
+            <button class="dugme ana" id="d-oynat">▶ Oynat</button>
+            <button class="dugme" id="d-ileri" aria-label="Bir yıl ileri">▶</button>
+          </div>
+          <div class="surgu">
+            <span class="montreal" id="d-uydu">1993 uydular</span>
+            <input type="range" id="d-surgu" min="0" max="146" step="1" value="0" aria-label="Yıl seç">
+            <div class="uclar"><span id="d-uc-bas"></span><span id="d-uc-son"></span></div>
+          </div>
+        </div>
+        <div>
+          <p class="not" id="d-yukleniyor">Veri yükleniyor…</p>
+          <div class="gosterge-yil">
+            <span class="termo" id="d-termo"></span>
+            <div><div class="yil-buyuk" id="d-yil">1880</div><div class="yil-alt" id="d-yil-alt">yıllık ortalama</div></div>
+          </div>
+          <div class="kutular">
+            <div class="kutu mavi"><div class="e">1880'e göre</div><div class="d" id="k-deniz">–</div><div class="e">dünya ortalaması</div></div>
+            <div class="kutu sari"><div class="e">1993'ten bu yana</div><div class="d" id="k-uydu">–</div><div class="e" id="k-uydu-alt">uydu ölçümü</div></div>
+          </div>
+          <p class="not">Sahne gerçek ölçekte: kum kalesi 25 cm, kova 20 cm, yengeç 8 cm. Direkteki cetvel 1880'deki deniz seviyesinden başlar. Oynat ve suyun nereye kadar çıktığını izle.</p>
+          <p class="yer"><b>Uraz yazacak</b> Deniz neden yükseliyor (eriyen buzullar, ısınınca genleşen su)? Deniz buzunun erimesi deniz seviyesini neden pek değiştirmez? Türkiye'nin kıyı şehirleri için bu ne demek? Birkaç santimetre neden önemli?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart grafik-kart" style="margin-top:18px">
+      <h3>Dünyanın denizleri</h3>
+      <p class="aciklama">Her daire bir deniz ya da okyanus. Renk koyulaştıkça, 1993'ten o yıla kadar daha çok yükselmiş demektir. Bir daireye dokun, sayısını gör.</p>
+      <div class="harita-kutu">
+        <canvas id="d-harita" role="img" aria-label="Denizlerin 1993'ten bu yana yükselişi"></canvas>
+        <div class="harita-ipucu" id="d-ipucu"></div>
+        <div class="harita-yil co2-rozet" id="d-rozet" aria-hidden="true">1993</div>
+      </div>
+      <div class="lejant" id="d-lejant" aria-hidden="true"></div>
+      <details class="tablo"><summary>Sayıları tablo olarak gör</summary><div class="kap" id="d-bolge-tablo"></div></details>
+    </div>
+
+    <div class="kart grafik-kart" style="margin-top:18px">
+      <h3>1880'den bugüne</h3>
+      <p class="aciklama">Mavi: kıyılardaki gelgit ölçerlerden hesaplanan dünya ortalaması (gölge: belirsizlik). Turuncu: uydu ölçümleri. Çizgiler haritadaki yılla birlikte ilerler; dokununca o yıla gidersin.</p>
+      <div class="grafik" id="d-grafik"></div>
+      <details class="tablo"><summary>Sayıları tablo olarak gör</summary><div class="kap" id="d-tablo"></div></details>
+    </div>
+
+    <div class="kart" style="margin-top:18px">
+      <div class="kaynak" style="border:0;margin:0;padding:0">
+        <b>Kaynaklar.</b>
+        Uydu ölçümleri (1993–bugün): NASA, Earth Indicators: Sea Level (<a href="https://science.nasa.gov/earth/explore/earth-indicators/sea-level/" target="_blank" rel="noopener">science.nasa.gov</a>), son ölçüm <span id="d-son-tarih"></span>.
+        1880–2013: CSIRO, gelgit ölçerlerden yeniden hesaplanmış küresel ortalama deniz seviyesi (Church ve White, 2011), ABD Çevre Koruma Ajansı İklim Göstergeleri tablosu üzerinden (<a href="https://www.epa.gov/climate-indicators/climate-change-indicators-sea-level" target="_blank" rel="noopener">epa.gov</a>). İki seri, 1993–2012'deki ortak yıllarda eşitlenerek birleştirildi.
+        Denizler haritası: NOAA Uydu Altimetri Laboratuvarı, bölgesel deniz seviyesi serileri (yıllık döngü çıkarılmış), 1993–<span id="d-bolge-son"></span>. "Altimetry data are provided by NOAA Laboratory for Satellite Altimetry." (<a href="https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/" target="_blank" rel="noopener">star.nesdis.noaa.gov</a>).
+        Kara sınırları: Natural Earth. İndirme: <span id="d-indirme"></span>.
       </div>
     </div>
   </div>
@@ -1454,8 +1523,248 @@ window.BUZM = (() => {
   return { baslat, durdur, boyut, yilSec, oynat, durum: () => ({ secili, gorunen, oynuyor, N, hazir, kontur: kontur.length }) };
 })();
 
+/* ==================== Deniz seviyesi makinesi ==================== */
+window.DENIZM = (() => {
+  const el = (id) => document.getElementById(id);
+  const isaret = (v, k = 1) => (v >= 0 ? '+' : '−') + sayi(Math.abs(v), k);
+  const NS = 'http://www.w3.org/2000/svg';
+  let D = null, BY = [], BD = [], NY = 0, U = null, CS = null, BL = [], BSON = 0;
+  let secili = 0, gorunen = 0, oynuyor = false, animNo = 0, hazir = false;
+  const duzey = (t) => { const k0 = Math.floor(t), k1 = Math.min(NY - 1, k0 + 1), w = t - k0; return (BD[k0] * (1 - w) + BD[k1] * w) / 10; }; // cm, 1880'e göre
+
+  /* ---------- Kumsal sahnesi (gerçek ölçek: 1 cm = 9 birim) ---------- */
+  const SW = 640, SH = 400, CM = 9, Y0 = 336;                 // Y0: 1880 deniz seviyesi
+  const yuk = (cm) => Y0 - cm * CM;                            // yükseklik → y
+  const zemin = (x) => 34 - 36 * (x / 380);                    // kumsalın yüksekliği (cm), soldan sağa iner
+  const zx = (cm) => (380 * (34 - cm)) / 36;                   // o yükseklikteki kumsal noktası
+  let sEl = null;
+  function sahneCiz() {
+    const kum = [];
+    for (let x = 0; x <= SW; x += 20) kum.push(`${x},${Math.min(SH, yuk(Math.max(zemin(x), -7))).toFixed(1)}`);
+    const nesne = (cm, html) => `<g transform="translate(${zx(cm).toFixed(1)} ${yuk(cm).toFixed(1)})">${html}</g>`;
+    // kum kalesi 25 cm, kova 20 cm, yengeç 8 cm, deniz yıldızı (taban yüksekliği cm)
+    const kale = nesne(4, `<g fill="#E9C77B" stroke="#23264A" stroke-width="2.5" stroke-linejoin="round">
+        <path d="M-52 0 V-${10 * CM} h10 v-12 h10 v12 h12 v12 h10 V-${25 * CM - 18} h10 v-14 h10 v14 h10 V-${10 * CM - 12} h12 v-12 h10 v12 h10 V0 Z"/>
+        <path d="M2 0 v-26 a8 8 0 0 1 16 0 v26" fill="#B98F45"/></g>
+        <path d="M28 -${25 * CM - 2} v-26 l18 7 -18 7" fill="#FF6B3D" stroke="#23264A" stroke-width="2"/>`);
+    const kova = nesne(15, `<g stroke="#23264A" stroke-width="2.5" stroke-linejoin="round"><path d="M-30 0 L-38 -${20 * CM} H38 L30 0 Z" fill="#4FB6E8"/><path d="M-38 -${20 * CM} q38 -46 76 0" fill="none"/><rect x="-40" y="-${20 * CM + 4}" width="80" height="10" rx="4" fill="#2F86C8"/></g>`);
+    const yengec = nesne(23, `<g stroke="#23264A" stroke-width="2.2" fill="#FF6B3D"><path d="M-30 -4 l-12 8 M-28 -14 l-14 -2 M30 -4 l12 8 M28 -14 l14 -2" fill="none"/><ellipse cx="0" cy="-${4 * CM}" rx="34" ry="${4 * CM - 2}"/><circle cx="-38" cy="-62" r="10"/><circle cx="38" cy="-62" r="10"/><path d="M-30 -40 L-38 -54 M30 -40 L38 -54" fill="none"/><circle cx="-10" cy="-${8 * CM}" r="5" fill="#fff"/><circle cx="10" cy="-${8 * CM}" r="5" fill="#fff"/><circle cx="-10" cy="-${8 * CM}" r="2" fill="#23264A" stroke="none"/><circle cx="10" cy="-${8 * CM}" r="2" fill="#23264A" stroke="none"/></g>`);
+    // direk ve cetvel
+    const DX = 520, cetvel = [];
+    for (let cm = -4; cm <= 32; cm++) {
+      const y = yuk(cm), uzun = cm % 5 === 0;
+      cetvel.push(`<line x1="${DX + 14}" x2="${DX + 14 + (uzun ? 16 : 8)}" y1="${y}" y2="${y}" stroke="#23264A" stroke-width="${uzun ? 2.5 : 1.2}"/>`);
+      if (uzun && cm >= 0) cetvel.push(`<text x="${DX + 36}" y="${y + 5}" font-size="15" font-weight="800" fill="#23264A">${cm === 0 ? '0' : '+' + cm} cm</text>`);
+    }
+    el('d-sahne').innerHTML = `<svg viewBox="0 0 ${SW} ${SH}" role="img" aria-label="Kumsal sahnesi: deniz seviyesi" id="d-svg">
+      <defs><linearGradient id="d-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3F5"/><stop offset="1" stop-color="#DDF3FF"/></linearGradient>
+        <clipPath id="d-kirp"><rect width="${SW}" height="${SH}" rx="12"/></clipPath></defs>
+      <g clip-path="url(#d-kirp)">
+      <rect width="${SW}" height="${SH}" fill="url(#d-gok)"/>
+      <circle cx="80" cy="56" r="30" fill="#FFC93C"/><circle cx="80" cy="56" r="44" fill="#FFC93C" opacity=".25"/>
+      <g fill="#fff" opacity=".9"><ellipse cx="300" cy="50" rx="44" ry="16"/><ellipse cx="330" cy="40" rx="30" ry="16"/><ellipse cx="460" cy="70" rx="34" ry="12"/></g>
+      <polygon points="0,${SH} ${kum.join(' ')} ${SW},${SH}" fill="#F3DCA0" stroke="#C9A35B" stroke-width="2"/>
+      ${kale}${kova}${yengec}
+      <rect x="${DX}" y="${yuk(34)}" width="14" height="${SH - yuk(34)}" fill="#8A5A34" stroke="#23264A" stroke-width="2"/>
+      <rect x="${DX + 14}" y="${yuk(33)}" width="64" height="${yuk(-5) - yuk(33)}" fill="#fff" fill-opacity=".85" stroke="#23264A" stroke-width="2" rx="4"/>
+      ${cetvel.join('')}
+      <rect id="d-su" x="0" y="${Y0}" width="${SW}" height="${SH}" fill="#2F86C8" fill-opacity=".62"/>
+      <path id="d-dalga" d="" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+      <line x1="0" x2="${SW}" y1="${Y0}" y2="${Y0}" stroke="#23264A" stroke-width="2" stroke-dasharray="8 6"/>
+      <text x="14" y="${Y0 + 22}" font-size="15" font-weight="800" fill="#23264A">1880'deki deniz seviyesi</text>
+      <g id="d-etiket"><rect x="${DX - 104}" y="0" width="94" height="30" rx="10" fill="#fff" stroke="#23264A" stroke-width="2.5"/><text x="${DX - 57}" y="21" font-size="17" font-weight="800" fill="#23264A" text-anchor="middle" id="d-etiket-yazi"></text></g>
+      <g font-size="13" font-weight="800" fill="#565D80" text-anchor="middle">
+        <text x="${zx(4)}" y="${yuk(4) + 22}">kum kalesi</text><text x="${zx(15)}" y="${yuk(15) + 22}">kova</text><text x="${zx(23)}" y="${yuk(23) + 22}">yengeç</text>
+      </g>
+      </g>
+      <rect width="${SW}" height="${SH}" rx="12" fill="none" stroke="#23264A" stroke-width="3"/>
+    </svg>`;
+    sEl = { su: el('d-su'), dalga: el('d-dalga'), etiket: el('d-etiket'), yazi: el('d-etiket-yazi') };
+  }
+  let dalgaFaz = 0;
+  function sahneGuncelle(t) {
+    if (!sEl) return;
+    const cm = duzey(t), y = yuk(cm);
+    sEl.su.setAttribute('y', y);
+    let d = ''; for (let x = 0; x <= SW; x += 8) d += `${x ? 'L' : 'M'}${x} ${(y + Math.sin(x / 22 + dalgaFaz) * 2.2).toFixed(1)}`;
+    sEl.dalga.setAttribute('d', d);
+    sEl.etiket.setAttribute('transform', `translate(0 ${(y - 15).toFixed(1)})`);
+    sEl.yazi.textContent = `${isaret(cm)} cm`;
+  }
+
+  /* ---------- Denizler haritası ---------- */
+  const tv = el('d-harita'), cx = tv.getContext('2d');
+  let W = 0, H = 0, arka = null, r0 = 8;
+  const RENK = [[-2, '#EEF6FC'], [2, '#C6DBEF'], [6, '#6BAED6'], [10, '#2171B5'], [14, '#08519C'], [18, '#08306B']].map(([v, h]) => [v, [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16))]);
+  const renk = (v) => { if (v <= RENK[0][0]) return RENK[0][1]; for (let k = 1; k < RENK.length; k++) if (v <= RENK[k][0]) { const [a, ra] = RENK[k - 1], [b, rb] = RENK[k], f = (v - a) / (b - a); return ra.map((c, n) => Math.round(c + (rb[n] - c) * f)); } return RENK[RENK.length - 1][1]; };
+  const px = (lon) => ((lon + 180) / 360) * W, py = (lat) => ((90 - lat) / 180) * H;
+  function haritaHazirla() {
+    const css = tv.clientWidth; if (!css || !D) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.round(Math.min(1400, css * dpr)); H = Math.round(W / 2); tv.width = W; tv.height = H; r0 = Math.max(W / 75, 8 * dpr);
+    arka = document.createElement('canvas'); arka.width = W; arka.height = H;
+    const k = arka.getContext('2d');
+    k.fillStyle = '#DDF0FA'; k.fillRect(0, 0, W, H);
+    k.fillStyle = '#FBF7EC'; k.strokeStyle = 'rgba(35,38,74,.55)'; k.lineWidth = Math.max(1, W / 1000); k.lineJoin = 'round';
+    for (const p of window.CO2.kara) { k.beginPath(); p.forEach(([lon, lat], n) => (n ? k.lineTo(px(lon), py(lat)) : k.moveTo(px(lon), py(lat)))); k.closePath(); k.fill(); }
+    for (const p of window.CO2.kara) { k.beginPath(); let kalem = false; p.forEach(([lon, lat]) => { if (lat < -89) { kalem = false; return; } kalem ? k.lineTo(px(lon), py(lat)) : k.moveTo(px(lon), py(lat)); kalem = true; }); k.stroke(); }
+    haritaCiz(gorunen);
+  }
+  const bolgeYil = (t) => { const y = BY[0] + t; return Math.max(1993, Math.min(BSON, y)); };
+  function bolgeDeger(b, yy) { const fl = Math.floor(yy), i0 = b.yillar.indexOf(fl), i1 = b.yillar.indexOf(Math.min(BSON, fl + 1)), w = yy - fl; return (b.deger[i0] * (1 - w) + b.deger[i1] * w) / 10; }
+  function haritaCiz(t) {
+    if (!W) return;
+    cx.drawImage(arka, 0, 0);
+    const y = BY[0] + t, once = y < 1993, yy = bolgeYil(t), dpr = W / tv.clientWidth;
+    const fs = Math.max(W / 60, 11 * dpr);
+    for (const b of BL) {
+      const x = px(b.lon), yv = py(b.lat), v = once ? 0 : bolgeDeger(b, yy), r = b.kod === 'mds' ? r0 * 1.25 : r0;
+      cx.beginPath(); cx.arc(x, yv, r, 0, Math.PI * 2);
+      cx.fillStyle = once ? '#D5DCE4' : `rgb(${renk(v).join(',')})`; cx.fill();
+      cx.lineWidth = b.kod === 'mds' ? r0 / 3 : r0 / 5; cx.strokeStyle = b.kod === 'mds' ? '#23264A' : '#fff'; cx.stroke();
+    }
+    const ak = BL.find((b) => b.kod === 'mds');
+    if (ak && !once) {
+      const s = `Akdeniz ${isaret(bolgeDeger(ak, yy))} cm`, x = px(ak.lon) - r0 * 1.8, yv = py(ak.lat) + fs * 0.35;
+      cx.font = `800 ${Math.round(fs)}px Nunito, sans-serif`; cx.textAlign = 'right'; cx.lineJoin = 'round';
+      cx.lineWidth = fs / 3.5; cx.strokeStyle = '#fff'; cx.strokeText(s, x, yv); cx.fillStyle = '#23264A'; cx.fillText(s, x, yv);
+    }
+    if (once) {
+      const s = 'Uydular denizleri 1993\'te ölçmeye başladı';
+      cx.font = `800 ${Math.round(fs * 1.2)}px Nunito, sans-serif`; cx.textAlign = 'center';
+      cx.lineWidth = fs / 2.5; cx.strokeStyle = '#fff'; cx.strokeText(s, W / 2, H * 0.12); cx.fillStyle = '#23264A'; cx.fillText(s, W / 2, H * 0.12);
+    }
+    el('d-rozet').textContent = once ? 'henüz yok' : y > BSON ? `${BSON} (son)` : `1993 → ${Math.floor(yy)}`;
+  }
+  const ip = el('d-ipucu');
+  tv.addEventListener('pointermove', (e) => {
+    if (!W) return;
+    const r = tv.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * W, y = ((e.clientY - r.top) / r.height) * H;
+    let en = null, ed = 1e9;
+    for (const b of BL) { const d = Math.hypot(px(b.lon) - x, py(b.lat) - y); if (d < ed) { ed = d; en = b; } }
+    if (!en || ed > r0 * 2.2) { ip.style.display = 'none'; return; }
+    const yil = BY[0] + secili, yy = bolgeYil(secili);
+    ip.textContent = yil < 1993 ? `${en.ad} · uydu ölçümü 1993'te başlıyor` : `${en.ad} · 1993 → ${Math.floor(yy)}: ${isaret(bolgeDeger(en, Math.floor(yy)))} cm`;
+    ip.style.left = (e.clientX - r.left) + 'px'; ip.style.top = (e.clientY - r.top) + 'px'; ip.style.display = 'block';
+  });
+  tv.addEventListener('pointerleave', () => (ip.style.display = 'none'));
+
+  /* ---------- Uzun grafik ---------- */
+  let G = null, gEl = null, gDar = null;
+  const gx = (t) => G.sol + ((t - 1880) / (2027 - 1880)) * (G.w - G.sol - G.sag);
+  const gy = (cm) => G.ust + (1 - (cm + 4) / 34) * (G.h - G.ust - G.alt);
+  function grafikCiz(zorla = false) {
+    const kap = el('d-grafik'), dar = kap.clientWidth < 600;
+    if (!zorla && gDar === dar && gEl) return;
+    gDar = dar;
+    G = dar ? { w: 520, h: 420, sol: 50, sag: 12, ust: 30, alt: 40, F: 20 } : { w: 1000, h: 330, sol: 50, sag: 16, ust: 24, alt: 34, F: 13 };
+    const cs = CS.yillar.map((y, i) => `${i ? 'L' : 'M'}${gx(y + 0.5).toFixed(1)} ${gy(CS.deger[i] / 10).toFixed(1)}`).join('');
+    const bant = `M${CS.yillar.map((y, i) => `${gx(y + 0.5).toFixed(1)} ${gy(CS.ust[i] / 10).toFixed(1)}`).join(' L')} L${CS.yillar.map((y, i) => [y, i]).reverse().map(([y, i]) => `${gx(y + 0.5).toFixed(1)} ${gy(CS.alt[i] / 10).toFixed(1)}`).join(' L')} Z`;
+    const ud = U.x.map((x, i) => `${i ? 'L' : 'M'}${gx(x).toFixed(1)} ${gy((U.y[i] + U.baglama_farki) / 10).toFixed(1)}`).join('');
+    const yEt = [0, 5, 10, 15, 20, 25, 30].map((v) => `<line x1="${G.sol}" x2="${G.w - G.sag}" y1="${gy(v)}" y2="${gy(v)}" stroke="#E6EAF0"/><text x="${G.sol - 6}" y="${gy(v) + G.F / 3}" font-size="${G.F}" font-weight="800" fill="#565D80" text-anchor="end">${v}</text>`).join('');
+    const xEt = (dar ? [1900, 1950, 2000] : [1880, 1900, 1920, 1940, 1960, 1980, 2000, 2020]).map((y) => `<text x="${gx(y)}" y="${G.h - G.alt + G.F + 6}" font-size="${G.F}" font-weight="800" fill="#565D80" text-anchor="middle">${y}</text>`).join('');
+    const son = U.y.length - 1;
+    kap.innerHTML = `<svg viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="1880'den bugüne dünya ortalama deniz seviyesi: 1880'e göre ${sayi(BD[NY - 1] / 10)} santimetre">
+      <defs><clipPath id="dg-kirp"><rect id="dg-perde" x="0" y="0" width="0" height="${G.h}"/></clipPath></defs>
+      ${yEt}${xEt}<text x="${G.sol}" y="${G.ust - 10}" font-size="${G.F}" font-weight="800" fill="#565D80">cm (1880'e göre)</text>
+      <g opacity=".22"><path d="${bant}" fill="#2F86C8"/><path d="${cs}" fill="none" stroke="#1F5F99" stroke-width="2"/><path d="${ud}" fill="none" stroke="#E8641F" stroke-width="1.6"/></g>
+      <g clip-path="url(#dg-kirp)"><path d="${bant}" fill="#2F86C8" fill-opacity=".22"/><path d="${cs}" fill="none" stroke="#1F5F99" stroke-width="2.2" stroke-linejoin="round"/><path d="${ud}" fill="none" stroke="#E8641F" stroke-width="1.8" stroke-linejoin="round"/></g>
+      <text x="${gx(dar ? 1885 : 1915)}" y="${gy(dar ? 14 : 10)}" font-size="${G.F + 1}" font-weight="800" fill="#1F5F99">Gelgit ölçerler (CSIRO)</text>
+      <text x="${gx(dar ? 1950 : 1975)}" y="${gy(dar ? 28 : 26)}" font-size="${G.F + 1}" font-weight="800" fill="#C4501A">Uydular (NASA)</text>
+      <circle cx="${gx(U.x[son])}" cy="${gy((U.y[son] + U.baglama_farki) / 10)}" r="5" fill="#23264A" stroke="#fff" stroke-width="2"/>
+      <line id="dg-simdi" y1="${G.ust}" y2="${G.h - G.alt}" stroke="#23264A" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line id="dg-cizgi" y1="${G.ust}" y2="${G.h - G.alt}" stroke="#23264A" stroke-width="1" visibility="hidden"/>
+      <rect id="dg-alan" x="${G.sol}" y="${G.ust}" width="${G.w - G.sol - G.sag}" height="${G.h - G.ust - G.alt}" fill="transparent" style="cursor:pointer"/>
+    </svg><div class="ipucu" id="dg-ipucu"></div>`;
+    gEl = { perde: el('dg-perde'), simdi: el('dg-simdi') };
+    const alan = el('dg-alan'), gip = el('dg-ipucu'), cz = el('dg-cizgi');
+    const yilBul = (e) => { const r = alan.ownerSVGElement.getBoundingClientRect(), vx = ((e.clientX - r.left) / r.width) * G.w; return { y: Math.max(BY[0], Math.min(BY[NY - 1], Math.floor(1880 + ((vx - G.sol) / (G.w - G.sol - G.sag)) * (2027 - 1880)))), r }; };
+    alan.addEventListener('pointermove', (e) => {
+      const { y, r } = yilBul(e), x = gx(y + 0.5), ci = CS.yillar.indexOf(y), ui = U.yillar.indexOf(y);
+      cz.setAttribute('x1', x); cz.setAttribute('x2', x); cz.setAttribute('visibility', 'visible');
+      gip.textContent = `${y}: ${ci >= 0 ? 'gelgit ' + isaret(CS.deger[ci] / 10) + ' cm' : ''}${ci >= 0 && ui >= 0 ? ' · ' : ''}${ui >= 0 ? 'uydu ' + isaret((U.yillik[ui] + U.baglama_farki) / 10) + ' cm' : ''}`;
+      gip.style.left = Math.max(110, Math.min(r.width - 110, (x / G.w) * r.width)) + 'px'; gip.style.top = ((gy(BD[y - BY[0]] / 10) / G.h) * r.height) + 'px'; gip.style.display = 'block';
+    });
+    alan.addEventListener('pointerleave', () => { gip.style.display = 'none'; cz.setAttribute('visibility', 'hidden'); });
+    alan.addEventListener('click', (e) => { const { y } = yilBul(e); durdur(); yilSec(y - BY[0]); el('deniz').scrollIntoView({ behavior: azalt ? 'auto' : 'smooth' }); });
+    grafikIlerle(gorunen);
+  }
+  function grafikIlerle(t) {
+    if (!gEl) return;
+    const x = gx(BY[0] + t + 1);
+    gEl.perde.setAttribute('width', t >= NY - 1 && !oynuyor ? G.w : x);
+    gEl.simdi.setAttribute('x1', x); gEl.simdi.setAttribute('x2', x);
+  }
+
+  /* ---------- Durum ---------- */
+  function ciz(t) { if (!Number.isFinite(t)) return; sahneGuncelle(t); haritaCiz(t); grafikIlerle(t); }
+  function yilSec(k, { haritaCiz: hc = true } = {}) {
+    if (!Number.isFinite(k)) return;
+    secili = k = Math.max(0, Math.min(NY - 1, k));
+    if (hc) { gorunen = k; ciz(k); }
+    const y = BY[k], cm = BD[k] / 10, ui = U.yillar.indexOf(y), u0 = U.yillik[0];
+    el('d-yil').textContent = y; el('d-surgu').value = k;
+    el('d-yil-alt').textContent = y === U.yillar[U.yillar.length - 1] && U.son_tarih.slice(5, 7) !== '12' ? `yıllık ortalama (Ocak–${AYLAR[+U.son_tarih.slice(5, 7) - 1]})` : 'yıllık ortalama';
+    el('k-deniz').innerHTML = `${isaret(cm)} <small>cm</small>`;
+    el('k-uydu').innerHTML = ui < 0 ? '–' : `${isaret((U.yillik[ui] - u0) / 10)} <small>cm</small>`;
+    el('k-uydu-alt').textContent = ui < 0 ? 'uydular 1993\'te başladı' : 'uydu ölçümü';
+    el('d-termo').innerHTML = termoSVG(cm < 10 ? 'serin' : cm < 20 ? 'mutlu' : 'sicak');
+    el('d-svg') && el('d-svg').setAttribute('aria-label', `${y}: dünya denizleri 1880'e göre ${isaret(cm)} santimetre.`);
+  }
+  const HIZ = 6;
+  const dugme = () => (el('d-oynat').textContent = oynuyor ? '⏸ Durdur' : '▶ Oynat');
+  function oynat() {
+    if (oynuyor) { oynuyor = false; dugme(); return; }
+    if (azalt) { yilSec(NY - 1); return; }
+    oynuyor = true; dugme();
+    let t = secili >= NY - 1 ? 0 : secili, once = performance.now();
+    const no = ++animNo;
+    const kare = (simdi) => {
+      if (!oynuyor || no !== animNo) return;
+      t = Math.min(NY - 1, t + ((simdi - once) / 1000) * HIZ); once = simdi; dalgaFaz += 0.15;
+      gorunen = t; ciz(t);
+      const m = Math.floor(t); if (m !== secili) yilSec(m, { haritaCiz: false });
+      if (t >= NY - 1) { oynuyor = false; yilSec(NY - 1); dugme(); return; }
+      requestAnimationFrame(kare);
+    };
+    requestAnimationFrame(kare);
+  }
+  const durdur = () => { if (oynuyor) { oynuyor = false; dugme(); } };
+
+  function kur() {
+    D = window.DENIZ; BY = D.birlesik.yillar; BD = D.birlesik.deger; NY = BY.length; U = D.uydu; CS = D.csiro; BL = D.bolgeler; BSON = D.bolge_son_yil;
+    el('d-yukleniyor').hidden = true;
+    el('d-son-tarih').textContent = tarihYaz(U.son_tarih); el('d-indirme').textContent = tarihYaz(D.indirme); el('d-bolge-son').textContent = BSON;
+    el('d-lejant').innerHTML = `<span>−${-RENK[0][0]} cm</span><span class="serit genis" style="background:linear-gradient(90deg, ${RENK.map(([, r]) => `rgb(${r.join(',')})`).join(',')})"></span><span>+${RENK[RENK.length - 1][0]} cm</span><span class="kare" style="background:#fff;border-width:3px;border-radius:50%"></span><span>Akdeniz</span>`;
+    const surgu = el('d-surgu'); surgu.max = NY - 1;
+    surgu.addEventListener('input', (e) => { durdur(); yilSec(+e.target.value); });
+    el('d-uc-bas').textContent = BY[0]; el('d-uc-son').textContent = BY[NY - 1];
+    const o = (1993 - BY[0]) / (NY - 1); el('d-uydu').style.left = `calc(${o * 100}% + ${(0.5 - o) * 16}px)`;
+    el('d-oynat').onclick = oynat;
+    el('d-geri').onclick = () => { durdur(); yilSec(secili - 1); };
+    el('d-ileri').onclick = () => { durdur(); yilSec(secili + 1); };
+    const son = (b) => b.deger[b.yillar.indexOf(BSON)] / 10;
+    el('d-bolge-tablo').innerHTML = `<table><thead><tr><th>Deniz / okyanus</th><th>1993 → ${BSON} (cm)</th></tr></thead><tbody>${[...BL].sort((a, b) => son(b) - son(a)).map((b) => `<tr><td>${b.ad}</td><td>${isaret(son(b))}</td></tr>`).join('')}</tbody></table>`;
+    el('d-tablo').innerHTML = `<table><thead><tr><th>Yıl</th><th>Dünya ortalaması, 1880'e göre (cm)</th><th>Ölçüm</th></tr></thead><tbody>${BY.map((y, k) => [y, k]).reverse().map(([y, k]) => `<tr><td>${y}</td><td>${isaret(BD[k] / 10)}</td><td>${y >= 1993 ? 'uydu' : 'gelgit ölçer'}</td></tr>`).join('')}</tbody></table>`;
+    sahneCiz();
+    grafikCiz(true);
+    haritaHazirla();
+    yilSec(0);
+    hazir = true;
+  }
+  function baslat() {
+    if (window.DENIZ) return kur();
+    const s = document.createElement('script');
+    s.src = 'veriler-deniz.js'; s.onload = kur;
+    s.onerror = () => (el('d-yukleniyor').textContent = 'Veri yüklenemedi. Sayfayı yenilemeyi dene.');
+    document.head.appendChild(s);
+  }
+  const boyut = () => { if (hazir) { grafikCiz(); haritaHazirla(); } };
+  return { baslat, durdur, boyut, yilSec, oynat, durum: () => ({ secili, gorunen, oynuyor, W, hazir, cm: BD.length ? BD[secili] / 10 : null }) };
+})();
+
 /* ==================== Makine sekmeleri ==================== */
-const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M, sicaklik: window.SICM, buz: window.BUZM };
+const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M, sicaklik: window.SICM, buz: window.BUZM, deniz: window.DENIZM };
 let acikMakine = null; const baslatildi = {};
 function makineAc(id) {
   if (!MAKINELER[id] || acikMakine === id) return;
