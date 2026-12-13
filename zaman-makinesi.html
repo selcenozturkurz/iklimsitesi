@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Zaman Makinesi · iklimsitesi (taslak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<script src="veriler-ozon.js"></script>
+<style>
+  /* Zaman Makinesi: gerçek verilerle geçmişe yolculuk. İlk makine: ozon deliği. */
+  :root { --yaprak: #2FB36F; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D; --murekkep: #23264A; --soluk: #565D80; --mor: #7B5CC4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: #BFE6F5; }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .taslak-not { background: var(--murekkep); color: #fff; text-align: center; font-size: 13px; padding: 6px; }
+
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; text-decoration: none; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; text-decoration: none; }
+  nav a.aktif { background: var(--yaprak); color: #fff; }
+
+  /* Üst manzara: gece gökyüzünden sabaha (zamanda yolculuk) */
+  .manzara { position: relative; height: 330px; overflow: hidden; }
+  .manzara svg.arka { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sahne { position: absolute; left: 0; right: 0; bottom: 34px; max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .yol { font-weight: 800; font-size: 14px; opacity: .85; margin-bottom: 6px; color: #fff; }
+  .sahne h1 { font-size: clamp(34px, 5vw, 54px); color: #fff; text-shadow: 0 3px 0 rgba(35,38,74,.45); }
+  .sahne p.alt { margin: 6px 0 0; font-weight: 800; color: #fff; font-size: 18px; text-shadow: 0 2px 0 rgba(35,38,74,.35); }
+  .termo-kose { display: flex; align-items: flex-end; gap: 10px; }
+  .termo-kose .termo { width: 110px; height: 114px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-8px); } }
+  .balon { background: #fff; border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 260px; margin-bottom: 64px; box-shadow: 0 4px 0 var(--murekkep); }
+
+  .katman { padding: 28px 0 36px; }
+  .k1 { background: linear-gradient(#2FB36F, #25A062); color: #fff; }
+  .k2 { background: linear-gradient(#25A062, #1E8A52); color: #fff; }
+  .k3 { background: linear-gradient(#8A5A34, #6E4527); color: #fff; }
+  .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .katman > .ic > h2 { font-size: 30px; display: flex; align-items: center; gap: 10px; }
+  .katman > .ic > h2 .ikon { width: 38px; height: 38px; }
+  .katman > .ic > p.alt { margin: 4px 0 16px; font-weight: 700; opacity: .9; }
+  .kart { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 22px; box-shadow: 0 5px 0 rgba(0,0,0,.25); padding: 18px 20px; }
+
+  /* Makine seçici */
+  .makineler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .makine { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 20px; padding: 12px; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; box-shadow: 0 5px 0 rgba(0,0,0,.25); position: relative; }
+  .makine .ikon { width: 56px; height: 56px; }
+  .makine b { font-family: 'Baloo 2', sans-serif; font-size: 18px; line-height: 1.1; }
+  .makine small { font-weight: 800; color: var(--soluk); }
+  .makine.aktif { background: #FFF1B8; outline: 4px solid var(--gunes); outline-offset: -1px; }
+  .makine.yakinda { opacity: .7; }
+  .makine .etiket { position: absolute; top: -10px; right: 10px; background: var(--murekkep); color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 1px 9px; }
+  .makine.aktif .etiket { background: var(--ates); }
+
+  /* Ozon makinesi */
+  .ozon { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .harita-kutu { position: relative; }
+  #harita { display: block; width: 100%; aspect-ratio: 1; touch-action: none; }
+  .harita-yil { position: absolute; left: 0; top: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: clamp(26px, 6vw, 40px); background: #fff; border: 3px solid var(--murekkep); border-radius: 16px; padding: 0 12px; box-shadow: 0 4px 0 var(--murekkep); line-height: 1.3; }
+  .harita-ipucu { position: absolute; pointer-events: none; background: #fff; border: 2.5px solid var(--murekkep); border-radius: 12px; padding: 4px 10px; font-weight: 800; font-size: 14px; white-space: nowrap; transform: translate(-50%, -130%); display: none; z-index: 3; }
+  .gosterge-yil { display: flex; align-items: center; gap: 14px; }
+  .gosterge-yil .termo { width: 86px; height: 90px; flex: none; }
+  .yil-buyuk { font-family: 'Baloo 2', sans-serif; font-size: 76px; font-weight: 800; line-height: .9; }
+  .yil-alt { font-weight: 800; color: var(--soluk); }
+  .kutular { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+  .kutu { border: 3px solid var(--murekkep); border-radius: 16px; padding: 10px 12px; }
+  .kutu .e { font-weight: 800; font-size: 13.5px; color: var(--soluk); }
+  .kutu .d { font-family: 'Baloo 2', sans-serif; font-size: 32px; font-weight: 800; line-height: 1.05; }
+  .kutu .d small { font-size: 16px; color: var(--soluk); }
+  .kutu.mavi { background: #DDF3FF; } .kutu.sari { background: #FFF1B8; }
+  .not { font-weight: 700; font-size: 14px; color: var(--soluk); margin: 6px 0 0; }
+  .lejant { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 800; font-size: 13.5px; margin-top: 8px; }
+  .lejant .serit { flex: 1; min-width: 160px; height: 16px; border: 2px solid var(--murekkep); border-radius: 999px; }
+  .lejant .delik { width: 34px; height: 16px; border: 2px dashed var(--murekkep); border-radius: 6px; background: repeating-linear-gradient(45deg, #F4F8FC 0 4px, #C9B6E8 4px 6px); }
+
+  /* Oynatıcı */
+  .oynatici { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .dugme { border: 3px solid var(--murekkep); border-radius: 999px; background: #fff; font-weight: 800; padding: 6px 14px; box-shadow: 0 3px 0 var(--murekkep); min-height: 44px; }
+  .dugme.ana { background: var(--gunes); min-width: 118px; }
+  .dugme:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--murekkep); }
+  .surgu { position: relative; flex: 1 1 260px; padding-top: 22px; }
+  .surgu input { width: 100%; accent-color: var(--ates); height: 28px; margin: 0; }
+  .surgu .montreal { position: absolute; top: 0; transform: translateX(-50%); font-size: 12px; font-weight: 800; background: var(--yaprak); color: #fff; border-radius: 999px; padding: 0 8px; white-space: nowrap; }
+  .surgu .montreal::after { content: ''; position: absolute; left: 50%; top: 100%; height: 12px; border-left: 2px solid var(--yaprak); }
+  .surgu .uclar { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 800; color: var(--soluk); }
+
+  /* Grafikler */
+  .grafik-kart h3 { font-size: 24px; margin-bottom: 4px; }
+  .grafik-kart .aciklama { font-weight: 700; color: var(--soluk); margin: 0 0 10px; }
+  .yil-secici { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
+  .yil-secici button { border: 2.5px solid var(--murekkep); border-radius: 999px; background: #fff; font-weight: 800; padding: 3px 12px; min-height: 36px; }
+  .yil-secici button.secili { background: var(--murekkep); color: #fff; }
+  .grafik { position: relative; }
+  .grafik svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .grafik .ipucu { position: absolute; pointer-events: none; background: #fff; border: 2.5px solid var(--murekkep); border-radius: 12px; padding: 4px 10px; font-weight: 800; font-size: 14px; white-space: nowrap; display: none; transform: translate(-50%, -115%); z-index: 3; }
+  .ikili { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 18px; }
+  details.tablo { margin-top: 10px; font-weight: 700; }
+  details.tablo summary { cursor: pointer; font-weight: 800; color: #1F6FB2; }
+  details.tablo .kap { max-height: 260px; overflow: auto; margin-top: 6px; border: 2px solid #D5DCE4; border-radius: 10px; }
+  details.tablo table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  details.tablo th, details.tablo td { padding: 4px 10px; text-align: left; border-bottom: 1px solid #EEF1F5; }
+  details.tablo th { position: sticky; top: 0; background: #F4F6FA; }
+
+  .yer { font-weight: 700; color: var(--soluk); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(35,38,74,.05) 8px 16px); border-radius: 10px; padding: 8px 10px; margin: 12px 0 0; font-size: 14.5px; }
+  .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
+  .kaynak { border-top: 2px dashed #D5DCE4; padding-top: 8px; margin-top: 12px; font-size: 13.5px; font-weight: 700; color: var(--soluk); }
+  .kaynak a { font-weight: 800; color: #1F6FB2; }
+
+  footer { background: #3F2616; color: #F2DCC4; text-align: center; font-weight: 700; padding: 22px 20px 34px; font-size: 14px; }
+  footer a { color: #fff; }
+
+  @media (max-width: 960px) {
+    .ozon, .ikili { grid-template-columns: minmax(0, 1fr); }
+    .makineler { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    header { position: static; background: #BFE6F5; }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    .logo { color: var(--murekkep); text-shadow: none; }
+    nav { margin-left: 0; }
+    .manzara { height: 250px; } .sahne { bottom: 26px; }
+    .termo-kose .termo { width: 76px; height: 80px; } .balon { display: none; }
+    .makineler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kart { padding: 14px; }
+    .yil-buyuk { font-size: 58px; } .gosterge-yil .termo { width: 64px; height: 68px; }
+    .kutu .d { font-size: 24px; }
+    .lejant .serit { min-width: 90px; }
+    .lejant { font-size: 12.5px; gap: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .termo-kose .termo { animation: none; } }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK · Zaman Makinesi. Haritalar ve sayılar gerçek ve kaynaklı; "Uraz yazacak" alanları sonra doldurulacak.</div>
+<header>
+  <div class="ust">
+    <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a><a href="#">Başlamadan Önce</a><a href="temel-kavramlar.html">Temel Kavramlar</a><a href="guncel-veriler.html">Güncel Veriler</a><a class="aktif" href="zaman-makinesi.html">Zaman Makinesi</a>
+      <a href="#">Challengelar</a><a href="#">Videolar</a><a href="#">Lab</a><a href="oyunlar/">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="manzara">
+  <svg class="arka" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="zaman" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23264A"/><stop offset=".45" stop-color="#5B4BA8"/><stop offset=".8" stop-color="#4FB6E8"/><stop offset="1" stop-color="#8FD3F5"/></linearGradient></defs>
+    <rect width="1200" height="330" fill="url(#zaman)"/>
+    <g fill="#fff"><circle cx="80" cy="60" r="2.5"/><circle cx="160" cy="120" r="1.8"/><circle cx="250" cy="50" r="2"/><circle cx="330" cy="140" r="1.6"/><circle cx="420" cy="80" r="2.2"/><circle cx="520" cy="40" r="1.6"/><circle cx="210" cy="190" r="1.5"/></g>
+    <g transform="translate(130 110)"><circle r="34" fill="#FFF1B8"/><circle cx="12" cy="-6" r="30" fill="#23264A" opacity=".85"/></g>
+    <g transform="translate(1070 95)"><circle r="46" fill="#FFC93C"/><circle r="68" fill="#FFC93C" opacity=".22"/></g>
+    <!-- saat -->
+    <g transform="translate(640 120)" stroke="#fff" stroke-width="5" fill="none" opacity=".35"><circle r="62"/><path d="M0 0 V-40 M0 0 L28 18" stroke-linecap="round"/></g>
+    <path d="M0 230 C180 190 330 200 470 225 C620 250 760 180 920 195 C1040 205 1120 185 1200 200 V330 H0Z" fill="#8BE0AE"/>
+    <path d="M0 285 C220 245 400 255 580 275 C780 297 980 250 1200 268 V330 H0Z" fill="#2FB36F"/>
+  </svg>
+  <div class="sahne">
+    <div>
+      <div class="yol"><a href="index.html">Ana Sayfa</a> › Zaman Makinesi</div>
+      <h1>Zaman Makinesi</h1>
+      <p class="alt">Gerçek verilerle geçmişe yolculuk yap</p>
+    </div>
+    <div class="termo-kose">
+      <div class="balon">Bir yıl seç, Dünya'nın o zamanki hâlini gör!</div>
+      <span class="termo" data-termo="mutlu"></span>
+    </div>
+  </div>
+</section>
+
+<!-- Makine seçici -->
+<section class="katman k1">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="kumsaati"></span>Makineler</h2>
+    <p class="alt">Her makine başka bir gerçek veriyi zamanda oynatır.</p>
+    <div class="makineler">
+      <a class="makine aktif" href="#ozon"><span class="etiket">Aç</span><span class="ikon" data-ikon="gunes"></span><b>Ozon deliği</b><small>1979 → bugün</small></a>
+      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="grafik"></span><b>Havadaki CO₂</b><small>1959 → bugün</small></div>
+      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="gunes"></span><b>Sıcaklık şeritleri</b><small>1880 → bugün</small></div>
+      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="buz"></span><b>Kutup buzu</b><small>1979 → bugün</small></div>
+      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="damla"></span><b>Deniz seviyesi</b><small>1993 → bugün</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- Ozon makinesi -->
+<section class="katman k2" id="ozon">
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="gunes"></span>Ozon Deliği Zaman Makinesi</h2>
+    <p class="alt">Güney Kutbu'nun üstündeki ozon kalkanı, her yılın Ekim ayında</p>
+    <div class="kart">
+      <div class="ozon">
+        <div>
+          <div class="harita-kutu">
+            <canvas id="harita" role="img" aria-label="Güney Kutbu ozon haritası"></canvas>
+            <div class="harita-ipucu" id="harita-ipucu"></div>
+            <div class="harita-yil" id="harita-yil" aria-hidden="true">1979</div>
+          </div>
+          <div class="lejant" aria-hidden="true">
+            <span class="delik"></span><span>Delik</span>
+            <span>İnce</span><span class="serit" id="lejant-serit"></span><span>Kalın kalkan</span>
+          </div>
+          <div class="oynatici">
+            <button class="dugme" id="geri" aria-label="Bir yıl geri">◀</button>
+            <button class="dugme ana" id="oynat">▶ Oynat</button>
+            <button class="dugme" id="ileri" aria-label="Bir yıl ileri">▶</button>
+          </div>
+          <div class="surgu">
+            <span class="montreal" id="montreal">1987 Montreal</span>
+            <input type="range" id="surgu" min="1979" max="2025" step="1" value="1979" aria-label="Yıl seç">
+            <div class="uclar"><span id="uc-bas">1979</span><span id="uc-son">2025</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="gosterge-yil">
+            <span class="termo" id="ozon-termo"></span>
+            <div><div class="yil-buyuk" id="yil">1979</div><div class="yil-alt" id="yil-alt">Ekim ayı ortalaması</div></div>
+          </div>
+          <div class="kutular">
+            <div class="kutu mavi"><div class="e">Deliğin en büyük hâli</div><div class="d" id="k-alan">–</div><div class="e" id="k-tarih"></div></div>
+            <div class="kutu sari"><div class="e">Bu kadar büyük:</div><div class="d" id="k-turkiye">–</div><div class="e">Türkiye'nin yüzölçümüyle karşılaştırma</div></div>
+          </div>
+          <p class="yer"><b>Uraz yazacak</b> Ozon tabakası nedir, bizi neden korur? Delik neden Güney Kutbu'nda ve neden Eylül–Ekim'de açılır? 1987'de Montreal'de ülkeler ne kararı aldı? (Not: ozon deliği ile küresel ısınma farklı konular. Bunu çocuklara açıklamak iyi olur.)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ikili">
+      <div class="kart grafik-kart">
+        <h3>Bir yılın hikâyesi</h3>
+        <p class="aciklama">Delik her yıl Ağustos'ta açılır, Eylül–Ekim'de en büyük hâline ulaşır, sonra kapanır.</p>
+        <div class="yil-secici" id="mevsim-secici"></div>
+        <div class="grafik" id="mevsim"></div>
+        <div class="oynatici"><button class="dugme ana" id="mevsim-oynat">▶ Mevsimi oynat</button></div>
+      </div>
+      <div class="kart grafik-kart">
+        <h3>Bütün yıllar</h3>
+        <p class="aciklama">Her çubuk bir yılda deliğin en büyük hâli. Bir çubuğa dokun, haritada o yıla git.</p>
+        <div class="grafik" id="yillar"></div>
+        <details class="tablo"><summary>Sayıları tablo olarak gör</summary><div class="kap" id="tablo"></div></details>
+      </div>
+    </div>
+
+    <div class="kart" style="margin-top:18px">
+      <div class="kaynak" style="border:0;margin:0;padding:0">
+        <b>Kaynaklar.</b>
+        Harita: KNMI/TEMIS, Multi Sensor Reanalysis 2 (MSR-2), aylık toplam ozon, 1979–<span id="harita-son"></span> (<a href="https://www.temis.nl/protocols/O3global.php" target="_blank" rel="noopener">temis.nl</a>; van der A, Allaart ve Eskes, 2015, doi:10.21944/temis-ozone-msr2).
+        Günlük delik büyüklüğü (220 DU altındaki alan): KNMI/TEMIS ozon deliği arşivi (<a href="https://www.temis.nl/protocols/o3hole/o3_history.php" target="_blank" rel="noopener">temis.nl</a>).
+        Kara sınırları: Natural Earth. İndirme: <span id="indirme"></span>.
+        Haritada ozon, kalınlığına göre gösterilir: 1 DU (Dobson birimi), yerde sıkıştırılınca 0,01 mm kalınlığında ozon tabakası demektir. 220 DU altı "delik" sayılır.
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>iklimsitesi · Uraz'ın TÜBİTAK 2204-B projesi · <a href="kaynaklar.html">Kaynaklar</a></footer>
+
+<script>
+const O = window.OZON, HG = O.harita, GL = O.gunluk;
+const TURKIYE = 0.783562;      // Türkiye'nin yüzölçümü, milyon km²
+const ANTARKTIKA = 14.2;        // Antarktika kıtasının yüzölçümü, milyon km²
+const DELIK = 220;              // DU: bunun altı ozon deliği sayılır
+const sayi = (x, k = 1) => x.toLocaleString('tr-TR', { maximumFractionDigits: k, minimumFractionDigits: k });
+const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const tarihYaz = (iso) => { const [y, a, g] = iso.split('-').map(Number); return `${g} ${AYLAR[a - 1]} ${y}`; };
+const azalt = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Veriyi aç ---------- */
+const izgara = HG.veri.map((b64) => { const s = atob(b64), a = new Float32Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) * 2; return a; });
+const HARITA_ILK = HG.yillar[0], HARITA_SON = HG.yillar[HG.yillar.length - 1];
+const SINIR = HG.enlem0 + HG.satir * HG.enlem_adim - HG.enlem_adim / 2; // yaklaşık -40
+const enBuyuk = (y) => { const i = GL.yillar.indexOf(y); return i < 0 ? null : { alan: GL.en_buyuk[i], tarih: GL.en_buyuk_tarih[i] }; };
+
+/* ---------- Renk ölçeği: tek ton (mavi), az ozon açık, çok ozon koyu ---------- */
+const DURAKLAR = [[100, [251, 253, 255]], [220, [214, 236, 250]], [260, [159, 211, 242]], [300, [95, 178, 230]], [350, [47, 134, 200]], [420, [27, 94, 158]], [500, [18, 63, 110]]];
+function renk(du) {
+  if (du <= DURAKLAR[0][0]) return DURAKLAR[0][1];
+  for (let k = 1; k < DURAKLAR.length; k++) {
+    const [d1, r1] = DURAKLAR[k];
+    if (du <= d1) { const [d0, r0] = DURAKLAR[k - 1], t = (du - d0) / (d1 - d0); return [0, 1, 2].map((c) => r0[c] + (r1[c] - r0[c]) * t); }
+  }
+  return DURAKLAR[DURAKLAR.length - 1][1];
+}
+document.getElementById('lejant-serit').style.background = `linear-gradient(90deg, ${DURAKLAR.slice(1).map(([, r]) => `rgb(${r.join(',')})`).join(',')})`;
+
+/* ---------- Kutup haritası (Güney Kutbu merkezde, 0° boylam yukarıda) ---------- */
+const tuval = document.getElementById('harita'), c = tuval.getContext('2d');
+let N = 0, R = 0, arama = null, gorunen = HARITA_ILK;
+const TARAMA = 1.6; // delik dokusu yoğunluğu
+
+function hazirla() {
+  const css = tuval.clientWidth, dpr = Math.min(2, window.devicePixelRatio || 1);
+  N = Math.round(Math.min(760, css * dpr)); tuval.width = tuval.height = N; R = N / 2 - N * 0.02;
+  // her piksel için ızgaradaki yerini bir kez hesapla
+  arama = { i: new Float32Array(N * N), j: new Float32Array(N * N), ic: new Uint8Array(N * N) };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    const dx = x + 0.5 - N / 2, dy = y + 0.5 - N / 2, r = Math.hypot(dx, dy), k = y * N + x;
+    if (r > R) continue;
+    const enlem = -90 + (r / R) * (90 + SINIR);
+    const boylam = Math.atan2(dx, -dy) * 180 / Math.PI;
+    arama.ic[k] = 1;
+    arama.i[k] = Math.max(0, Math.min(HG.satir - 1.001, (enlem - HG.enlem0) / HG.enlem_adim));
+    arama.j[k] = ((((boylam - HG.boylam0) / HG.boylam_adim) % HG.sutun) + HG.sutun) % HG.sutun;
+  }
+  ciz(gorunen);
+}
+
+function deger(g, fi, fj) {
+  const i0 = Math.floor(fi), j0 = Math.floor(fj), i1 = i0 + 1, j1 = (j0 + 1) % HG.sutun, a = fi - i0, b = fj - j0, S = HG.sutun;
+  return (g[i0 * S + j0] * (1 - b) + g[i0 * S + j1] * b) * (1 - a) + (g[i1 * S + j0] * (1 - b) + g[i1 * S + j1] * b) * a;
+}
+
+let sonDegerler = null;
+function ciz(t) {
+  // t: yıl (ondalıklı olabilir: iki yıl arası yumuşak geçiş)
+  t = Math.max(HARITA_ILK, Math.min(HARITA_SON, t));
+  const k0 = Math.floor(t) - HARITA_ILK, k1 = Math.min(k0 + 1, izgara.length - 1), w = t - Math.floor(t);
+  const g0 = izgara[k0], g1 = izgara[k1];
+  const img = c.createImageData(N, N), p = img.data, deg = new Float32Array(N * N);
+  for (let k = 0; k < N * N; k++) {
+    if (!arama.ic[k]) continue;
+    const v0 = deger(g0, arama.i[k], arama.j[k]), v = w ? v0 * (1 - w) + deger(g1, arama.i[k], arama.j[k]) * w : v0;
+    deg[k] = v;
+    let rgb = renk(v);
+    if (v < DELIK) { const x = k % N, y = (k / N) | 0; if ((x + y) % Math.round(N / 90) < TARAMA * (N / 500)) rgb = [201, 182, 232]; }
+    p[k * 4] = rgb[0]; p[k * 4 + 1] = rgb[1]; p[k * 4 + 2] = rgb[2]; p[k * 4 + 3] = 255;
+  }
+  // delik sınırı: 220 DU çizgisi (koyu)
+  const kalin = Math.max(1, Math.round(N / 300));
+  for (let y = kalin; y < N - kalin; y++) for (let x = kalin; x < N - kalin; x++) {
+    const k = y * N + x; if (!arama.ic[k] || deg[k] >= DELIK) continue;
+    if (deg[k - kalin] >= DELIK || deg[k + kalin] >= DELIK || deg[k - kalin * N] >= DELIK || deg[k + kalin * N] >= DELIK) { p[k * 4] = 35; p[k * 4 + 1] = 38; p[k * 4 + 2] = 74; }
+  }
+  c.clearRect(0, 0, N, N);
+  c.putImageData(img, 0, 0);
+  sonDegerler = deg;
+  // kara sınırları ve enlem halkaları
+  c.save(); c.beginPath(); c.arc(N / 2, N / 2, R, 0, Math.PI * 2); c.clip();
+  const proj = (lon, lat) => { const r = ((lat + 90) / (90 + SINIR)) * R, a = lon * Math.PI / 180; return [N / 2 + r * Math.sin(a), N / 2 - r * Math.cos(a)]; };
+  c.strokeStyle = 'rgba(35,38,74,.25)'; c.lineWidth = N / 500; c.setLineDash([N / 120, N / 120]);
+  for (const en of [-80, -70, -60, -50]) { c.beginPath(); c.arc(N / 2, N / 2, ((en + 90) / (90 + SINIR)) * R, 0, Math.PI * 2); c.stroke(); }
+  c.setLineDash([]);
+  c.strokeStyle = '#23264A'; c.lineWidth = N / 260; c.lineJoin = 'round';
+  for (const parca of O.kara) {
+    // Antarktika çokgeni 180° boylamında kutba inen yapay bir kenar içeriyor: -89°'un güneyindeki noktalarda kalemi kaldır
+    c.beginPath(); let kalem = false;
+    parca.forEach(([lon, lat]) => { if (lat < -89) { kalem = false; return; } const [x, y] = proj(lon, lat); kalem ? c.lineTo(x, y) : c.moveTo(x, y); kalem = true; });
+    c.stroke();
+  }
+  c.restore();
+  c.strokeStyle = '#23264A'; c.lineWidth = N / 160; c.beginPath(); c.arc(N / 2, N / 2, R, 0, Math.PI * 2); c.stroke();
+  // Güney Kutbu noktası
+  c.fillStyle = '#FF6B3D'; c.strokeStyle = '#23264A'; c.lineWidth = N / 400; c.beginPath(); c.arc(N / 2, N / 2, N / 110, 0, Math.PI * 2); c.fill(); c.stroke();
+  c.fillStyle = '#23264A'; c.font = `800 ${Math.round(N / 34)}px Nunito, sans-serif`; c.textAlign = 'center';
+  c.fillText('Güney Kutbu', N / 2, N / 2 + N / 22);
+}
+
+/* ---------- Durum: seçili yıl ---------- */
+let secili = HARITA_ILK;
+function yilSec(y, { haritaCiz = true } = {}) {
+  secili = y;
+  const haritaYili = Math.min(y, HARITA_SON);
+  if (haritaCiz) { gorunen = haritaYili; ciz(haritaYili); }
+  document.getElementById('harita-yil').textContent = haritaYili;
+  document.getElementById('yil').textContent = y;
+  document.getElementById('yil-alt').textContent = y > HARITA_SON ? `${y} haritası henüz yayımlanmadı · harita: ${HARITA_SON} Ekim` : 'Ekim ayı ortalaması';
+  document.getElementById('surgu').value = haritaYili;
+  const e = enBuyuk(y);
+  document.getElementById('k-alan').innerHTML = e ? `${sayi(e.alan)} <small>milyon km²</small>` : '–';
+  document.getElementById('k-tarih').textContent = e ? tarihYaz(e.tarih) : '';
+  document.getElementById('k-turkiye').innerHTML = e ? (e.alan < 0.5 ? 'Neredeyse yok' : `≈ ${sayi(e.alan / TURKIYE, 0)} <small>Türkiye</small>`) : '–';
+  const durum = !e || e.alan < 5 ? 'serin' : e.alan < 18 ? 'mutlu' : 'sicak';
+  document.getElementById('ozon-termo').innerHTML = termoSVG(durum);
+  tuval.setAttribute('aria-label', `${haritaYili} Ekim ayında Güney Kutbu ozon haritası. Deliğin en büyük hâli ${e ? sayi(e.alan) + ' milyon kilometrekare' : 'bilinmiyor'}.`);
+  mevsimSec(y, false);
+  cubuklariBoya();
+}
+
+/* ---------- Oynatıcı ---------- */
+let oynuyor = false, t0 = 0, tBas = 0, animNo = 0;
+const HIZ = 2.6; // yıl / saniye
+function oynatDugmesi() { document.getElementById('oynat').textContent = oynuyor ? '⏸ Durdur' : '▶ Oynat'; }
+function oynat() {
+  if (oynuyor) { oynuyor = false; oynatDugmesi(); return; }
+  oynuyor = true; oynatDugmesi();
+  tBas = secili >= HARITA_SON ? HARITA_ILK : secili; t0 = performance.now();
+  if (azalt) { yilSec(HARITA_SON); oynuyor = false; oynatDugmesi(); return; }
+  const no = ++animNo;
+  const kare = (simdi) => {
+    if (!oynuyor || no !== animNo) return;
+    const t = Math.min(HARITA_SON, tBas + ((simdi - t0) / 1000) * HIZ);
+    gorunen = t; ciz(t);
+    const y = Math.floor(t); if (y !== secili) yilSec(y, { haritaCiz: false });
+    if (t >= HARITA_SON) { yilSec(HARITA_SON); oynuyor = false; oynatDugmesi(); return; }
+    requestAnimationFrame(kare);
+  };
+  requestAnimationFrame(kare);
+}
+const durdur = () => { if (oynuyor) { oynuyor = false; oynatDugmesi(); } };
+document.getElementById('oynat').onclick = oynat;
+document.getElementById('geri').onclick = () => { durdur(); yilSec(Math.max(HARITA_ILK, Math.min(secili, HARITA_SON) - 1)); };
+document.getElementById('ileri').onclick = () => { durdur(); yilSec(Math.min(GL.yillar[GL.yillar.length - 1], secili + 1)); };
+document.getElementById('surgu').addEventListener('input', (e) => { durdur(); yilSec(+e.target.value); });
+document.getElementById('surgu').min = HARITA_ILK; document.getElementById('surgu').max = HARITA_SON;
+document.getElementById('uc-bas').textContent = HARITA_ILK; document.getElementById('uc-son').textContent = HARITA_SON;
+document.getElementById('montreal').style.left = `calc(${((1987 - HARITA_ILK) / (HARITA_SON - HARITA_ILK)) * 100}% + ${(0.5 - (1987 - HARITA_ILK) / (HARITA_SON - HARITA_ILK)) * 16}px)`;
+
+/* Haritada parmakla gezinme: o noktadaki ozon */
+const hIpucu = document.getElementById('harita-ipucu');
+tuval.addEventListener('pointermove', (e) => {
+  const r = tuval.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * N, y = ((e.clientY - r.top) / r.height) * N;
+  const k = Math.floor(y) * N + Math.floor(x);
+  if (!sonDegerler || !arama.ic[k]) { hIpucu.style.display = 'none'; return; }
+  const v = Math.round(sonDegerler[k]);
+  hIpucu.textContent = `${v} DU · ${v < DELIK ? 'delik' : v < 300 ? 'ince kalkan' : 'kalın kalkan'}`;
+  hIpucu.style.left = (e.clientX - r.left) + 'px'; hIpucu.style.top = (e.clientY - r.top) + 'px'; hIpucu.style.display = 'block';
+});
+tuval.addEventListener('pointerleave', () => (hIpucu.style.display = 'none'));
+
+/* ---------- Grafik 1: Bir yılın hikâyesi (mevsim) ---------- */
+const MG = { w: 640, h: 300, sol: 44, sag: 14, ust: 16, alt: 34 }, YMAX = 32;
+const mx = (gun) => MG.sol + (gun / 183) * (MG.w - MG.sol - MG.sag);
+const my = (v) => MG.ust + (1 - v / YMAX) * (MG.h - MG.ust - MG.alt);
+let mevsimYil = GL.yillar[GL.yillar.length - 1], mevsimGun = 183, mevsimAnim = 0;
+const yol = (dizi, son = 183) => { let d = '', kalem = false; for (let g = 0; g <= son; g++) { const v = dizi[g]; if (v == null) { kalem = false; continue; } d += `${kalem ? 'L' : 'M'}${mx(g).toFixed(1)} ${my(v).toFixed(1)}`; kalem = true; } return d; };
+const AY_BAS = [0, 31, 62, 92, 123, 153]; // 1 Tem, 1 Ağu, 1 Eyl, 1 Eki, 1 Kas, 1 Ara
+function mevsimCiz() {
+  const i = GL.yillar.indexOf(mevsimYil), dizi = GL.alan[i];
+  const digerleri = GL.alan.map((d, k) => (k === i ? '' : `<path d="${yol(d)}" fill="none" stroke="#23264A" stroke-opacity=".09" stroke-width="1.2"/>`)).join('');
+  const ayEt = AY_BAS.map((g, n) => `<line x1="${mx(g)}" x2="${mx(g)}" y1="${MG.ust}" y2="${MG.h - MG.alt}" stroke="#E6EAF0"/><text x="${mx(g) + 4}" y="${MG.h - MG.alt + 18}" font-size="13" font-weight="800" fill="#565D80">${AYLAR[6 + n].slice(0, 3)}</text>`).join('');
+  const yEt = [0, 10, 20, 30].map((v) => `<line x1="${MG.sol}" x2="${MG.w - MG.sag}" y1="${my(v)}" y2="${my(v)}" stroke="#E6EAF0"/><text x="${MG.sol - 6}" y="${my(v) + 4}" font-size="13" font-weight="800" fill="#565D80" text-anchor="end">${v}</text>`).join('');
+  const son = dizi[mevsimGun] != null ? mevsimGun : (() => { for (let g = mevsimGun; g >= 0; g--) if (dizi[g] != null) return g; return 0; })();
+  const v = dizi[son];
+  document.getElementById('mevsim').innerHTML = `<svg viewBox="0 0 ${MG.w} ${MG.h}" role="img" aria-label="${mevsimYil} yılında ozon deliğinin gün gün büyüklüğü">
+    ${yEt}${ayEt}
+    <text x="${MG.sol}" y="${MG.ust - 4}" font-size="12.5" font-weight="800" fill="#565D80">milyon km²</text>
+    <line x1="${MG.sol}" x2="${MG.w - MG.sag}" y1="${my(ANTARKTIKA)}" y2="${my(ANTARKTIKA)}" stroke="#23264A" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="${MG.w - MG.sag}" y="${my(ANTARKTIKA) - 6}" font-size="12.5" font-weight="800" fill="#23264A" text-anchor="end">Antarktika kıtası kadar</text>
+    ${digerleri}
+    <path d="${yol(dizi, mevsimGun)}" fill="none" stroke="#FF6B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    ${v != null ? `<circle cx="${mx(son)}" cy="${my(v)}" r="6" fill="#FF6B3D" stroke="#fff" stroke-width="2"/>` : ''}
+    <text x="${Math.min(mx(son) + 10, MG.w - 150)}" y="${Math.max(my(v ?? 0) - 10, 30)}" font-size="15" font-weight="800" fill="#23264A">${mevsimYil}${v != null && mevsimGun < 183 ? ' · ' + sayi(v) : ''}</text>
+    <line id="m-cizgi" y1="${MG.ust}" y2="${MG.h - MG.alt}" stroke="#23264A" stroke-width="1" visibility="hidden"/>
+    <rect id="m-alan" x="${MG.sol}" y="${MG.ust}" width="${MG.w - MG.sol - MG.sag}" height="${MG.h - MG.ust - MG.alt}" fill="transparent"/>
+  </svg><div class="ipucu" id="m-ipucu"></div>`;
+  const alan = document.getElementById('m-alan'), ip = document.getElementById('m-ipucu'), cz = document.getElementById('m-cizgi');
+  alan.addEventListener('pointermove', (e) => {
+    const svg = alan.ownerSVGElement, r = svg.getBoundingClientRect(), sx = ((e.clientX - r.left) / r.width) * MG.w;
+    const g = Math.max(0, Math.min(183, Math.round(((sx - MG.sol) / (MG.w - MG.sol - MG.sag)) * 183)));
+    const d = new Date(Date.UTC(mevsimYil, 6, 1 + g)), val = dizi[g];
+    cz.setAttribute('x1', mx(g)); cz.setAttribute('x2', mx(g)); cz.setAttribute('visibility', 'visible');
+    ip.textContent = `${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]} ${mevsimYil}: ${val == null ? 'veri yok' : sayi(val) + ' milyon km²'}`;
+    ip.style.left = ((mx(g) / MG.w) * r.width) + 'px'; ip.style.top = (((val == null ? MG.h / 2 : my(val)) / MG.h) * r.height) + 'px'; ip.style.display = 'block';
+  });
+  alan.addEventListener('pointerleave', () => { ip.style.display = 'none'; cz.setAttribute('visibility', 'hidden'); });
+}
+const ONE_CIKAN = [1985, 2000, 2006, 2019, 2026].filter((y) => GL.yillar.includes(y));
+function seciciCiz() {
+  const yillar = [...new Set([...ONE_CIKAN, mevsimYil])].sort();
+  document.getElementById('mevsim-secici').innerHTML = yillar.map((y) => `<button class="${y === mevsimYil ? 'secili' : ''}" data-y="${y}">${y}</button>`).join('');
+  document.querySelectorAll('#mevsim-secici button').forEach((b) => (b.onclick = () => { durdur(); yilSec(+b.dataset.y); }));
+}
+function mevsimSec(y, animasyon) {
+  if (!GL.yillar.includes(y)) return;
+  mevsimYil = y; mevsimAnim++; mevsimGun = 183;
+  seciciCiz(); mevsimCiz();
+  document.getElementById('mevsim-oynat').textContent = '▶ Mevsimi oynat';
+  if (animasyon) mevsimOynat();
+}
+function mevsimOynat() {
+  const no = ++mevsimAnim;
+  if (azalt) { mevsimGun = 183; mevsimCiz(); return; }
+  const bas = performance.now(), SURE = 6000;
+  document.getElementById('mevsim-oynat').textContent = '⏸ Oynuyor…';
+  const kare = (s) => {
+    if (no !== mevsimAnim) return;
+    mevsimGun = Math.min(183, Math.round(((s - bas) / SURE) * 183)); mevsimCiz();
+    if (mevsimGun < 183) requestAnimationFrame(kare); else document.getElementById('mevsim-oynat').textContent = '▶ Mevsimi oynat';
+  };
+  requestAnimationFrame(kare);
+}
+document.getElementById('mevsim-oynat').onclick = mevsimOynat;
+
+/* ---------- Grafik 2: Bütün yıllar ---------- */
+const BG = { w: 640, h: 300, sol: 44, sag: 10, ust: 30, alt: 34 };
+function cubuklariCiz() {
+  const n = GL.yillar.length, gen = (BG.w - BG.sol - BG.sag) / n, by = (v) => BG.ust + (1 - v / YMAX) * (BG.h - BG.ust - BG.alt);
+  const cub = GL.yillar.map((y, k) => {
+    const v = GL.en_buyuk[k], x = BG.sol + k * gen + 1, h = BG.h - BG.alt - by(v);
+    return `<g class="cubuk" data-y="${y}" data-k="${k}"><rect x="${(BG.sol + k * gen).toFixed(1)}" y="${BG.ust}" width="${gen.toFixed(1)}" height="${BG.h - BG.ust - BG.alt}" fill="transparent"/>
+      <path d="M${x.toFixed(1)} ${(BG.h - BG.alt).toFixed(1)} V${(by(v) + 3).toFixed(1)} q0 -3 3 -3 h${(gen - 8).toFixed(1)} q3 0 3 3 V${(BG.h - BG.alt).toFixed(1)} Z" fill="#4FB6E8"/></g>`;
+  }).join('');
+  const yEt = [0, 10, 20, 30].map((v) => `<line x1="${BG.sol}" x2="${BG.w - BG.sag}" y1="${by(v)}" y2="${by(v)}" stroke="#E6EAF0"/><text x="${BG.sol - 6}" y="${by(v) + 4}" font-size="13" font-weight="800" fill="#565D80" text-anchor="end">${v}</text>`).join('');
+  const xEt = GL.yillar.filter((y) => y % 10 === 0).map((y) => `<text x="${BG.sol + (GL.yillar.indexOf(y) + 0.5) * gen}" y="${BG.h - BG.alt + 18}" font-size="13" font-weight="800" fill="#565D80" text-anchor="middle">${y}</text>`).join('');
+  const mX = BG.sol + (GL.yillar.indexOf(1987) + 0.5) * gen;
+  document.getElementById('yillar').innerHTML = `<svg viewBox="0 0 ${BG.w} ${BG.h}" role="img" aria-label="1979'dan bugüne her yıl ozon deliğinin en büyük hâli">
+    ${yEt}<text x="${BG.sol}" y="${BG.ust - 16}" font-size="12.5" font-weight="800" fill="#565D80">milyon km²</text>
+    ${cub}${xEt}
+    <line x1="${mX}" x2="${mX}" y1="${BG.ust - 6}" y2="${BG.h - BG.alt}" stroke="#2FB36F" stroke-width="2" stroke-dasharray="4 4"/>
+    <text x="${mX + 6}" y="${BG.ust - 10}" font-size="12.5" font-weight="800" fill="#1F8A52">1987 Montreal Protokolü</text>
+  </svg><div class="ipucu" id="y-ipucu"></div>`;
+  const ip = document.getElementById('y-ipucu');
+  document.querySelectorAll('#yillar .cubuk').forEach((g) => {
+    const k = +g.dataset.k, y = +g.dataset.y;
+    g.style.cursor = 'pointer';
+    g.addEventListener('pointerenter', () => {
+      const svg = g.ownerSVGElement, r = svg.getBoundingClientRect();
+      ip.textContent = `${y}: ${sayi(GL.en_buyuk[k])} milyon km²`;
+      ip.style.left = (((BG.sol + (k + 0.5) * gen) / BG.w) * r.width) + 'px'; ip.style.top = ((by(GL.en_buyuk[k]) / BG.h) * r.height) + 'px'; ip.style.display = 'block';
+    });
+    g.addEventListener('pointerleave', () => (ip.style.display = 'none'));
+    g.addEventListener('click', () => { durdur(); yilSec(y); document.getElementById('ozon').scrollIntoView({ behavior: azalt ? 'auto' : 'smooth' }); });
+  });
+  document.getElementById('tablo').innerHTML = `<table><thead><tr><th>Yıl</th><th>En büyük hâli (milyon km²)</th><th>Tarih</th></tr></thead><tbody>${GL.yillar.map((y, k) => `<tr><td>${y}</td><td>${sayi(GL.en_buyuk[k])}</td><td>${tarihYaz(GL.en_buyuk_tarih[k])}</td></tr>`).join('')}</tbody></table>`;
+}
+function cubuklariBoya() {
+  document.querySelectorAll('#yillar .cubuk').forEach((g) => { g.querySelector('path').setAttribute('fill', +g.dataset.y === secili ? '#FF6B3D' : '#4FB6E8'); });
+}
+
+/* ---------- Başlat ---------- */
+document.getElementById('harita-son').textContent = HARITA_SON;
+document.getElementById('indirme').textContent = tarihYaz(O.indirme);
+cubuklariCiz();
+hazirla();
+yilSec(HARITA_ILK);
+mevsimSec(GL.yillar[GL.yillar.length - 1], false);
+let boyutSaat; window.addEventListener('resize', () => { clearTimeout(boyutSaat); boyutSaat = setTimeout(hazirla, 150); });
+</script>
+</body>
+</html>
