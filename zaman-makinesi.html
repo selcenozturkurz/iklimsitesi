@@ -93,6 +93,11 @@
   #co2-harita, #s-harita { display: block; width: 100%; aspect-ratio: 2; touch-action: none; border: 3px solid var(--murekkep); border-radius: 14px; }
   .harita-yil.co2-rozet { top: auto; left: 10px; bottom: 10px; font-size: clamp(17px, 3.2vw, 26px); padding: 0 10px; }
   .lejant .serit.genis { min-width: 120px; }
+  .lejant .kare { width: 20px; height: 16px; border: 2px solid var(--murekkep); border-radius: 5px; }
+  #b-harita { display: block; width: 100%; aspect-ratio: 1; touch-action: none; border: 3px solid var(--murekkep); border-radius: 14px; }
+  .secenek { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; margin-top: 10px; cursor: pointer; }
+  .secenek input { width: 20px; height: 20px; accent-color: var(--ates); margin: 0; }
+  .cizgi-ornek { width: 30px; border-top: 3px dashed var(--ates); }
 
   /* Oynatıcı */
   .oynatici { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
@@ -200,7 +205,7 @@
       <a class="makine aktif" href="#ozon"><span class="etiket">Açık</span><span class="ikon" data-ikon="gunes"></span><b>Ozon deliği</b><small>1979 → bugün</small></a>
       <a class="makine" href="#co2"><span class="etiket">Aç</span><span class="ikon" data-ikon="grafik"></span><b>Havadaki CO₂</b><small>1958 → bugün</small></a>
       <a class="makine" href="#sicaklik"><span class="etiket">Aç</span><span class="ikon" data-ikon="gunes"></span><b>Sıcaklık şeritleri</b><small>1850 → bugün</small></a>
-      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="buz"></span><b>Kutup buzu</b><small>1979 → bugün</small></div>
+      <a class="makine" href="#buz"><span class="etiket">Aç</span><span class="ikon" data-ikon="buz"></span><b>Kutup buzu</b><small>1979 → bugün</small></a>
       <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="damla"></span><b>Deniz seviyesi</b><small>1993 → bugün</small></div>
     </div>
   </div>
@@ -398,6 +403,78 @@
         Harita ve Dünya şeridi: NOAA Ulusal Çevre Bilgi Merkezleri (NCEI), NOAAGlobalTemp Sürüm 6, aylık kara ve deniz yüzeyi sıcaklığı, 5°×5° ızgara (<a href="https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp" target="_blank" rel="noopener">ncei.noaa.gov</a>). Yıllık ortalamaya çevrildi; her bölge kendi 1951–1980 ortalamasıyla karşılaştırıldı.
         Türkiye şeridi: ERA5 yeniden analizi, Copernicus İklim Değişikliği Servisi (Hersbach ve diğ., 2020), <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> arşivi üzerinden (CC BY 4.0). Türkiye sınırları içindeki <span id="s-nokta"></span> noktanın günlük ortalama sıcaklığından yıllık ortalama.
         Isınma şeritleri fikri: Ed Hawkins, Reading Üniversitesi (<a href="https://showyourstripes.info/" target="_blank" rel="noopener">showyourstripes.info</a>). Kara sınırları: Natural Earth. İndirme: <span id="s-indirme"></span>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Kutup buzu makinesi -->
+<section class="katman k2" id="buz" hidden>
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="buz"></span>Kutup Buzu Zaman Makinesi</h2>
+    <p class="alt">Kuzey Kutbu'ndaki deniz buzu, her yılın Eylül ayında (buzun en küçük olduğu ay)</p>
+    <div class="kart">
+      <div class="ozon">
+        <div>
+          <div class="harita-kutu">
+            <canvas id="b-harita" role="img" aria-label="Kuzey Kutbu deniz buzu haritası"></canvas>
+            <div class="harita-ipucu" id="b-ipucu"></div>
+            <div class="harita-yil co2-rozet" id="b-rozet" aria-hidden="true">Eylül 1979</div>
+          </div>
+          <div class="lejant" aria-hidden="true">
+            <span class="kare" style="background:#2B6CB0"></span><span>Açık deniz</span>
+            <span>Seyrek buz</span><span class="serit" style="background:linear-gradient(90deg,#A9CBE6,#FFFFFF)"></span><span>Sıkı buz</span>
+          </div>
+          <label class="secenek"><input type="checkbox" id="b-sinir" checked><span class="cizgi-ornek"></span>1979 Eylül'ündeki buz sınırını göster</label>
+          <div class="oynatici">
+            <button class="dugme" id="b-geri" aria-label="Bir yıl geri">◀</button>
+            <button class="dugme ana" id="b-oynat">▶ Oynat</button>
+            <button class="dugme" id="b-ileri" aria-label="Bir yıl ileri">▶</button>
+          </div>
+          <div class="surgu">
+            <span class="montreal" id="b-rekor">2012 en az buz</span>
+            <input type="range" id="b-surgu" min="0" max="47" step="1" value="0" aria-label="Yıl seç">
+            <div class="uclar"><span id="b-uc-bas"></span><span id="b-uc-son"></span></div>
+          </div>
+        </div>
+        <div>
+          <p class="not" id="b-yukleniyor">Veri yükleniyor…</p>
+          <div class="gosterge-yil">
+            <span class="termo" id="b-termo"></span>
+            <div><div class="yil-buyuk" id="b-yil">1979</div><div class="yil-alt">Eylül ayı ortalaması</div></div>
+          </div>
+          <div class="kutular">
+            <div class="kutu mavi"><div class="e">Eylül'de buz alanı</div><div class="d" id="k-buz">–</div><div class="e" id="k-buz-alt"></div></div>
+            <div class="kutu sari"><div class="e">1979'a göre</div><div class="d" id="k-kayip">–</div><div class="e" id="k-kayip-alt"></div></div>
+          </div>
+          <p class="not">Turuncu kesikli çizgi, 1979 Eylül'ünde buzun nereye kadar uzandığını gösterir. Oynat ve buzun bu çizgiden nasıl geri çekildiğini izle.</p>
+          <p class="yer"><b>Uraz yazacak</b> Deniz buzu ile buzul (Grönland'daki kara buzu) arasındaki fark ne? Buz neden her yaz erir, kışın yeniden donar? Kutup ayıları ve Kuzey Kutbu'nda yaşayanlar için buzun azalması ne demek? Beyaz buz güneş ışığını geri yansıtır; buz azalınca ne olur?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ikili">
+      <div class="kart grafik-kart">
+        <h3>Bir yılın hikâyesi</h3>
+        <p class="aciklama">Buz her yıl Mart'ta en büyük, Eylül'de en küçük hâline ulaşır. Seçili yıl turuncu, diğer yıllar gri.</p>
+        <div class="yil-secici" id="b-mevsim-secici"></div>
+        <div class="grafik" id="b-mevsim"></div>
+        <div class="oynatici"><button class="dugme ana" id="b-mevsim-oynat">▶ Yılı oynat</button></div>
+      </div>
+      <div class="kart grafik-kart">
+        <h3>Bütün Eylüller</h3>
+        <p class="aciklama">Her çubuk bir yılın Eylül ayındaki buz alanı. Bir çubuğa dokun, haritada o yıla git.</p>
+        <div class="grafik" id="b-yillar"></div>
+        <details class="tablo"><summary>Sayıları tablo olarak gör</summary><div class="kap" id="b-tablo"></div></details>
+      </div>
+    </div>
+
+    <div class="kart" style="margin-top:18px">
+      <div class="kaynak" style="border:0;margin:0;padding:0">
+        <b>Kaynaklar.</b>
+        Harita, günlük ve Eylül buz alanı: ABD Ulusal Kar ve Buz Veri Merkezi (NSIDC), Sea Ice Index, Sürüm 4 (<a href="https://nsidc.org/data/g02135/versions/4" target="_blank" rel="noopener">nsidc.org</a>; <span id="b-atif"></span>). Uydu ölçümü, 25 km ızgara.
+        Kıyılar: Natural Earth 1:50m. İndirme: <span id="b-indirme"></span>.
+        Buz alanı (extent): en az %15'i buzla kaplı deniz hücrelerinin toplam alanı. 1987'ye kadar uydu, Kuzey Kutbu'nun çevresindeki küçük bir daireyi göremiyordu; NSIDC'nin yaptığı gibi o daire buzla kaplı sayıldı.
       </div>
     </div>
   </div>
@@ -1142,8 +1219,243 @@ window.SICM = (() => {
   return { baslat, durdur, boyut, yilSec, gorunumSec, oynat, durum: () => ({ secili, gorunen, oynuyor, gorunum, W, H, hazir }) };
 })();
 
+/* ==================== Kutup buzu makinesi ==================== */
+window.BUZM = (() => {
+  const el = (id) => document.getElementById(id);
+  const isaret = (v, k = 1) => (v >= 0 ? '+' : '−') + sayi(Math.abs(v), k);
+  const OKYANUS = [43, 108, 176], BUZ0 = [169, 203, 230], BUZ1 = [255, 255, 255];
+  let B = null, HB = null, YIL = [], NY = 0, R = 0, C = 0, MASKE = null, KARA = null, IDX = null, POZ = null, Q = [], E = null, G = null, GY = [];
+  let secili = 0, gorunen = 0, N = 0, olc = 1, oynuyor = false, animNo = 0, hazir = false, kucuk = null, taban = null, karaKatman = null, kontur = [], sinirGoster = true;
+
+  const bitAc = (b64, n) => { const h = atob(b64), m = new Uint8Array(n); for (let i = 0; i < n; i++) m[i] = (h.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1; return m; };
+  function veriAc() {
+    B = window.BUZ; HB = B.harita; YIL = HB.yillar; NY = YIL.length; [R, C] = HB.boy;
+    MASKE = bitAc(HB.maske, R * C); KARA = bitAc(HB.kara_maske, R * C);
+    IDX = new Int32Array(HB.hucre_sayisi); POZ = new Int32Array(R * C).fill(-1);
+    for (let i = 0, k = 0; i < R * C; i++) if (MASKE[i]) { IDX[k] = i; POZ[i] = k++; }
+    Q = HB.veri.map((b) => { const h = atob(b), q = new Uint8Array(IDX.length); for (let k = 0; k < IDX.length; k++) { const by = h.charCodeAt(k >> 1); q[k] = k & 1 ? by & 15 : by >> 4; } return q; });
+    E = new Map(B.eylul.yillar.map((y, i) => [y, B.eylul.deger[i]]));
+    const h = atob(B.gunluk.veri); GY = B.gunluk.yillar;
+    G = GY.map((y, n) => { const a = new Array(365); for (let d = 0; d < 365; d++) { const k = (n * 365 + d) * 2, v = h.charCodeAt(k) | (h.charCodeAt(k + 1) << 8); a[d] = v ? v / B.gunluk.olcek : null; } return a; });
+    kontur = konturHesapla(Q[0]);
+  }
+  // 1979 buz sınırı: ikili ızgarada "marching squares" (hücre merkezleri arası orta noktalar)
+  function konturHesapla(q) {
+    const buz = (r, c) => { const i = r * C + c, k = POZ[i]; return k >= 0 && q[k] > 0 ? 1 : 0; };
+    const kara = (r, c) => KARA[r * C + c];
+    const T = (r, c) => [c + 1, r + 0.5], Sg = (r, c) => [c + 1.5, r + 1], Al = (r, c) => [c + 1, r + 1.5], Sl = (r, c) => [c + 0.5, r + 1];
+    const TABLO = { 1: [[Sl, Al]], 2: [[Al, Sg]], 3: [[Sl, Sg]], 4: [[T, Sg]], 5: [[Sl, T], [Al, Sg]], 6: [[T, Al]], 7: [[Sl, T]], 8: [[Sl, T]], 9: [[T, Al]], 10: [[T, Sg], [Sl, Al]], 11: [[T, Sg]], 12: [[Sl, Sg]], 13: [[Al, Sg]], 14: [[Sl, Al]] };
+    const parca = [];
+    for (let r = 0; r < R - 1; r++) for (let c = 0; c < C - 1; c++) {
+      if (kara(r, c) || kara(r, c + 1) || kara(r + 1, c) || kara(r + 1, c + 1)) continue;
+      const v = buz(r, c) * 8 + buz(r, c + 1) * 4 + buz(r + 1, c + 1) * 2 + buz(r + 1, c);
+      const t = TABLO[v]; if (t) for (const [a, b] of t) parca.push([...a(r, c), ...b(r, c)]);
+    }
+    return parca;
+  }
+
+  /* ---------- Harita ---------- */
+  const tv = el('b-harita'), cx = tv.getContext('2d');
+  function hazirla() {
+    const css = tv.clientWidth; if (!css || !B) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    N = Math.round(Math.min(800, css * dpr)); tv.width = tv.height = N; olc = N / C;
+    kucuk = document.createElement('canvas'); kucuk.width = C; kucuk.height = R;
+    taban = new Uint8ClampedArray(R * C * 4);
+    for (let i = 0; i < R * C; i++) { taban[i * 4] = OKYANUS[0]; taban[i * 4 + 1] = OKYANUS[1]; taban[i * 4 + 2] = OKYANUS[2]; taban[i * 4 + 3] = 255; }
+    karaKatman = document.createElement('canvas'); karaKatman.width = karaKatman.height = N;
+    const k = karaKatman.getContext('2d');
+    k.fillStyle = '#C8D6B0'; k.strokeStyle = '#23264A'; k.lineWidth = Math.max(1.2 * dpr, N / 520); k.lineJoin = 'round';
+    for (const p of HB.kara) { k.beginPath(); p.forEach(([x, y], n) => (n ? k.lineTo(x * olc, y * olc) : k.moveTo(x * olc, y * olc))); k.closePath(); k.fill(); k.stroke(); }
+    const fs = Math.max(N / 40, 11 * dpr);
+    k.font = `800 ${Math.round(fs)}px Nunito, sans-serif`; k.textAlign = 'center'; k.lineJoin = 'round';
+    for (const yer of HB.yerler) {
+      if (yer.ad === 'Kuzey Kutbu') continue;
+      const x = yer.x * olc, y = yer.y * olc; if (x < fs * 2 || x > N - fs * 2 || y < fs || y > N - fs) continue;
+      k.lineWidth = fs / 4; k.strokeStyle = 'rgba(255,255,255,.9)'; k.strokeText(yer.ad, x, y); k.fillStyle = '#23264A'; k.fillText(yer.ad, x, y);
+    }
+    ciz(gorunen);
+  }
+  function ciz(t) {
+    if (!N) return;
+    t = Math.max(0, Math.min(NY - 1, t));
+    const k0 = Math.floor(t), k1 = Math.min(NY - 1, k0 + 1), w = t - k0, q0 = Q[k0], q1 = Q[k1];
+    const kc = kucuk.getContext('2d'), img = kc.createImageData(C, R), p = img.data;
+    p.set(taban);
+    for (let k = 0; k < IDX.length; k++) {
+      const v = w ? q0[k] * (1 - w) + q1[k] * w : q0[k]; if (v < 0.05) continue;
+      let r; if (v < 1) r = OKYANUS.map((o, n) => o + (BUZ0[n] - o) * v); else { const f = (v - 1) / 14; r = BUZ0.map((a, n) => a + (BUZ1[n] - a) * f); }
+      const i = IDX[k] * 4; p[i] = r[0]; p[i + 1] = r[1]; p[i + 2] = r[2];
+    }
+    kc.putImageData(img, 0, 0);
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+    cx.drawImage(kucuk, 0, 0, C, R, 0, 0, N, N);
+    if (sinirGoster) {
+      cx.save(); cx.strokeStyle = '#FF6B3D'; cx.lineWidth = Math.max(2, N / 230); cx.setLineDash([N / 110, N / 160]); cx.lineCap = 'round';
+      cx.beginPath(); for (const [x1, y1, x2, y2] of kontur) { cx.moveTo(x1 * olc, y1 * olc); cx.lineTo(x2 * olc, y2 * olc); } cx.stroke(); cx.restore();
+    }
+    cx.drawImage(karaKatman, 0, 0);
+    const kutup = HB.yerler.find((y) => y.ad === 'Kuzey Kutbu'), x = kutup.x * olc, y = kutup.y * olc;
+    cx.fillStyle = '#FF6B3D'; cx.strokeStyle = '#23264A'; cx.lineWidth = N / 400; cx.beginPath(); cx.arc(x, y, N / 110, 0, Math.PI * 2); cx.fill(); cx.stroke();
+    const fs = Math.max(N / 36, 12 * (N / tv.clientWidth)); cx.font = `800 ${Math.round(fs)}px Nunito, sans-serif`; cx.textAlign = 'center';
+    cx.lineWidth = fs / 4; cx.strokeStyle = 'rgba(255,255,255,.9)'; cx.lineJoin = 'round'; cx.strokeText('Kuzey Kutbu', x, y + fs * 1.4); cx.fillStyle = '#23264A'; cx.fillText('Kuzey Kutbu', x, y + fs * 1.4);
+  }
+  const ip = el('b-ipucu');
+  tv.addEventListener('pointermove', (e) => {
+    if (!N) return;
+    const r = tv.getBoundingClientRect(), c = Math.floor(((e.clientX - r.left) / r.width) * C), s = Math.floor(((e.clientY - r.top) / r.height) * R);
+    if (c < 0 || c >= C || s < 0 || s >= R) { ip.style.display = 'none'; return; }
+    const i = s * C + c, k = POZ[i], t = gorunen, k0 = Math.floor(t), k1 = Math.min(NY - 1, k0 + 1), w = t - k0;
+    const v = k < 0 ? 0 : Q[k0][k] * (1 - w) + Q[k1][k] * w;
+    ip.textContent = KARA[i] && v < 0.5 ? 'Kara' : v < 0.5 ? 'Açık deniz' : `Deniz buzu · %${Math.round(15 + ((Math.max(1, v) - 1) / 14) * 85)} buzla kaplı`;
+    ip.style.left = (e.clientX - r.left) + 'px'; ip.style.top = (e.clientY - r.top) + 'px'; ip.style.display = 'block';
+  });
+  tv.addEventListener('pointerleave', () => (ip.style.display = 'none'));
+
+  /* ---------- Durum ---------- */
+  function yilSec(k, { haritaCiz = true } = {}) {
+    secili = k = Math.max(0, Math.min(NY - 1, k));
+    if (haritaCiz) { gorunen = k; ciz(k); }
+    const y = YIL[k], a = E.get(y), a0 = E.get(YIL[0]);
+    el('b-rozet').textContent = `Eylül ${y}`; el('b-yil').textContent = y; el('b-surgu').value = k;
+    el('k-buz').innerHTML = a == null ? '–' : `${sayi(a, 2)} <small>milyon km²</small>`;
+    el('k-buz-alt').textContent = a == null ? '' : `≈ ${sayi(a / TURKIYE, 1)} Türkiye kadar`;
+    el('k-kayip').innerHTML = k === 0 || a == null ? '–' : `${isaret(a - a0, 2)} <small>milyon km²</small>`;
+    el('k-kayip-alt').textContent = k === 0 ? 'yolculuk başlıyor' : a < a0 ? `≈ ${sayi((a0 - a) / TURKIYE, 1)} Türkiye kadar buz eksik` : '1979\'dan fazla buz';
+    el('b-termo').innerHTML = termoSVG(a >= 6.5 ? 'serin' : a >= 5 ? 'mutlu' : 'sicak');
+    tv.setAttribute('aria-label', `Eylül ${y}: Kuzey Kutbu'nda deniz buzu ${a == null ? '' : sayi(a, 2) + ' milyon kilometrekare'}.`);
+    mevsimSec(y);
+    cubukBoya();
+  }
+
+  /* ---------- Oynatıcı ---------- */
+  const HIZ = 2.6;
+  const dugme = () => (el('b-oynat').textContent = oynuyor ? '⏸ Durdur' : '▶ Oynat');
+  function oynat() {
+    if (oynuyor) { oynuyor = false; dugme(); return; }
+    if (azalt) { yilSec(NY - 1); return; }
+    oynuyor = true; dugme();
+    let t = secili >= NY - 1 ? 0 : secili, once = performance.now();
+    const no = ++animNo;
+    const kare = (simdi) => {
+      if (!oynuyor || no !== animNo) return;
+      t = Math.min(NY - 1, t + ((simdi - once) / 1000) * HIZ); once = simdi;
+      gorunen = t; ciz(t);
+      const m = Math.floor(t); if (m !== secili) yilSec(m, { haritaCiz: false });
+      if (t >= NY - 1) { oynuyor = false; yilSec(NY - 1); dugme(); return; }
+      requestAnimationFrame(kare);
+    };
+    requestAnimationFrame(kare);
+  }
+  const durdur = () => { if (oynuyor) { oynuyor = false; dugme(); } };
+
+  /* ---------- Grafik 1: Bir yılın hikâyesi ---------- */
+  const MG = { w: 640, h: 300, sol: 40, sag: 14, ust: 18, alt: 34 }, YM = 18;
+  const mx = (d) => MG.sol + (d / 364) * (MG.w - MG.sol - MG.sag), my = (v) => MG.ust + (1 - v / YM) * (MG.h - MG.ust - MG.alt);
+  const AYBAS = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  let mYil = null, mGun = 364, mAnim = 0;
+  const yol = (a, son = 364) => { let d = '', kalem = false; for (let g = 0; g <= son; g++) { const v = a[g]; if (v == null) { kalem = false; continue; } d += `${kalem ? 'L' : 'M'}${mx(g).toFixed(1)} ${my(v).toFixed(1)}`; kalem = true; } return d; };
+  let soluklar = '';
+  function mevsimCiz() {
+    const i = GY.indexOf(mYil); if (i < 0) return;
+    const a = G[i];
+    if (!soluklar) soluklar = G.map((d) => `<path d="${yol(d)}" fill="none" stroke="#23264A" stroke-opacity=".08" stroke-width="1.2"/>`).join('');
+    const ay = AYBAS.map((g, n) => `<line x1="${mx(g)}" x2="${mx(g)}" y1="${MG.ust}" y2="${MG.h - MG.alt}" stroke="#E6EAF0"/>${n % 2 ? '' : `<text x="${mx(g) + 3}" y="${MG.h - MG.alt + 18}" font-size="13" font-weight="800" fill="#565D80">${AYLAR[n].slice(0, 3)}</text>`}`).join('');
+    const yEt = [0, 5, 10, 15].map((v) => `<line x1="${MG.sol}" x2="${MG.w - MG.sag}" y1="${my(v)}" y2="${my(v)}" stroke="#E6EAF0"/><text x="${MG.sol - 6}" y="${my(v) + 4}" font-size="13" font-weight="800" fill="#565D80" text-anchor="end">${v}</text>`).join('');
+    let son = mGun; while (son > 0 && a[son] == null) son--;
+    const v = a[son];
+    el('b-mevsim').innerHTML = `<svg viewBox="0 0 ${MG.w} ${MG.h}" role="img" aria-label="${mYil} yılında Kuzey Kutbu deniz buzunun gün gün alanı">
+      <rect x="${mx(243)}" y="${MG.ust}" width="${mx(273) - mx(243)}" height="${MG.h - MG.ust - MG.alt}" fill="#FFF1B8"/>
+      <text x="${(mx(243) + mx(273)) / 2}" y="${MG.ust + 14}" font-size="12.5" font-weight="800" fill="#565D80" text-anchor="middle">Eylül</text>
+      ${yEt}${ay}<text x="${MG.sol}" y="${MG.ust - 5}" font-size="12.5" font-weight="800" fill="#565D80">milyon km²</text>
+      ${soluklar}
+      <path d="${yol(a, mGun)}" fill="none" stroke="#FF6B3D" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      ${v != null ? `<circle cx="${mx(son)}" cy="${my(v)}" r="6" fill="#FF6B3D" stroke="#fff" stroke-width="2"/>` : ''}
+      <text x="${Math.min(mx(son) + 10, MG.w - 120)}" y="${Math.min(my(v ?? 0) + 24, MG.h - MG.alt - 6)}" font-size="15" font-weight="800" fill="#23264A">${mYil}${v != null && mGun < 364 ? ' · ' + sayi(v) : ''}</text>
+      <line id="bm-cizgi" y1="${MG.ust}" y2="${MG.h - MG.alt}" stroke="#23264A" stroke-width="1" visibility="hidden"/>
+      <rect id="bm-alan" x="${MG.sol}" y="${MG.ust}" width="${MG.w - MG.sol - MG.sag}" height="${MG.h - MG.ust - MG.alt}" fill="transparent"/>
+    </svg><div class="ipucu" id="bm-ipucu"></div>`;
+    const alan = el('bm-alan'), mip = el('bm-ipucu'), cz = el('bm-cizgi');
+    alan.addEventListener('pointermove', (e) => {
+      const r = alan.ownerSVGElement.getBoundingClientRect(), sx = ((e.clientX - r.left) / r.width) * MG.w;
+      const g = Math.max(0, Math.min(364, Math.round(((sx - MG.sol) / (MG.w - MG.sol - MG.sag)) * 364))), d = new Date(Date.UTC(2001, 0, 1 + g)), val = a[g];
+      cz.setAttribute('x1', mx(g)); cz.setAttribute('x2', mx(g)); cz.setAttribute('visibility', 'visible');
+      mip.textContent = `${d.getUTCDate()} ${AYLAR[d.getUTCMonth()]} ${mYil}: ${val == null ? 'veri yok' : sayi(val) + ' milyon km²'}`;
+      mip.style.left = Math.max(90, Math.min(r.width - 90, (mx(g) / MG.w) * r.width)) + 'px'; mip.style.top = (((val == null ? MG.h / 2 : my(val)) / MG.h) * r.height) + 'px'; mip.style.display = 'block';
+    });
+    alan.addEventListener('pointerleave', () => { mip.style.display = 'none'; cz.setAttribute('visibility', 'hidden'); });
+  }
+  function seciciCiz() {
+    const one = [1980, 1996, 2012, 2020, GY[GY.length - 1]].filter((y) => GY.includes(y));
+    const yillar = [...new Set([...one, mYil])].sort();
+    el('b-mevsim-secici').innerHTML = yillar.map((y) => `<button class="${y === mYil ? 'secili' : ''}" data-y="${y}">${y}</button>`).join('');
+    document.querySelectorAll('#b-mevsim-secici button').forEach((b) => (b.onclick = () => { durdur(); yilSec(YIL.indexOf(+b.dataset.y)); }));
+  }
+  function mevsimSec(y) { if (!GY.includes(y) || y === mYil) return; mYil = y; mAnim++; mGun = 364; seciciCiz(); mevsimCiz(); el('b-mevsim-oynat').textContent = '▶ Yılı oynat'; }
+  function mevsimOynat() {
+    const no = ++mAnim; if (azalt) { mGun = 364; mevsimCiz(); return; }
+    const bas = performance.now(), SURE = 6000; el('b-mevsim-oynat').textContent = '⏸ Oynuyor…';
+    const kare = (s) => { if (no !== mAnim) return; mGun = Math.min(364, Math.round(((s - bas) / SURE) * 364)); mevsimCiz(); if (mGun < 364) requestAnimationFrame(kare); else el('b-mevsim-oynat').textContent = '▶ Yılı oynat'; };
+    requestAnimationFrame(kare);
+  }
+
+  /* ---------- Grafik 2: Bütün Eylüller ---------- */
+  const BG = { w: 640, h: 300, sol: 40, sag: 10, ust: 30, alt: 34 }, BY = 8;
+  function cubukCiz() {
+    const ys = B.eylul.yillar, n = ys.length, gen = (BG.w - BG.sol - BG.sag) / n, by = (v) => BG.ust + (1 - v / BY) * (BG.h - BG.ust - BG.alt);
+    const cub = ys.map((y, k) => { const v = B.eylul.deger[k], x = BG.sol + k * gen + 1; return `<g class="cubuk" data-y="${y}" data-k="${k}"><rect x="${(BG.sol + k * gen).toFixed(1)}" y="${BG.ust}" width="${gen.toFixed(1)}" height="${BG.h - BG.ust - BG.alt}" fill="transparent"/><path d="M${x.toFixed(1)} ${(BG.h - BG.alt).toFixed(1)} V${(by(v) + 3).toFixed(1)} q0 -3 3 -3 h${(gen - 8).toFixed(1)} q3 0 3 3 V${(BG.h - BG.alt).toFixed(1)} Z" fill="#4FB6E8"/></g>`; }).join('');
+    const yEt = [0, 2, 4, 6, 8].map((v) => `<line x1="${BG.sol}" x2="${BG.w - BG.sag}" y1="${by(v)}" y2="${by(v)}" stroke="#E6EAF0"/><text x="${BG.sol - 6}" y="${by(v) + 4}" font-size="13" font-weight="800" fill="#565D80" text-anchor="end">${v}</text>`).join('');
+    const xEt = ys.filter((y) => y % 10 === 0).map((y) => `<text x="${BG.sol + (ys.indexOf(y) + 0.5) * gen}" y="${BG.h - BG.alt + 18}" font-size="13" font-weight="800" fill="#565D80" text-anchor="middle">${y}</text>`).join('');
+    const enk = B.eylul.deger.indexOf(Math.min(...B.eylul.deger)), ex = BG.sol + (enk + 0.5) * gen, ey = by(B.eylul.deger[enk]);
+    el('b-yillar').innerHTML = `<svg viewBox="0 0 ${BG.w} ${BG.h}" role="img" aria-label="${ys[0]}'dan bugüne her Eylül Kuzey Kutbu deniz buzu alanı">
+      ${yEt}<text x="${BG.sol}" y="${BG.ust - 16}" font-size="12.5" font-weight="800" fill="#565D80">milyon km²</text>${cub}${xEt}
+      <line x1="${ex}" x2="${ex}" y1="${ey - 6}" y2="${by(7.75)}" stroke="#23264A" stroke-width="1.5"/>
+      <text x="${ex}" y="${by(7.75) - 5}" font-size="12.5" font-weight="800" fill="#23264A" text-anchor="middle">${ys[enk]}: en küçük</text>
+    </svg><div class="ipucu" id="by-ipucu"></div>`;
+    const yip = el('by-ipucu');
+    document.querySelectorAll('#b-yillar .cubuk').forEach((g) => {
+      const k = +g.dataset.k, y = +g.dataset.y; g.style.cursor = 'pointer';
+      g.addEventListener('pointerenter', () => { const r = g.ownerSVGElement.getBoundingClientRect(); yip.textContent = `Eylül ${y}: ${sayi(B.eylul.deger[k], 2)} milyon km²`; yip.style.left = Math.max(90, Math.min(r.width - 90, ((BG.sol + (k + 0.5) * gen) / BG.w) * r.width)) + 'px'; yip.style.top = ((by(B.eylul.deger[k]) / BG.h) * r.height) + 'px'; yip.style.display = 'block'; });
+      g.addEventListener('pointerleave', () => (yip.style.display = 'none'));
+      g.addEventListener('click', () => { const i = YIL.indexOf(y); if (i < 0) return; durdur(); yilSec(i); el('buz').scrollIntoView({ behavior: azalt ? 'auto' : 'smooth' }); });
+    });
+    el('b-tablo').innerHTML = `<table><thead><tr><th>Yıl</th><th>Eylül buz alanı (milyon km²)</th><th>Türkiye karşılığı</th></tr></thead><tbody>${ys.map((y, k) => [y, k]).reverse().map(([y, k]) => `<tr><td>${y}</td><td>${sayi(B.eylul.deger[k], 2)}</td><td>≈ ${sayi(B.eylul.deger[k] / TURKIYE, 1)}</td></tr>`).join('')}</tbody></table>`;
+  }
+  function cubukBoya() { document.querySelectorAll('#b-yillar .cubuk').forEach((g) => g.querySelector('path').setAttribute('fill', +g.dataset.y === YIL[secili] ? '#FF6B3D' : '#4FB6E8')); }
+
+  function kur() {
+    veriAc();
+    el('b-yukleniyor').hidden = true;
+    el('b-atif').textContent = B.kaynak.atif; el('b-indirme').textContent = tarihYaz(B.indirme);
+    const surgu = el('b-surgu'); surgu.max = NY - 1;
+    surgu.addEventListener('input', (e) => { durdur(); yilSec(+e.target.value); });
+    el('b-uc-bas').textContent = YIL[0]; el('b-uc-son').textContent = YIL[NY - 1];
+    const rk = YIL.indexOf(B.eylul.yillar[B.eylul.deger.indexOf(Math.min(...B.eylul.deger))]), oran = rk / (NY - 1);
+    el('b-rekor').textContent = `${YIL[rk]} en az buz`;
+    el('b-rekor').style.left = `calc(${oran * 100}% + ${(0.5 - oran) * 16}px)`;
+    el('b-oynat').onclick = oynat;
+    el('b-geri').onclick = () => { durdur(); yilSec(secili - 1); };
+    el('b-ileri').onclick = () => { durdur(); yilSec(secili + 1); };
+    el('b-sinir').onchange = (e) => { sinirGoster = e.target.checked; ciz(gorunen); };
+    el('b-mevsim-oynat').onclick = mevsimOynat;
+    cubukCiz();
+    hazirla();
+    yilSec(0);
+    hazir = true;
+  }
+  function baslat() {
+    if (window.BUZ) return kur();
+    const s = document.createElement('script');
+    s.src = 'veriler-buz.js'; s.onload = kur;
+    s.onerror = () => (el('b-yukleniyor').textContent = 'Veri yüklenemedi. Sayfayı yenilemeyi dene.');
+    document.head.appendChild(s);
+  }
+  const boyut = () => { if (hazir) hazirla(); };
+  return { baslat, durdur, boyut, yilSec, oynat, durum: () => ({ secili, gorunen, oynuyor, N, hazir, kontur: kontur.length }) };
+})();
+
 /* ==================== Makine sekmeleri ==================== */
-const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M, sicaklik: window.SICM };
+const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M, sicaklik: window.SICM, buz: window.BUZM };
 let acikMakine = null; const baslatildi = {};
 function makineAc(id) {
   if (!MAKINELER[id] || acikMakine === id) return;
