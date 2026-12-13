@@ -90,7 +90,7 @@
   .mod button + button { border-left: 3px solid var(--murekkep); }
   .mod button.secili { background: var(--murekkep); color: #fff; }
   .co2-izgara { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
-  #co2-harita { display: block; width: 100%; aspect-ratio: 2; touch-action: none; border: 3px solid var(--murekkep); border-radius: 14px; }
+  #co2-harita, #s-harita { display: block; width: 100%; aspect-ratio: 2; touch-action: none; border: 3px solid var(--murekkep); border-radius: 14px; }
   .harita-yil.co2-rozet { top: auto; left: 10px; bottom: 10px; font-size: clamp(17px, 3.2vw, 26px); padding: 0 10px; }
   .lejant .serit.genis { min-width: 120px; }
 
@@ -199,7 +199,7 @@
     <div class="makineler">
       <a class="makine aktif" href="#ozon"><span class="etiket">Açık</span><span class="ikon" data-ikon="gunes"></span><b>Ozon deliği</b><small>1979 → bugün</small></a>
       <a class="makine" href="#co2"><span class="etiket">Aç</span><span class="ikon" data-ikon="grafik"></span><b>Havadaki CO₂</b><small>1958 → bugün</small></a>
-      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="gunes"></span><b>Sıcaklık şeritleri</b><small>1880 → bugün</small></div>
+      <a class="makine" href="#sicaklik"><span class="etiket">Aç</span><span class="ikon" data-ikon="gunes"></span><b>Sıcaklık şeritleri</b><small>1850 → bugün</small></a>
       <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="buz"></span><b>Kutup buzu</b><small>1979 → bugün</small></div>
       <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="damla"></span><b>Deniz seviyesi</b><small>1993 → bugün</small></div>
     </div>
@@ -334,6 +334,70 @@
         Keeling eğrisi: Mauna Loa aylık ortalama CO₂, Dr. Xin Lan, NOAA/GML ve Dr. Ralph Keeling, Scripps Oşinografi Enstitüsü (<a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener">gml.noaa.gov/ccgg/trends</a>).
         Kara sınırları: Natural Earth. İndirme: <span id="co2-indirme"></span>.
         ppm "milyonda bir" demektir: 420 ppm, havadaki her 1 milyon molekülden 420'sinin CO₂ olduğunu gösterir. Haritadaki her yatay şerit, o enlemde (Ekvator'a paralel çizgide) dünyanın dört bir yanındaki ölçüm istasyonlarından hesaplanan ortalamadır.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sıcaklık makinesi -->
+<section class="katman k2" id="sicaklik" hidden>
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="gunes"></span>Sıcaklık Zaman Makinesi</h2>
+    <p class="alt">Dünya 1850'den bugüne her yıl: nerede, ne kadar ısındı?</p>
+    <div class="kart">
+      <div class="ozon co2-izgara">
+        <div>
+          <div class="harita-kutu">
+            <canvas id="s-harita" role="img" aria-label="Dünya sıcaklık farkı haritası"></canvas>
+            <div class="harita-ipucu" id="s-ipucu"></div>
+            <div class="harita-yil co2-rozet" id="s-rozet" aria-hidden="true">1850</div>
+          </div>
+          <div class="lejant" id="s-lejant" aria-hidden="true"></div>
+          <div class="oynatici">
+            <button class="dugme" id="s-geri" aria-label="Bir yıl geri">◀</button>
+            <button class="dugme ana" id="s-oynat">▶ Oynat</button>
+            <button class="dugme" id="s-ileri" aria-label="Bir yıl ileri">▶</button>
+          </div>
+          <div class="surgu">
+            <span class="montreal" id="s-taban">1951–1980 karşılaştırma</span>
+            <input type="range" id="s-surgu" min="0" max="175" step="1" value="0" aria-label="Yıl seç">
+            <div class="uclar"><span id="s-uc-bas"></span><span id="s-uc-son"></span></div>
+          </div>
+        </div>
+        <div>
+          <p class="not" id="s-yukleniyor">Veri yükleniyor…</p>
+          <div class="gosterge-yil">
+            <span class="termo" id="s-termo"></span>
+            <div><div class="yil-buyuk" id="s-yil">1850</div><div class="yil-alt">yıllık ortalama</div></div>
+          </div>
+          <div class="kutular">
+            <div class="kutu sari"><div class="e">Dünya</div><div class="d" id="k-dunya">–</div><div class="e">1951–1980 ortalamasına göre</div></div>
+            <div class="kutu mavi"><div class="e">Türkiye</div><div class="d" id="k-turkiye-s">–</div><div class="e" id="k-turkiye-s-alt">1951–1980 ortalamasına göre</div></div>
+          </div>
+          <p class="not">Kırmızı: o yıl o bölge, 1951–1980 ortalamasından daha sıcak. Mavi: daha serin. Oynat ve kutuplara bak.</p>
+          <p class="yer"><b>Uraz yazacak</b> Dünya neden ısınıyor? Kuzey Kutbu neden en hızlı ısınan yer? Türkiye, dünya ortalamasına göre ne kadar ısındı? Isınma şeritlerini kim, neden çizdi?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart grafik-kart" style="margin-top:18px">
+      <h3>Isınma şeritleri</h3>
+      <p class="aciklama">Her şerit bir yıl. Soldan sağa 1850'den bugüne. Harita oynarken şeritler de birer birer belirir. Bir şeride dokun, haritada o yıla git.</p>
+      <div class="mod" role="group" aria-label="Gösterim">
+        <button class="secili" data-gorunum="serit" aria-pressed="true">Şerit</button>
+        <button data-gorunum="cubuk" aria-pressed="false">Çubuk</button>
+      </div>
+      <div class="grafik" id="s-seritler"></div>
+      <div class="lejant" id="s-serit-lejant" aria-hidden="true"></div>
+      <details class="tablo"><summary>Sayıları tablo olarak gör</summary><div class="kap" id="s-tablo"></div></details>
+    </div>
+
+    <div class="kart" style="margin-top:18px">
+      <div class="kaynak" style="border:0;margin:0;padding:0">
+        <b>Kaynaklar.</b>
+        Harita ve Dünya şeridi: NOAA Ulusal Çevre Bilgi Merkezleri (NCEI), NOAAGlobalTemp Sürüm 6, aylık kara ve deniz yüzeyi sıcaklığı, 5°×5° ızgara (<a href="https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp" target="_blank" rel="noopener">ncei.noaa.gov</a>). Yıllık ortalamaya çevrildi; her bölge kendi 1951–1980 ortalamasıyla karşılaştırıldı.
+        Türkiye şeridi: ERA5 yeniden analizi, Copernicus İklim Değişikliği Servisi (Hersbach ve diğ., 2020), <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> arşivi üzerinden (CC BY 4.0). Türkiye sınırları içindeki <span id="s-nokta"></span> noktanın günlük ortalama sıcaklığından yıllık ortalama.
+        Isınma şeritleri fikri: Ed Hawkins, Reading Üniversitesi (<a href="https://showyourstripes.info/" target="_blank" rel="noopener">showyourstripes.info</a>). Kara sınırları: Natural Earth. İndirme: <span id="s-indirme"></span>.
       </div>
     </div>
   </div>
@@ -862,8 +926,224 @@ window.CO2M = (() => {
   return { baslat, durdur, boyut, ayaSec, modSec, oynat, durum: () => ({ secili, gorunen, mod, oynuyor, W, H }), ORT };
 })();
 
+/* ==================== Sıcaklık makinesi ==================== */
+window.SICM = (() => {
+  const el = (id) => document.getElementById(id);
+  const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  // İki ton (mavi/kırmızı) + gri orta: 0 = 1951–1980 ortalaması
+  const PALET = [[-1, '#08306B'], [-0.75, '#2171B5'], [-0.5, '#6BAED6'], [-0.25, '#C6DBEF'], [0, '#EEEEEE'], [0.25, '#FCBBA1'], [0.5, '#FB6A4A'], [0.75, '#CB181D'], [1, '#67000D']].map(([v, h]) => [v, hex(h)]);
+  const HARITA_SINIR = 4, SERIT_SINIR = 2; // °C: rengin en koyu olduğu fark
+  function rampa(v) {
+    v = Math.max(-1, Math.min(1, v));
+    for (let k = 1; k < PALET.length; k++) if (v <= PALET[k][0]) { const [d0, r0] = PALET[k - 1], [d1, r1] = PALET[k], t = (v - d0) / (d1 - d0); return r0.map((c, n) => c + (r1[n] - c) * t); }
+    return PALET[PALET.length - 1][1];
+  }
+  const rgb = (r) => `rgb(${r.map(Math.round).join(',')})`;
+  const isaret = (v, k = 1) => (v >= 0 ? '+' : '−') + sayi(Math.abs(v), k);
+  const lejant = (sinir) => `<span>−${sinir} °C · daha serin</span><span class="serit genis" style="background:linear-gradient(90deg, ${PALET.map(([, r]) => rgb(r)).join(',')})"></span><span>daha sıcak · +${sinir} °C</span>`;
+
+  let S = null, IZ = null, DY = null, TY = null, HG = null, NC = 0, YS = 0;
+  let secili = 0, gorunen = 0, W = 0, H = 0, kara = null, kucuk = null, son = null, oynuyor = false, animNo = 0, gorunum = 'serit', hazir = false;
+
+  function veriAc() {
+    S = window.SICAKLIK; HG = S.harita; DY = S.dunya; TY = S.turkiye; NC = HG.satir * HG.sutun; YS = HG.yil_sayisi;
+    const ham = atob(HG.veri); IZ = new Int8Array(ham.length);
+    for (let i = 0; i < ham.length; i++) IZ[i] = (ham.charCodeAt(i) << 24) >> 24;
+  }
+  function izgara(t) {
+    const k0 = Math.floor(t), k1 = Math.min(YS - 1, k0 + 1), w = t - k0, g = new Float32Array(NC);
+    for (let i = 0; i < NC; i++) { const a = IZ[k0 * NC + i], b = IZ[k1 * NC + i]; g[i] = (a + (b - a) * w) / HG.olcek; }
+    return g;
+  }
+
+  /* ---------- Harita ---------- */
+  const tv = el('s-harita'), cx = tv.getContext('2d');
+  const px = (lon) => ((lon + 180) / 360) * W, py = (lat) => ((90 - lat) / 180) * H;
+  function hazirla() {
+    const css = tv.clientWidth; if (!css || !S) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.round(Math.min(1400, css * dpr)); H = Math.round(W / 2); tv.width = W; tv.height = H;
+    kucuk = document.createElement('canvas'); kucuk.width = HG.sutun + 2; kucuk.height = HG.satir;
+    kara = document.createElement('canvas'); kara.width = W; kara.height = H;
+    const k = kara.getContext('2d');
+    k.strokeStyle = 'rgba(35,38,74,.8)'; k.lineWidth = Math.max(1.2 * dpr, W / 800); k.lineJoin = 'round';
+    for (const p of window.CO2.kara) { k.beginPath(); let kalem = false; p.forEach(([lon, lat]) => { if (lat < -89) { kalem = false; return; } kalem ? k.lineTo(px(lon), py(lat)) : k.moveTo(px(lon), py(lat)); kalem = true; }); k.stroke(); }
+    const fs = Math.max(W / 58, 11 * dpr), x = px(35), y = py(39), yr = Math.max(W / 160, 3.5 * dpr);
+    k.fillStyle = '#fff'; k.strokeStyle = '#23264A'; k.lineWidth = W / 450; k.beginPath(); k.arc(x, y, yr, 0, Math.PI * 2); k.fill(); k.stroke();
+    k.font = `800 ${Math.round(fs)}px Nunito, sans-serif`; k.lineJoin = 'round'; k.lineWidth = W / 220; k.strokeStyle = 'rgba(255,255,255,.9)';
+    k.strokeText('Türkiye', x + yr * 1.8, y + yr); k.fillStyle = '#23264A'; k.fillText('Türkiye', x + yr * 1.8, y + yr);
+    ciz(gorunen);
+  }
+  function ciz(t) {
+    if (!W) return;
+    t = Math.max(0, Math.min(YS - 1, t));
+    const g = izgara(t); son = g;
+    const kc = kucuk.getContext('2d'), S2 = HG.sutun + 2, img = kc.createImageData(S2, HG.satir), p = img.data;
+    for (let r = 0; r < HG.satir; r++) for (let c = 0; c < S2; c++) {
+      const v = g[r * HG.sutun + ((c - 1 + HG.sutun) % HG.sutun)], col = rampa(v / HARITA_SINIR), i = (r * S2 + c) * 4;
+      p[i] = col[0]; p[i + 1] = col[1]; p[i + 2] = col[2]; p[i + 3] = 255;
+    }
+    kc.putImageData(img, 0, 0);
+    cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high';
+    // küçük ızgaranın her hücresi 5°; kenarlara bir sütun kopya eklendi (boylam sarması)
+    cx.drawImage(kucuk, 0, 0, S2, HG.satir, -W / HG.sutun, 0, (W * S2) / HG.sutun, H);
+    cx.drawImage(kara, 0, 0);
+    seritIlerle(t);
+  }
+  const ip = el('s-ipucu');
+  tv.addEventListener('pointermove', (e) => {
+    if (!son) return;
+    const r = tv.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    const lon = fx * 360 - 180, lat = 90 - fy * 180;
+    const satir = Math.max(0, Math.min(HG.satir - 1, Math.floor((90 - lat) / HG.adim))), sutun = Math.max(0, Math.min(HG.sutun - 1, Math.floor((lon + 180) / HG.adim)));
+    const v = son[satir * HG.sutun + sutun];
+    const yer = `${Math.round(Math.abs(lat))}° ${lat >= 0 ? 'K' : 'G'}, ${Math.round(Math.abs(lon))}° ${lon >= 0 ? 'D' : 'B'}`;
+    ip.textContent = `${yer} · ${isaret(v)} °C`;
+    ip.style.left = (e.clientX - r.left) + 'px'; ip.style.top = (e.clientY - r.top) + 'px'; ip.style.display = 'block';
+  });
+  tv.addEventListener('pointerleave', () => (ip.style.display = 'none'));
+
+  /* ---------- Durum: seçili yıl ---------- */
+  function yilSec(k, { haritaCiz = true } = {}) {
+    secili = k = Math.max(0, Math.min(YS - 1, k));
+    if (haritaCiz) { gorunen = k; ciz(k); }
+    const y = DY.yillar[k], v = DY.deger[k], ti = TY.yillar.indexOf(y);
+    el('s-rozet').textContent = y; el('s-yil').textContent = y; el('s-surgu').value = k;
+    el('k-dunya').innerHTML = `${isaret(v, 2)} <small>°C</small>`;
+    el('k-turkiye-s').innerHTML = ti < 0 ? '–' : `${isaret(TY.deger[ti], 2)} <small>°C</small>`;
+    el('k-turkiye-s-alt').textContent = ti < 0 ? `${TY.yillar[0]} öncesi için Türkiye verisi yok` : '1951–1980 ortalamasına göre';
+    el('s-termo').innerHTML = termoSVG(v < 0 ? 'serin' : v < 0.6 ? 'mutlu' : 'sicak');
+    tv.setAttribute('aria-label', `${y} yılı sıcaklık farkı haritası. Dünya ortalaması 1951–1980'e göre ${isaret(v, 2)} derece.`);
+    seritEtiket();
+  }
+
+  /* ---------- Oynatıcı ---------- */
+  const HIZ = 6; // yıl / saniye
+  const dugme = () => (el('s-oynat').textContent = oynuyor ? '⏸ Durdur' : '▶ Oynat');
+  function oynat() {
+    if (oynuyor) { oynuyor = false; dugme(); return; }
+    if (azalt) { yilSec(YS - 1); return; }
+    oynuyor = true; dugme();
+    let t = secili >= YS - 1 ? 0 : secili, once = performance.now();
+    const no = ++animNo;
+    const kare = (simdi) => {
+      if (!oynuyor || no !== animNo) return;
+      t = Math.min(YS - 1, t + ((simdi - once) / 1000) * HIZ); once = simdi;
+      gorunen = t; ciz(t);
+      const m = Math.floor(t); if (m !== secili) yilSec(m, { haritaCiz: false });
+      if (t >= YS - 1) { oynuyor = false; yilSec(YS - 1); dugme(); return; }
+      requestAnimationFrame(kare);
+    };
+    requestAnimationFrame(kare);
+  }
+  const durdur = () => { if (oynuyor) { oynuyor = false; dugme(); } };
+
+  /* ---------- Isınma şeritleri ---------- */
+  let SG = null, sEl = null, sDar = null, x0 = 0, x1 = 0;
+  const sx = (y) => SG.sol + ((y - x0) / (x1 - x0)) * (SG.w - SG.sol - SG.sag);
+  function satirlar() { return [{ ad: 'Dünya', seri: DY, ust: SG.etiket }, { ad: 'Türkiye', seri: TY, ust: SG.etiket * 2 + SG.satir + SG.bosluk }]; }
+  function geometri(v, ust, mod) {
+    if (mod === 'serit') return [ust, SG.satir];
+    const k = SG.satir / (SG.ymax - SG.ymin), sifir = ust + SG.ymax * k, h = Math.min(Math.abs(v), v > 0 ? SG.ymax : -SG.ymin) * k;
+    return v >= 0 ? [sifir - h, h] : [sifir, h];
+  }
+  function seritCiz(zorla = false) {
+    const kap = el('s-seritler'), dar = kap.clientWidth < 600;
+    if (!zorla && sDar === dar && sEl) return;
+    sDar = dar;
+    SG = dar ? { w: 520, sol: 4, sag: 4, F: 20, satir: 120, etiket: 34, bosluk: 26, eksen: 36 } : { w: 1000, sol: 2, sag: 2, F: 14, satir: 96, etiket: 24, bosluk: 18, eksen: 26 };
+    const hepsi = [...DY.deger, ...TY.deger];
+    SG.ymax = Math.ceil(Math.max(...hepsi) * 2) / 2; SG.ymin = Math.floor(Math.min(...hepsi) * 2) / 2;
+    x0 = DY.yillar[0]; x1 = DY.yillar[DY.yillar.length - 1] + 1;
+    const gen = sx(x0 + 1) - sx(x0), st = satirlar(), yukseklik = st[1].ust + SG.satir + SG.eksen;
+    const rects = (sinif) => st.map((s, n) => s.seri.yillar.map((y, i) => { const v = s.seri.deger[i], [yy, hh] = geometri(v, s.ust, gorunum); return `<rect class="${sinif}" data-s="${n}" data-i="${i}" x="${sx(y).toFixed(2)}" y="${yy.toFixed(2)}" width="${(gen + 0.4).toFixed(2)}" height="${hh.toFixed(2)}" fill="${rgb(rampa(v / SERIT_SINIR))}"/>`; }).join('')).join('');
+    const son = (s) => s.seri.yillar[s.seri.yillar.length - 1];
+    const basliklar = st.map((s) => `<text x="${SG.sol}" y="${s.ust - 8}" font-size="${SG.F + 1}" font-weight="800" fill="#23264A">${s.ad} · ${s.seri.yillar[0]}–${son(s)}</text>`).join('');
+    const sifirlar = st.map((s) => { const z = s.ust + SG.ymax * (SG.satir / (SG.ymax - SG.ymin)); return `<line class="sifir" x1="${SG.sol}" x2="${SG.w - SG.sag}" y1="${z}" y2="${z}" stroke="#23264A" stroke-width="1" stroke-dasharray="4 4" visibility="${gorunum === 'cubuk' ? 'visible' : 'hidden'}"/>`; }).join('');
+    const adim = dar ? 50 : 25, etiketler = [];
+    for (let y = Math.ceil(x0 / adim) * adim; y < x1; y += adim) etiketler.push(`<text x="${sx(y + 0.5)}" y="${yukseklik - SG.eksen + SG.F + 6}" font-size="${SG.F}" font-weight="800" fill="#565D80" text-anchor="middle">${y}</text>`);
+    kap.innerHTML = `<svg viewBox="0 0 ${SG.w} ${yukseklik}" role="img" aria-label="Isınma şeritleri: Dünya ${x0}–${x1 - 1}, Türkiye ${TY.yillar[0]}–${son(st[1])}. Mavi serin, kırmızı sıcak yıllar.">
+      <defs><clipPath id="s-kirp"><rect id="s-perde" x="0" y="0" width="0" height="${yukseklik}"/></clipPath></defs>
+      ${basliklar}
+      <g opacity=".14">${rects('soluk')}</g>
+      <g clip-path="url(#s-kirp)">${rects('tam')}</g>
+      ${sifirlar}${etiketler.join('')}
+      <line id="s-simdi" y1="${SG.etiket - 4}" y2="${yukseklik - SG.eksen + 2}" stroke="#23264A" stroke-width="2"/>
+      <line id="s-cizgi" y1="${SG.etiket - 4}" y2="${yukseklik - SG.eksen + 2}" stroke="#23264A" stroke-width="1" stroke-dasharray="3 3" visibility="hidden"/>
+      <rect id="s-alan" x="${SG.sol}" y="0" width="${SG.w - SG.sol - SG.sag}" height="${yukseklik - SG.eksen}" fill="transparent" style="cursor:pointer"/>
+    </svg><div class="ipucu" id="s-serit-ipucu"></div>`;
+    sEl = { perde: el('s-perde'), simdi: el('s-simdi') };
+    const alan = el('s-alan'), sip = el('s-serit-ipucu'), cz = el('s-cizgi');
+    const yilBul = (e) => { const r = alan.ownerSVGElement.getBoundingClientRect(), vx = ((e.clientX - r.left) / r.width) * SG.w; return { y: Math.max(x0, Math.min(x1 - 1, Math.floor(x0 + ((vx - SG.sol) / (SG.w - SG.sol - SG.sag)) * (x1 - x0)))), r }; };
+    alan.addEventListener('pointermove', (e) => {
+      const { y, r } = yilBul(e), di = DY.yillar.indexOf(y), ti = TY.yillar.indexOf(y), x = sx(y + 0.5);
+      cz.setAttribute('x1', x); cz.setAttribute('x2', x); cz.setAttribute('visibility', 'visible');
+      sip.textContent = `${y} · Dünya ${isaret(DY.deger[di], 2)} °C${ti < 0 ? '' : ` · Türkiye ${isaret(TY.deger[ti], 2)} °C`}`;
+      sip.style.left = Math.max(110, Math.min(r.width - 110, (x / SG.w) * r.width)) + 'px'; sip.style.top = ((SG.etiket) / yukseklik * r.height) + 'px'; sip.style.display = 'block';
+    });
+    alan.addEventListener('pointerleave', () => { sip.style.display = 'none'; cz.setAttribute('visibility', 'hidden'); });
+    alan.addEventListener('click', (e) => { const { y } = yilBul(e); durdur(); yilSec(DY.yillar.indexOf(y)); el('sicaklik').scrollIntoView({ behavior: azalt ? 'auto' : 'smooth' }); });
+    seritEtiket();
+  }
+  function seritIlerle(t) {
+    if (!sEl) return;
+    const x = sx(DY.yillar[0] + t + 1);
+    sEl.perde.setAttribute('width', t >= YS - 1 && !oynuyor ? SG.w : x);
+    sEl.simdi.setAttribute('x1', x); sEl.simdi.setAttribute('x2', x);
+  }
+  function seritEtiket() { seritIlerle(gorunen); }
+  function gorunumSec(yeni) {
+    if (yeni === gorunum) return;
+    gorunum = yeni;
+    document.querySelectorAll('#sicaklik .mod button').forEach((b) => { const on = b.dataset.gorunum === gorunum; b.classList.toggle('secili', on); b.setAttribute('aria-pressed', on); });
+    document.querySelectorAll('#s-seritler .sifir').forEach((l) => l.setAttribute('visibility', gorunum === 'cubuk' ? 'visible' : 'hidden'));
+    // şeritler çubuğa (ya da geri) yavaşça dönüşür
+    const st = satirlar(), hedef = [...document.querySelectorAll('#s-seritler rect[data-s]')].map((r) => {
+      const s = st[+r.dataset.s], v = s.seri.deger[+r.dataset.i];
+      return { r, a: [+r.getAttribute('y'), +r.getAttribute('height')], b: geometri(v, s.ust, gorunum) };
+    });
+    const uygula = (w) => hedef.forEach(({ r, a, b }) => { r.setAttribute('y', a[0] + (b[0] - a[0]) * w); r.setAttribute('height', a[1] + (b[1] - a[1]) * w); });
+    if (azalt) return uygula(1);
+    const bas = performance.now();
+    const kare = (s) => { const w = Math.min(1, (s - bas) / 700), e = w < 0.5 ? 2 * w * w : 1 - Math.pow(-2 * w + 2, 2) / 2; uygula(e); if (w < 1) requestAnimationFrame(kare); };
+    requestAnimationFrame(kare);
+  }
+
+  function kur() {
+    veriAc();
+    el('s-yukleniyor').hidden = true;
+    el('s-lejant').innerHTML = lejant(HARITA_SINIR);
+    el('s-serit-lejant').innerHTML = lejant(SERIT_SINIR);
+    el('s-indirme').textContent = tarihYaz(S.indirme);
+    el('s-nokta').textContent = TY.nokta_sayisi;
+    const surgu = el('s-surgu'); surgu.max = YS - 1;
+    surgu.addEventListener('input', (e) => { durdur(); yilSec(+e.target.value); });
+    el('s-uc-bas').textContent = DY.yillar[0]; el('s-uc-son').textContent = DY.yillar[YS - 1];
+    const orta = (1965.5 - DY.yillar[0]) / (YS - 1);
+    el('s-taban').style.left = `calc(${orta * 100}% + ${(0.5 - orta) * 16}px)`;
+    el('s-oynat').onclick = oynat;
+    el('s-geri').onclick = () => { durdur(); yilSec(secili - 1); };
+    el('s-ileri').onclick = () => { durdur(); yilSec(secili + 1); };
+    document.querySelectorAll('#sicaklik .mod button').forEach((b) => (b.onclick = () => gorunumSec(b.dataset.gorunum)));
+    el('s-tablo').innerHTML = `<table><thead><tr><th>Yıl</th><th>Dünya (°C)</th><th>Türkiye (°C)</th></tr></thead><tbody>${DY.yillar.map((y, i) => [y, i]).reverse().map(([y, i]) => { const ti = TY.yillar.indexOf(y); return `<tr><td>${y}</td><td>${isaret(DY.deger[i], 2)}</td><td>${ti < 0 ? '–' : isaret(TY.deger[ti], 2)}</td></tr>`; }).join('')}</tbody></table>`;
+    seritCiz(true);
+    hazirla();
+    yilSec(0);
+    hazir = true;
+  }
+  function baslat() {
+    if (window.SICAKLIK) return kur();
+    const s = document.createElement('script');
+    s.src = 'veriler-sicaklik.js'; s.onload = kur;
+    s.onerror = () => (el('s-yukleniyor').textContent = 'Veri yüklenemedi. Sayfayı yenilemeyi dene.');
+    document.head.appendChild(s);
+  }
+  const boyut = () => { if (hazir) { seritCiz(); hazirla(); } };
+  return { baslat, durdur, boyut, yilSec, gorunumSec, oynat, durum: () => ({ secili, gorunen, oynuyor, gorunum, W, H, hazir }) };
+})();
+
 /* ==================== Makine sekmeleri ==================== */
-const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M };
+const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M, sicaklik: window.SICM };
 let acikMakine = null; const baslatildi = {};
 function makineAc(id) {
   if (!MAKINELER[id] || acikMakine === id) return;
