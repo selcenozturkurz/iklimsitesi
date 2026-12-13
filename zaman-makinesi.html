@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <script src="ortak.js"></script>
 <script src="veriler-ozon.js"></script>
+<script src="veriler-co2.js"></script>
 <style>
   /* Zaman Makinesi: gerçek verilerle geçmişe yolculuk. İlk makine: ozon deliği. */
   :root { --yaprak: #2FB36F; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D; --murekkep: #23264A; --soluk: #565D80; --mor: #7B5CC4; }
@@ -83,6 +84,16 @@
   .lejant .serit { flex: 1; min-width: 160px; height: 16px; border: 2px solid var(--murekkep); border-radius: 999px; }
   .lejant .delik { width: 34px; height: 16px; border: 2px dashed var(--murekkep); border-radius: 6px; background: repeating-linear-gradient(45deg, #F4F8FC 0 4px, #C9B6E8 4px 6px); }
 
+  /* CO₂ makinesi */
+  .mod { display: inline-flex; flex-wrap: wrap; border: 3px solid var(--murekkep); border-radius: 22px; overflow: hidden; margin-bottom: 14px; box-shadow: 0 3px 0 var(--murekkep); }
+  .mod button { border: 0; background: #fff; font-weight: 800; padding: 8px 18px; min-height: 44px; }
+  .mod button + button { border-left: 3px solid var(--murekkep); }
+  .mod button.secili { background: var(--murekkep); color: #fff; }
+  .co2-izgara { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+  #co2-harita { display: block; width: 100%; aspect-ratio: 2; touch-action: none; border: 3px solid var(--murekkep); border-radius: 14px; }
+  .harita-yil.co2-rozet { top: auto; left: 10px; bottom: 10px; font-size: clamp(17px, 3.2vw, 26px); padding: 0 10px; }
+  .lejant .serit.genis { min-width: 120px; }
+
   /* Oynatıcı */
   .oynatici { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
   .dugme { border: 3px solid var(--murekkep); border-radius: 999px; background: #fff; font-weight: 800; padding: 6px 14px; box-shadow: 0 3px 0 var(--murekkep); min-height: 44px; }
@@ -136,6 +147,9 @@
     .kutu .d { font-size: 24px; }
     .lejant .serit { min-width: 90px; }
     .lejant { font-size: 12.5px; gap: 6px; }
+    .lejant .serit.genis { min-width: 70px; }
+    .mod { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    .mod button { padding: 8px 10px; }
   }
   @media (prefers-reduced-motion: reduce) { .termo-kose .termo { animation: none; } }
 </style>
@@ -183,8 +197,8 @@
     <h2><span class="ikon" data-ikon="kumsaati"></span>Makineler</h2>
     <p class="alt">Her makine başka bir gerçek veriyi zamanda oynatır.</p>
     <div class="makineler">
-      <a class="makine aktif" href="#ozon"><span class="etiket">Aç</span><span class="ikon" data-ikon="gunes"></span><b>Ozon deliği</b><small>1979 → bugün</small></a>
-      <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="grafik"></span><b>Havadaki CO₂</b><small>1959 → bugün</small></div>
+      <a class="makine aktif" href="#ozon"><span class="etiket">Açık</span><span class="ikon" data-ikon="gunes"></span><b>Ozon deliği</b><small>1979 → bugün</small></a>
+      <a class="makine" href="#co2"><span class="etiket">Aç</span><span class="ikon" data-ikon="grafik"></span><b>Havadaki CO₂</b><small>1958 → bugün</small></a>
       <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="gunes"></span><b>Sıcaklık şeritleri</b><small>1880 → bugün</small></div>
       <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="buz"></span><b>Kutup buzu</b><small>1979 → bugün</small></div>
       <div class="makine yakinda"><span class="etiket">Yakında</span><span class="ikon" data-ikon="damla"></span><b>Deniz seviyesi</b><small>1993 → bugün</small></div>
@@ -257,6 +271,69 @@
         Günlük delik büyüklüğü (220 DU altındaki alan): KNMI/TEMIS ozon deliği arşivi (<a href="https://www.temis.nl/protocols/o3hole/o3_history.php" target="_blank" rel="noopener">temis.nl</a>).
         Kara sınırları: Natural Earth. İndirme: <span id="indirme"></span>.
         Haritada ozon, kalınlığına göre gösterilir: 1 DU (Dobson birimi), yerde sıkıştırılınca 0,01 mm kalınlığında ozon tabakası demektir. 220 DU altı "delik" sayılır.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CO₂ makinesi -->
+<section class="katman k2" id="co2" hidden>
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="grafik"></span>CO₂ Zaman Makinesi</h2>
+    <p class="alt">Havadaki karbondioksit, 1979'dan bugüne, ay ay</p>
+    <div class="kart">
+      <div class="mod" role="group" aria-label="Harita türü">
+        <button class="secili" data-mod="miktar" aria-pressed="true">Ne kadar CO₂?</button>
+        <button data-mod="nefes" aria-pressed="false">Dünya nefes alıyor</button>
+      </div>
+      <div class="ozon co2-izgara">
+        <div>
+          <div class="harita-kutu">
+            <canvas id="co2-harita" role="img" aria-label="Dünya CO₂ haritası"></canvas>
+            <div class="harita-ipucu" id="co2-ipucu"></div>
+            <div class="harita-yil co2-rozet" id="co2-rozet" aria-hidden="true">Ocak 1979</div>
+          </div>
+          <div class="lejant" id="co2-lejant" aria-hidden="true"></div>
+          <div class="oynatici">
+            <button class="dugme" id="co2-geri" aria-label="Bir yıl geri">◀</button>
+            <button class="dugme ana" id="co2-oynat">▶ Oynat</button>
+            <button class="dugme" id="co2-ileri" aria-label="Bir yıl ileri">▶</button>
+          </div>
+          <div class="surgu">
+            <span class="montreal" id="co2-paris">2015 Paris</span>
+            <input type="range" id="co2-surgu" min="0" max="563" step="1" value="0" aria-label="Ay seç">
+            <div class="uclar"><span id="co2-uc-bas"></span><span id="co2-uc-son"></span></div>
+          </div>
+        </div>
+        <div>
+          <div class="gosterge-yil">
+            <span class="termo" id="co2-termo"></span>
+            <div><div class="yil-buyuk" id="co2-yil">1979</div><div class="yil-alt" id="co2-ay">Ocak</div></div>
+          </div>
+          <div class="kutular">
+            <div class="kutu sari"><div class="e">Dünya ortalaması</div><div class="d" id="k-ort">–</div><div class="e">o ay, deniz seviyesinde</div></div>
+            <div class="kutu mavi"><div class="e">1979'dan bu yana</div><div class="d" id="k-artis">–</div><div class="e" id="k-artis-alt">artış</div></div>
+          </div>
+          <p class="not" id="co2-not"></p>
+          <p class="yer"><b>Uraz yazacak</b> CO₂ nedir, havaya nereden karışır? Neden her yıl biraz daha artıyor? Kuzey yarımkürede CO₂ neden yazın azalıp kışın artıyor (bitkiler, ormanlar)? Keeling eğrisini kim, neden başlattı?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kart grafik-kart" style="margin-top:18px">
+      <h3>Keeling eğrisi: Mauna Loa, 1958 → bugün</h3>
+      <p class="aciklama">Hawaii'deki Mauna Loa dağında 1958'den beri her ay ölçülüyor. Turuncu çizgi haritadaki tarihle birlikte ilerler. Eğriye dokun, haritada o aya git.</p>
+      <div class="grafik" id="keeling"></div>
+      <details class="tablo"><summary>Sayıları tablo olarak gör</summary><div class="kap" id="co2-tablo"></div></details>
+    </div>
+
+    <div class="kart" style="margin-top:18px">
+      <div class="kaynak" style="border:0;margin:0;padding:0">
+        <b>Kaynaklar.</b>
+        Harita: NOAA Küresel İzleme Laboratuvarı (GML), deniz seviyesi CO₂ referansı (Marine Boundary Layer), haftalık veriden aylık ortalama, 1979–<span id="co2-harita-son"></span> (<a href="https://gml.noaa.gov/ccgg/mbl/data.php" target="_blank" rel="noopener">gml.noaa.gov</a>; <span id="co2-atif"></span>).
+        Keeling eğrisi: Mauna Loa aylık ortalama CO₂, Dr. Xin Lan, NOAA/GML ve Dr. Ralph Keeling, Scripps Oşinografi Enstitüsü (<a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener">gml.noaa.gov/ccgg/trends</a>).
+        Kara sınırları: Natural Earth. İndirme: <span id="co2-indirme"></span>.
+        ppm "milyonda bir" demektir: 420 ppm, havadaki her 1 milyon molekülden 420'sinin CO₂ olduğunu gösterir. Haritadaki her yatay şerit, o enlemde (Ekvator'a paralel çizgide) dünyanın dört bir yanındaki ölçüm istasyonlarından hesaplanan ortalamadır.
       </div>
     </div>
   </div>
@@ -526,14 +603,283 @@ function cubuklariBoya() {
   document.querySelectorAll('#yillar .cubuk').forEach((g) => { g.querySelector('path').setAttribute('fill', +g.dataset.y === secili ? '#FF6B3D' : '#4FB6E8'); });
 }
 
-/* ---------- Başlat ---------- */
-document.getElementById('harita-son').textContent = HARITA_SON;
-document.getElementById('indirme').textContent = tarihYaz(O.indirme);
-cubuklariCiz();
-hazirla();
-yilSec(HARITA_ILK);
-mevsimSec(GL.yillar[GL.yillar.length - 1], false);
-let boyutSaat; window.addEventListener('resize', () => { clearTimeout(boyutSaat); boyutSaat = setTimeout(hazirla, 150); });
+/* ---------- Başlat (sekme ilk açıldığında) ---------- */
+function ozonBaslat() {
+  document.getElementById('harita-son').textContent = HARITA_SON;
+  document.getElementById('indirme').textContent = tarihYaz(O.indirme);
+  cubuklariCiz();
+  hazirla();
+  yilSec(HARITA_ILK);
+  mevsimSec(GL.yillar[GL.yillar.length - 1], false);
+}
+</script>
+
+<script>
+/* ==================== CO₂ makinesi ==================== */
+window.CO2M = (() => {
+  const D = window.CO2, M = D.mbl, BIN = M.sinus.length, AY = M.ay_sayisi;
+  const [ILK_Y, ILK_A] = M.ilk.split('-').map(Number);
+  // base64 → uint16 (küçük uçlu) → ppm
+  const ham = atob(M.veri), V = new Float32Array(ham.length / 2);
+  for (let i = 0; i < V.length; i++) V[i] = (ham.charCodeAt(2 * i) | (ham.charCodeAt(2 * i + 1) << 8)) / M.olcek;
+  // Dünya ortalaması: şeritler eşit alanlı (sinüs enlem), uçlar yarım ağırlık
+  const ORT = new Float32Array(AY);
+  for (let m = 0; m < AY; m++) { let s = 0; for (let i = 0; i < BIN; i++) s += V[m * BIN + i] * (i === 0 || i === BIN - 1 ? 0.5 : 1); ORT[m] = s / (BIN - 1); }
+  const tarih = (m) => { const t = ILK_A - 1 + m; return { y: ILK_Y + Math.floor(t / 12), a: t % 12 }; };
+  const ayYaz = (m) => { const { y, a } = tarih(m); return `${AYLAR[a]} ${y}`; };
+  const S0 = M.sinus[0], SA = M.sinus[1] - M.sinus[0];
+  const enlemde = (m, lat) => { const f = Math.max(0, Math.min(BIN - 1.0001, (Math.sin(lat * Math.PI / 180) - S0) / SA)), i = Math.floor(f), w = f - i; return V[m * BIN + i] * (1 - w) + V[m * BIN + i + 1] * w; };
+  const karis = (t, fn) => { const m0 = Math.floor(t), m1 = Math.min(AY - 1, m0 + 1), w = t - m0; return w ? fn(m0) * (1 - w) + fn(m1) * w : fn(m0); };
+  const ppm = (t, lat) => karis(t, (m) => enlemde(m, lat));
+  const ortT = (t) => karis(t, (m) => ORT[m]);
+  const enlemYaz = (lat) => Math.abs(lat) < 1.5 ? 'Ekvator' : `${Math.round(Math.abs(lat))}° ${lat > 0 ? 'Kuzey' : 'Güney'}`;
+  const isaretli = (d) => (d >= 0 ? '+' : '−') + sayi(Math.abs(d));
+
+  /* Renkler. Miktar: tek ton (turuncu), az açık, çok koyu. Nefes: iki ton + gri orta (o ayın dünya ortalaması). */
+  const hex = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+  const MIKTAR = [[335, '#FFF4E0'], [350, '#FDDCAA'], [365, '#FBC07A'], [380, '#F59E4C'], [395, '#E8772A'], [410, '#C9531A'], [422, '#9A3810'], [435, '#5E2208']].map(([v, h]) => [v, hex(h)]);
+  const NEFES = [[-8, '#2F86C8'], [0, '#E9ECF1'], [8, '#E8641F']].map(([v, h]) => [v, hex(h)]);
+  const SINIR = 8; // ppm
+  function rampa(st, v) {
+    if (v <= st[0][0]) return st[0][1];
+    for (let k = 1; k < st.length; k++) if (v <= st[k][0]) { const [d0, r0] = st[k - 1], [d1, r1] = st[k], t = (v - d0) / (d1 - d0); return r0.map((c, n) => c + (r1[n] - c) * t); }
+    return st[st.length - 1][1];
+  }
+  const serit = (st) => `linear-gradient(90deg, ${st.map(([, r]) => `rgb(${r.map(Math.round).join(',')})`).join(',')})`;
+
+  /* ---------- Dünya haritası (eşdikdörtgen) ---------- */
+  const tv = document.getElementById('co2-harita'), cx = tv.getContext('2d');
+  let W = 0, H = 0, kara = null, mod = 'miktar', secili = 0, gorunen = 0, satir = null;
+  const px = (lon) => ((lon + 180) / 360) * W, py = (lat) => ((90 - lat) / 180) * H;
+  const ISTASYON = [{ ad: 'Mauna Loa', lon: -155.58, lat: 19.54 }, { ad: 'Türkiye', lon: 35, lat: 39 }];
+
+  function hazirla() {
+    const css = tv.clientWidth; if (!css) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = Math.round(Math.min(1400, css * dpr)); H = Math.round(W / 2); tv.width = W; tv.height = H;
+    // kara, Ekvator ve işaretler bir kez ayrı bir katmana çizilir
+    kara = document.createElement('canvas'); kara.width = W; kara.height = H;
+    const k = kara.getContext('2d');
+    // kara yalnız çizgiyle: dolgu, karada CO₂ farklıymış gibi göstermesin (veri enlem şeritleri hâlinde)
+    k.strokeStyle = 'rgba(35,38,74,.85)'; k.lineWidth = Math.max(1.2 * dpr, W / 800); k.lineJoin = 'round';
+    for (const p of D.kara) { k.beginPath(); let kalem = false; p.forEach(([lon, lat]) => { if (lat < -89) { kalem = false; return; } kalem ? k.lineTo(px(lon), py(lat)) : k.moveTo(px(lon), py(lat)); kalem = true; }); k.stroke(); }
+    k.strokeStyle = 'rgba(35,38,74,.5)'; k.lineWidth = Math.max(1, W / 700); k.setLineDash([W / 120, W / 160]);
+    k.beginPath(); k.moveTo(0, H / 2); k.lineTo(W, H / 2); k.stroke(); k.setLineDash([]);
+    const yazi = (s, x, y, hiza = 'left') => { k.textAlign = hiza; k.lineWidth = W / 220; k.strokeStyle = 'rgba(255,255,255,.9)'; k.strokeText(s, x, y); k.fillStyle = '#23264A'; k.fillText(s, x, y); };
+    k.font = `800 ${Math.round(Math.max(W / 58, 11 * dpr))}px Nunito, sans-serif`; k.lineJoin = 'round';
+    const fs = Math.max(W / 58, 11 * dpr);
+    yazi('Ekvator', W - W / 90, H / 2 - fs * 0.45, 'right');
+    yazi('Kuzey yarımküre', W - W / 90, fs * 1.3, 'right');
+    for (const s of ISTASYON) {
+      const x = px(s.lon), y = py(s.lat);
+      k.fillStyle = '#fff'; k.strokeStyle = '#23264A'; k.lineWidth = W / 450;
+      const yr = Math.max(W / 160, 3.5 * dpr); k.beginPath(); k.arc(x, y, yr, 0, Math.PI * 2); k.fill(); k.stroke();
+      yazi(s.ad, x + yr * 1.8, y + yr);
+    }
+    ciz(gorunen);
+  }
+
+  function ciz(t) {
+    if (!W) return;
+    t = Math.max(0, Math.min(AY - 1, t));
+    const o = ortT(t); satir = new Float32Array(H);
+    for (let y = 0; y < H; y++) {
+      const lat = 90 - ((y + 0.5) / H) * 180, v = ppm(t, lat), d = mod === 'nefes' ? v - o : v;
+      satir[y] = d;
+      const r = mod === 'nefes' ? rampa(NEFES, d) : rampa(MIKTAR, v);
+      cx.fillStyle = `rgb(${r[0] | 0},${r[1] | 0},${r[2] | 0})`; cx.fillRect(0, y, W, 1);
+    }
+    cx.drawImage(kara, 0, 0);
+    keelingIlerle(t);
+  }
+
+  /* ---------- Durum: seçili ay ---------- */
+  function ayaSec(m, { haritaCiz = true } = {}) {
+    secili = m = Math.max(0, Math.min(AY - 1, m));
+    if (haritaCiz) { gorunen = m; ciz(m); }
+    const { y, a } = tarih(m), o = ORT[m], art = o - ORT[0];
+    document.getElementById('co2-rozet').textContent = ayYaz(m);
+    document.getElementById('co2-yil').textContent = y;
+    document.getElementById('co2-ay').textContent = `${AYLAR[a]} ayı`;
+    document.getElementById('co2-surgu').value = m;
+    document.getElementById('k-ort').innerHTML = `${sayi(o)} <small>ppm</small>`;
+    document.getElementById('k-artis').innerHTML = m < 12 ? '–' : `${isaretli(art)} <small>ppm</small>`;
+    document.getElementById('k-artis-alt').textContent = m < 12 ? 'yolculuk yeni başladı' : `${ayYaz(0)}'a göre`;
+    document.getElementById('co2-termo').innerHTML = termoSVG(o < 360 ? 'serin' : o < 400 ? 'mutlu' : 'sicak');
+    tv.setAttribute('aria-label', `${ayYaz(m)}: dünya ortalaması ${sayi(o)} ppm CO₂. Kuzey ${sayi(enlemde(m, 60))}, Ekvator ${sayi(enlemde(m, 0))}, Güney ${sayi(enlemde(m, -60))} ppm.`);
+    keelingEtiket();
+  }
+
+  /* ---------- Mod ---------- */
+  const NOTLAR = {
+    miktar: 'Renk ne kadar koyuysa havada o kadar çok CO₂ var. Oynat ve bütün dünyanın birlikte koyulaşmasını izle.',
+    nefes: 'Mavi: o ay o enlemde dünya ortalamasından az CO₂ var. Turuncu: ortalamadan çok. Kuzey yarımküreye bak: renk her yıl ileri geri gider.'
+  };
+  function modSec(yeni) {
+    mod = yeni;
+    document.querySelectorAll('#co2 .mod button').forEach((b) => { const on = b.dataset.mod === mod; b.classList.toggle('secili', on); b.setAttribute('aria-pressed', on); });
+    document.getElementById('co2-lejant').innerHTML = mod === 'nefes'
+      ? `<span>Az (−${SINIR} ppm)</span><span class="serit genis" style="background:${serit(NEFES)}"></span><span>Çok (+${SINIR} ppm)</span>`
+      : `<span>${MIKTAR[0][0]} ppm</span><span class="serit genis" style="background:${serit(MIKTAR)}"></span><span>${MIKTAR[MIKTAR.length - 1][0]} ppm</span>`;
+    document.getElementById('co2-not').textContent = NOTLAR[mod];
+    const adim = mod === 'nefes' ? 'ay' : 'yıl';
+    document.getElementById('co2-geri').setAttribute('aria-label', `Bir ${adim} geri`);
+    document.getElementById('co2-ileri').setAttribute('aria-label', `Bir ${adim} ileri`);
+    ciz(gorunen);
+  }
+  document.querySelectorAll('#co2 .mod button').forEach((b) => (b.onclick = () => modSec(b.dataset.mod)));
+
+  /* ---------- Oynatıcı ---------- */
+  let oynuyor = false, animNo = 0;
+  const HIZ = { miktar: 24, nefes: 3 }; // ay / saniye
+  const dugme = () => (document.getElementById('co2-oynat').textContent = oynuyor ? '⏸ Durdur' : '▶ Oynat');
+  function oynat() {
+    if (oynuyor) { oynuyor = false; dugme(); return; }
+    if (azalt) { ayaSec(AY - 1); return; }
+    oynuyor = true; dugme();
+    let t = secili >= AY - 1 ? 0 : secili, once = performance.now();
+    const no = ++animNo;
+    const kare = (simdi) => {
+      if (!oynuyor || no !== animNo) return;
+      t = Math.min(AY - 1, t + ((simdi - once) / 1000) * HIZ[mod]); once = simdi; // mod oynarken değişirse hız da değişir
+      gorunen = t; ciz(t);
+      const m = Math.floor(t); if (m !== secili) ayaSec(m, { haritaCiz: false });
+      if (t >= AY - 1) { oynuyor = false; ayaSec(AY - 1); dugme(); return; }
+      requestAnimationFrame(kare);
+    };
+    requestAnimationFrame(kare);
+  }
+  const durdur = () => { if (oynuyor) { oynuyor = false; dugme(); } };
+  const adim = () => (mod === 'nefes' ? 1 : 12);
+  document.getElementById('co2-oynat').onclick = oynat;
+  document.getElementById('co2-geri').onclick = () => { durdur(); ayaSec(secili - adim()); };
+  document.getElementById('co2-ileri').onclick = () => { durdur(); ayaSec(secili + adim()); };
+  const surgu = document.getElementById('co2-surgu');
+  surgu.max = AY - 1; surgu.addEventListener('input', (e) => { durdur(); ayaSec(+e.target.value); });
+  document.getElementById('co2-uc-bas').textContent = ayYaz(0);
+  document.getElementById('co2-uc-son').textContent = ayYaz(AY - 1);
+  const paris = (2015 - ILK_Y) * 12 + 11, oran = paris / (AY - 1); // Aralık 2015
+  document.getElementById('co2-paris').style.left = `calc(${oran * 100}% + ${(0.5 - oran) * 16}px)`;
+
+  /* Haritada gezinme: o enlemdeki CO₂ */
+  const ip = document.getElementById('co2-ipucu');
+  tv.addEventListener('pointermove', (e) => {
+    const r = tv.getBoundingClientRect(), y = Math.floor(((e.clientY - r.top) / r.height) * H);
+    if (!satir || y < 0 || y >= H) { ip.style.display = 'none'; return; }
+    const lat = 90 - ((y + 0.5) / H) * 180, d = satir[y];
+    ip.textContent = mod === 'nefes' ? `${enlemYaz(lat)} · ${isaretli(d)} ppm (ortalamadan ${d >= 0 ? 'çok' : 'az'})` : `${enlemYaz(lat)} · ${sayi(d)} ppm`;
+    ip.style.left = (e.clientX - r.left) + 'px'; ip.style.top = (e.clientY - r.top) + 'px'; ip.style.display = 'block';
+  });
+  tv.addEventListener('pointerleave', () => (ip.style.display = 'none'));
+
+  /* ---------- Keeling eğrisi (Mauna Loa) ---------- */
+  const ML = D.mlo, KY = [310, 440];
+  let KG = null, kDar = null, F = 13, FE = 14; // ölçüler ve yazı boyları dar/geniş ekrana göre
+  const ondalik = ML.tarih.map((s) => { const [y, a] = s.split('-').map(Number); return y + (a - 0.5) / 12; });
+  const X0 = 1958, X1 = 2027;
+  const kx = (t) => KG.sol + ((t - X0) / (X1 - X0)) * (KG.w - KG.sol - KG.sag);
+  const ky = (v) => KG.ust + (1 - (v - KY[0]) / (KY[1] - KY[0])) * (KG.h - KG.ust - KG.alt);
+  const mloNo = new Map(ML.tarih.map((s, i) => [s, i]));
+  const mloAy = (m) => { const { y, a } = tarih(m); return mloNo.get(`${y}-${String(a + 1).padStart(2, '0')}`); };
+  let kEl = null;
+  function keelingCiz() {
+    const kap = document.getElementById('keeling'), dar = kap.clientWidth < 600;
+    if (kDar === dar && kEl) return; // ölçü sınıfı değişmediyse yeniden çizmeye gerek yok
+    kDar = dar;
+    KG = dar ? { w: 520, h: 420, sol: 50, sag: 14, ust: 30, alt: 40 } : { w: 1000, h: 330, sol: 50, sag: 18, ust: 26, alt: 34 };
+    F = dar ? 20 : 13; FE = dar ? 21 : 14;
+    const d = ML.deger.map((v, i) => `${i ? 'L' : 'M'}${kx(ondalik[i]).toFixed(1)} ${ky(v).toFixed(1)}`).join('');
+    const yEt = [320, 340, 360, 380, 400, 420, 440].map((v) => `<line x1="${KG.sol}" x2="${KG.w - KG.sag}" y1="${ky(v)}" y2="${ky(v)}" stroke="#E6EAF0"/><text x="${KG.sol - 6}" y="${ky(v) + 4}" font-size="${F}" font-weight="800" fill="#565D80" text-anchor="end">${v}</text>`).join('');
+    const xEt = (dar ? [1960, 1980, 2000, 2020] : [1960, 1970, 1980, 1990, 2000, 2010, 2020]).map((y) => `<text x="${kx(y)}" y="${KG.h - KG.alt + F + 6}" font-size="${F}" font-weight="800" fill="#565D80" text-anchor="middle">${y}</text>`).join('');
+    const n = ML.deger.length - 1, ilk = ML.deger[0], son = ML.deger[n];
+    document.getElementById('keeling').innerHTML = `<svg viewBox="0 0 ${KG.w} ${KG.h}" role="img" aria-label="Mauna Loa'da ölçülen CO₂, ${ML.tarih[0].slice(0, 4)}: ${sayi(ilk)} ppm, ${ML.tarih[n].slice(0, 4)}: ${sayi(son)} ppm">
+      <defs><clipPath id="k-kirp"><rect id="k-perde" x="0" y="0" width="0" height="${KG.h}"/></clipPath></defs>
+      ${yEt}${xEt}
+      <text x="${KG.sol}" y="${KG.ust - 10}" font-size="${F}" font-weight="800" fill="#565D80">ppm</text>
+      <path d="${d}" fill="none" stroke="#23264A" stroke-opacity=".18" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="${d}" fill="none" stroke="#E8641F" stroke-width="2" stroke-linejoin="round" clip-path="url(#k-kirp)"/>
+      <circle cx="${kx(ondalik[0])}" cy="${ky(ilk)}" r="5" fill="#23264A" stroke="#fff" stroke-width="2"/>
+      <line x1="${kx(ondalik[0])}" x2="${kx(ondalik[0])}" y1="${ky(ilk) - 8}" y2="${ky(ilk) - (dar ? 4.7 : 3.2) * FE}" stroke="#23264A" stroke-width="1.5"/>
+      <text x="${kx(ondalik[0]) - 4}" y="${ky(ilk) - (dar ? 5 : 3.5) * FE}" font-size="${FE}" font-weight="800" fill="#23264A">${ML.tarih[0].slice(0, 4)}: ${sayi(ilk)} ppm</text>
+      <circle cx="${kx(ondalik[n])}" cy="${ky(son)}" r="5" fill="#23264A" stroke="#fff" stroke-width="2"/>
+      <text id="k-son" x="${kx(ondalik[n]) - 8}" y="${ky(son) - 10}" font-size="${FE}" font-weight="800" fill="#23264A" text-anchor="end">${AYLAR[+ML.tarih[n].slice(5) - 1]} ${ML.tarih[n].slice(0, 4)}: ${sayi(son)} ppm</text>
+      <line id="k-simdi" y1="${KG.ust}" y2="${KG.h - KG.alt}" stroke="#23264A" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <circle id="k-nokta" r="6" fill="#E8641F" stroke="#fff" stroke-width="2"/>
+      <text id="k-etiket" font-size="${FE}" font-weight="800" fill="#23264A"></text>
+      <line id="k-cizgi" y1="${KG.ust}" y2="${KG.h - KG.alt}" stroke="#23264A" stroke-width="1" visibility="hidden"/>
+      <rect id="k-alan" x="${KG.sol}" y="${KG.ust}" width="${KG.w - KG.sol - KG.sag}" height="${KG.h - KG.ust - KG.alt}" fill="transparent" style="cursor:pointer"/>
+    </svg><div class="ipucu" id="k-ipucu"></div>`;
+    kEl = { perde: document.getElementById('k-perde'), simdi: document.getElementById('k-simdi'), nokta: document.getElementById('k-nokta'), etiket: document.getElementById('k-etiket'), son: document.getElementById('k-son') };
+    keelingEtiket();
+    const alan = document.getElementById('k-alan'), kip = document.getElementById('k-ipucu'), cz = document.getElementById('k-cizgi');
+    const enYakin = (e) => { const r = alan.ownerSVGElement.getBoundingClientRect(), sx = ((e.clientX - r.left) / r.width) * KG.w, t = X0 + ((sx - KG.sol) / (KG.w - KG.sol - KG.sag)) * (X1 - X0); let i = Math.round((t - ondalik[0]) * 12); return { i: Math.max(0, Math.min(n, i)), r }; };
+    alan.addEventListener('pointermove', (e) => {
+      const { i, r } = enYakin(e), [y, a] = ML.tarih[i].split('-').map(Number);
+      cz.setAttribute('x1', kx(ondalik[i])); cz.setAttribute('x2', kx(ondalik[i])); cz.setAttribute('visibility', 'visible');
+      kip.textContent = `${AYLAR[a - 1]} ${y}: ${sayi(ML.deger[i])} ppm`;
+      kip.style.left = ((kx(ondalik[i]) / KG.w) * r.width) + 'px'; kip.style.top = ((ky(ML.deger[i]) / KG.h) * r.height) + 'px'; kip.style.display = 'block';
+    });
+    alan.addEventListener('pointerleave', () => { kip.style.display = 'none'; cz.setAttribute('visibility', 'hidden'); });
+    alan.addEventListener('click', (e) => {
+      const { i } = enYakin(e), [y, a] = ML.tarih[i].split('-').map(Number), m = (y - ILK_Y) * 12 + (a - ILK_A);
+      durdur(); ayaSec(m); document.getElementById('co2').scrollIntoView({ behavior: azalt ? 'auto' : 'smooth' });
+    });
+    // tablo: yıllık ortalamalar
+    const yillar = {};
+    ML.tarih.forEach((s, i) => { const y = +s.slice(0, 4); (yillar[y] ||= { ml: [], dn: [] }).ml.push(ML.deger[i]); });
+    for (let m = 0; m < AY; m++) (yillar[tarih(m).y] ||= { ml: [], dn: [] }).dn.push(ORT[m]);
+    const ort = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+    document.getElementById('co2-tablo').innerHTML = `<table><thead><tr><th>Yıl</th><th>Mauna Loa (ppm)</th><th>Dünya ortalaması (ppm)</th></tr></thead><tbody>${Object.keys(yillar).map(Number).sort((p, q) => q - p).map((y) => { const s = yillar[y], tam = s.ml.length === 12; return `<tr><td>${y}</td><td>${s.ml.length ? sayi(ort(s.ml)) + (tam ? '' : ` (${s.ml.length} ay)`) : '–'}</td><td>${s.dn.length === 12 ? sayi(ort(s.dn)) : '–'}</td></tr>`; }).join('')}</tbody></table>`;
+  }
+  function keelingIlerle(t) {
+    if (!kEl) return;
+    const { y, a } = tarih(Math.floor(t)), x = kx(y + (a + 0.5 + (t - Math.floor(t))) / 12);
+    kEl.perde.setAttribute('width', t >= AY - 1 && !oynuyor ? KG.w : x);
+    kEl.simdi.setAttribute('x1', x); kEl.simdi.setAttribute('x2', x);
+  }
+  function keelingEtiket() {
+    if (!kEl) return;
+    const i = mloAy(secili); if (i == null) return;
+    const x = kx(ondalik[i]), v = ML.deger[i];
+    kEl.nokta.setAttribute('cx', x); kEl.nokta.setAttribute('cy', ky(v));
+    const sag = x > KG.w * 0.62;
+    kEl.etiket.setAttribute('x', sag ? x - 12 : x + 12); kEl.etiket.setAttribute('y', ky(v) - 12); kEl.etiket.setAttribute('text-anchor', sag ? 'end' : 'start');
+    kEl.etiket.textContent = `${ayYaz(secili)}: ${sayi(v)} ppm`;
+    kEl.son.setAttribute('visibility', x > kx(ondalik[ondalik.length - 1]) - KG.w * 0.3 ? 'hidden' : 'visible');
+    keelingIlerle(gorunen);
+  }
+
+  function baslat() {
+    document.getElementById('co2-harita-son').textContent = tarih(AY - 1).y;
+    document.getElementById('co2-indirme').textContent = tarihYaz(D.indirme);
+    document.getElementById('co2-atif').textContent = D.kaynak.mbl_atif;
+    keelingCiz();
+    modSec('miktar');
+    hazirla();
+    ayaSec(0);
+  }
+  const boyut = () => { keelingCiz(); hazirla(); };
+  return { baslat, durdur, boyut, ayaSec, modSec, oynat, durum: () => ({ secili, gorunen, mod, oynuyor, W, H }), ORT };
+})();
+
+/* ==================== Makine sekmeleri ==================== */
+const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M };
+let acikMakine = null; const baslatildi = {};
+function makineAc(id) {
+  if (!MAKINELER[id] || acikMakine === id) return;
+  if (acikMakine) MAKINELER[acikMakine].durdur();
+  acikMakine = id;
+  for (const k in MAKINELER) document.getElementById(k).hidden = k !== id;
+  document.querySelectorAll('.makine[href^="#"]').forEach((a) => {
+    const on = a.getAttribute('href') === '#' + id;
+    a.classList.toggle('aktif', on); a.querySelector('.etiket').textContent = on ? 'Açık' : 'Aç';
+    on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+  });
+  if (!baslatildi[id]) { baslatildi[id] = true; MAKINELER[id].baslat(); } else MAKINELER[id].boyut();
+}
+window.addEventListener('hashchange', () => makineAc(location.hash.slice(1)));
+makineAc(MAKINELER[location.hash.slice(1)] ? location.hash.slice(1) : 'ozon');
+let boyutSaat; window.addEventListener('resize', () => { clearTimeout(boyutSaat); boyutSaat = setTimeout(() => acikMakine && MAKINELER[acikMakine].boyut(), 150); });
 </script>
 </body>
 </html>
