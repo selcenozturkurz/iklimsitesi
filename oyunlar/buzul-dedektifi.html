@@ -24,6 +24,8 @@
   .olcer .cubuk { width: 100px; height: 14px; border: 2.5px solid var(--murekkep); border-radius: 999px; background: #fff; overflow: hidden; }
   .olcer .cubuk i { display: block; height: 100%; width: 0; transition: width .15s; }
   .olcer .yazi { min-width: 74px; }
+  .in-dugme { position: absolute; right: 16px; bottom: 18px; z-index: 12; border: 3px solid var(--murekkep); border-radius: 999px; background: #fff; font-weight: 800; font-size: 16px; padding: 8px 16px; box-shadow: 0 3px 0 var(--murekkep); }
+  @media (pointer: coarse) { .in-dugme { bottom: 96px; } }
   .kazma { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); z-index: 11; background: #fff; border: 3px solid var(--murekkep); border-radius: 999px; padding: 4px 14px; font-weight: 800; display: none; pointer-events: none; }
 
   /* Araştırma grafiği */
@@ -81,7 +83,8 @@
   </div>
   <div class="o3-ekran-tonu" id="ton"></div>
   <div class="kazma" id="kazma">⛏️ Kazılıyor…</div>
-  <div class="o3-klavye" id="klavye" hidden>W/↑ ileri · A/D döndür · E kaz</div>
+  <div class="o3-klavye" id="klavye" hidden>W/↑ ileri · A/D döndür · E kaz · Q in / bin</div>
+  <button class="in-dugme" id="in-dugme" hidden>🚶 İn</button>
   <button class="dugme ikinci harita-dugme" id="dosya-dugme" hidden>📁 Dosya</button>
 </main>
 
@@ -302,7 +305,7 @@ function araziKur(tema) {
   }
   const m = O3.arazi(240, 80, zeminFn, (y, x, z) => {
     if (tema === 'yarimada') {
-      if (y < -0.4) return '#C9D6DF';
+      if (y < -0.4) return z > -42 ? '#CDEBF7' : '#C9D6DF';   // içeride ince buz, kıyıda deniz buzu
       if (y > 7 && N(x * 0.2, z * 0.2, 1) > 0.45) return '#4E5361';
       if (y > 3 && N(x * 0.3, z * 0.3, 1) > 0.62) return '#6B6F7C';
     }
@@ -431,6 +434,40 @@ function susleKur(us) {
   }
 }
 
+/* Deniz ve ince buz (yalnızca Türk Bilim Kampı'nın yarımadasında) */
+const denizMi = (x, z) => US && US.tema === 'yarimada' && zemin(x, z) < -0.3 && z < -42;
+const inceBuzMu = (x, z) => US && US.tema === 'yarimada' && zemin(x, z) < -0.3 && z >= -42;
+const yakinKanit = (p, d) => kanitYerleri.some((k) => !k.bulundu && Math.hypot(k.x - p.x, k.z - p.z) < d);
+const uyarZaman = {};
+function uyar(ad, metin) { if (uyarZaman[ad] > performance.now()) return; uyarZaman[ad] = performance.now() + 3500; Oyun.ipucu(metin, 'serin', 2600); }
+
+/* Araçtan in / bin */
+let yaya = false, adimFaz = 0;
+const parkYer = { x: 0, z: 0 };
+function in_() {
+  const { arac, kasif, bacaklar } = oyuncu.userData;
+  usSahne.attach(arac);   // dünya konumunu koruyarak sahneye bırak
+  arac.position.y = zemin(arac.position.x, arac.position.z); arac.rotation.x = 0; arac.rotation.z = 0;
+  parkYer.x = arac.position.x; parkYer.z = arac.position.z;
+  kasif.position.set(0.9, -0.85, 0); bacaklar.forEach((b) => (b.visible = true));
+  oyuncu.position.x += Math.cos(oyuncu.rotation.y) * 1.6; oyuncu.position.z -= Math.sin(oyuncu.rotation.y) * 1.6;   // aracın yanına in
+  kasif.position.x = 0;
+  yaya = true; $('in-dugme').textContent = '🛷 Bin';
+  Oyun.ses.tik(); uyar('in', 'Araçtan indin. Yürürken daha yavaşsın ama ince buzun üstüne çıkabilirsin.');
+}
+function bin(zorla) {
+  const { arac, kasif, bacaklar } = oyuncu.userData;
+  if (!zorla && Math.hypot(oyuncu.position.x - parkYer.x, oyuncu.position.z - parkYer.z) > 4) { uyar('bin', 'Kar motosikletine binmek için yanına git. Ok onu gösteriyor.'); return; }
+  oyuncu.add(arac); arac.position.set(0, 0, 0); arac.rotation.set(0, 0, 0);
+  if (!zorla) { oyuncu.position.x = parkYer.x; oyuncu.position.z = parkYer.z; }
+  kasif.position.set(0, 0, 0); bacaklar.forEach((b) => { b.visible = false; b.rotation.x = 0; });
+  yaya = false; $('in-dugme').textContent = '🚶 İn';
+  if (!zorla) Oyun.ses.tik();
+}
+function inBin() { if (mod !== 'us' || duraklatildi || kazmaSure > 0) return; yaya ? bin(false) : in_(); }
+$('in-dugme').onclick = inBin;
+addEventListener('keydown', (e) => { if (e.code === 'KeyQ' && !e.repeat && !document.querySelector('.perde')) inBin(); });
+
 /* Kâşif ve kar motosikleti */
 function oyuncuYap() {
   const g = new T.Group();
@@ -442,7 +479,12 @@ function oyuncuYap() {
   const bas = O3.kure(0.36, '#FF8A3D', 8); bas.position.set(0, 2.7, -0.2);
   const yuz = O3.kure(0.26, '#F1C7A3', 8); yuz.position.set(0, 2.68, 0.0);
   const gozluk = O3.kutu(0.5, 0.14, 0.12, '#2A6DD9'); gozluk.position.set(0, 2.74, 0.2);
-  g.add(gv, on, koltuk, k1, k2, govde, bas, yuz, gozluk);
+  /* Yürürken görünen bacaklar */
+  const bacaklar = [-0.22, 0.22].map((x) => { const b = O3.kutu(0.26, 0.85, 0.3, '#23264A'); b.position.set(x, 1.25, -0.25); b.visible = false; return b; });
+  const arac = new T.Group(), kasif = new T.Group();
+  arac.add(gv, on, koltuk, k1, k2); kasif.add(govde, bas, yuz, gozluk, ...bacaklar);
+  g.add(arac, kasif);
+  g.userData = { arac, kasif, bacaklar };
   return g;
 }
 
@@ -457,6 +499,8 @@ function kanitlarKur() {
       const a = yonler[i] + r() * 1.6, d = 26 + r() * 34;
       x = Math.cos(a) * d; z = Math.sin(a) * d; deneme++;
     } while (deneme < 60 && (engeller.some((e) => Math.hypot(e.x - x, e.z - z) < e.r + 4) || (US.tema === 'yarimada' && (zemin(x, z) < 0.3 || zemin(x, z) > 9))));
+    /* Açık denizde ya da yüksek kayada kalırsa üsse doğru kaydır (ince buz olabilir: oraya yürüyerek gidilir) */
+    for (let k = 0; k < 40 && US.tema === 'yarimada' && (denizMi(x, z) || zemin(x, z) > 9); k++) { x *= 0.94; z = z * 0.94 + 1.5; }
     const tumsek = O3.kure(1.1, '#FFFFFF', 7); tumsek.scale.set(1.3, 0.45, 1.3); tumsek.position.set(x, zemin(x, z), z); dunya.add(tumsek);
     const parilti = new T.Mesh(new T.OctahedronGeometry(0.35), new T.MeshBasicMaterial({ color: '#4FB6E8' })); parilti.position.set(x, zemin(x, z) + 1.2, z); parilti.visible = false; dunya.add(parilti);
     kanitYerleri.push({ x, z, tumsek, parilti, bulundu: false, bilgi: k });
@@ -472,6 +516,7 @@ function usKur(us) {
   binalarKur(us.id);
   susleKur(us);
   if (!oyuncu) { oyuncu = oyuncuYap(); usSahne.add(oyuncu); usSahne.add(kar); }
+  if (yaya) bin(true);
   oyuncu.position.set(lab.x, zemin(lab.x, lab.z), lab.z + 7); oyuncu.rotation.set(0, Math.PI, 0);   // istasyona bakarak başla
   labIsaret.position.set(lab.x, zemin(lab.x, lab.z) + 0.15, lab.z); usSahne.add(labIsaret);
   kamera = O3.takip(camera, oyuncu, { uzak: 8.5, yuksek: 3.6, bak: 1.6, yumusak: 5 });
@@ -499,7 +544,7 @@ function hud() {
 function modAyarla(m) {
   mod = m;
   const us = m === 'us';
-  $('us-hud').hidden = !us; $('klavye').hidden = !us || girdi.dokunmatik;
+  $('us-hud').hidden = !us; $('klavye').hidden = !us || girdi.dokunmatik; $('in-dugme').hidden = !us;
   $('dosya-dugme').hidden = m !== 'harita';
   girdi.gizle(!us);
   etiketler.forEach((e) => (e.e.style.display = m === 'harita' && (!e.cozum || cozumIgne.g.visible) ? '' : 'none'));
@@ -531,7 +576,7 @@ async function usaVar(us) {
   modAyarla('us');
   durdur(true);
   await Oyun.perde(`<span class="termo" data-termo="serin"></span><h2>${us.ad}</h2><p><b>${us.ulke}</b>${us.alt ? ' · ' + us.alt : ''} · ${Math.abs(us.lat).toLocaleString('tr-TR')}° Güney</p><p>${us.giris}</p>
-    <ul class="nasil"><li>📡 Sensör çubuğu dolunca kanıta yaklaşıyorsun.</li><li>Mavi parıltıyı görünce üstüne gel ve <b>Kaz</b>${girdi.dokunmatik ? '' : ' (E)'}.</li><li>🌡️ Vücut ısın azalırsa istasyonun yanına dönüp ısın.</li></ul>`, [{ yazi: 'Aramaya başla', deger: 1 }]);
+    <ul class="nasil"><li>📡 Sensör çubuğu dolunca kanıta yaklaşıyorsun.</li><li>Mavi parıltıyı görünce üstüne gel ve <b>Kaz</b>${girdi.dokunmatik ? '' : ' (E)'}.</li><li>🌡️ Vücut ısın azalırsa istasyonun yanına dönüp ısın.</li><li>🚶 Kar motosikletinin giremediği yerlere araçtan inip yürüyerek gidebilirsin${girdi.dokunmatik ? '' : ' (Q)'}.</li></ul>`, [{ yazi: 'Aramaya başla', deger: 1 }]);
   durdur(false);
 }
 let duraklatildi = false;
@@ -547,14 +592,18 @@ function usGuncelle(dt, t) {
     kazmaSure -= dt; oyuncu.rotation.z = Math.sin(t * 40) * 0.05;
     if (kazmaSure <= 0) { oyuncu.rotation.z = 0; $('kazma').style.display = 'none'; kanitCikar(); }
   } else {
-    oyuncu.rotation.y += g.donus * 2.2 * dt;
-    const hiz = g.ileri >= 0 ? g.ileri * 13 : g.ileri * 5;
+    oyuncu.rotation.y += g.donus * (yaya ? 2.6 : 2.2) * dt;
+    const hiz = yaya ? (g.ileri >= 0 ? g.ileri * 5.5 : g.ileri * 2.5) : (g.ileri >= 0 ? g.ileri * 13 : g.ileri * 5);
+    const eskiX = p.x, eskiZ = p.z;
     p.x += Math.sin(oyuncu.rotation.y) * hiz * dt; p.z += Math.cos(oyuncu.rotation.y) * hiz * dt;
     const r = Math.hypot(p.x, p.z); if (r > 95) { p.x *= 95 / r; p.z *= 95 / r; }
-    engeller.forEach((e) => { const dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz); if (d < e.r && d > 0.01) { p.x = e.x + dx / d * e.r; p.z = e.z + dz / d * e.r; } });
-    if (US.tema === 'yarimada' && zemin(p.x, p.z) < -0.3) { const geri = Math.sin(oyuncu.rotation.y) * hiz * dt; p.x -= geri; p.z -= Math.cos(oyuncu.rotation.y) * hiz * dt; if (!usGuncelle.su) { usGuncelle.su = 1; Oyun.ipucu('Buz gibi deniz! Kar motosikletiyle oraya giremeyiz.', 'serin', 2000); setTimeout(() => (usGuncelle.su = 0), 3000); } }
+    const olcek = yaya ? 0.7 : 1;   // yürüyen kâşif daha dar yerlerden geçer
+    engeller.forEach((e) => { const er = e.r * olcek, dx = p.x - e.x, dz = p.z - e.z, d = Math.hypot(dx, dz); if (d < er && d > 0.01) { p.x = e.x + dx / d * er; p.z = e.z + dz / d * er; } });
+    if (denizMi(p.x, p.z)) { p.x = eskiX; p.z = eskiZ; uyar('deniz', 'Buz gibi deniz! Oraya ne kar motosikletiyle ne de yürüyerek gidebiliriz.'); }
+    else if (!yaya && inceBuzMu(p.x, p.z)) { p.x = eskiX; p.z = eskiZ; uyar('buz', `İnce buz! Kar motosikleti çok ağır, buz kırılabilir. Araçtan in ve yürüyerek git: 🚶 İn${girdi.dokunmatik ? '' : ' (Q)'}.`); }
     const y = zemin(p.x, p.z), on = zemin(p.x + Math.sin(oyuncu.rotation.y), p.z + Math.cos(oyuncu.rotation.y));
-    p.y = y; oyuncu.rotation.x = -Math.atan2(on - y, 1) * 0.8;
+    p.y = y; oyuncu.rotation.x = yaya ? 0 : -Math.atan2(on - y, 1) * 0.8;
+    if (yaya) { adimFaz += Math.abs(hiz) * dt * 1.6; const [b1, b2] = oyuncu.userData.bacaklar; b1.rotation.x = Math.sin(adimFaz) * 0.6 * Math.min(1, Math.abs(hiz)); b2.rotation.x = -b1.rotation.x; }
   }
 
   /* Kar fırtınası: sis yoğunluğu dalgalanır */
@@ -577,7 +626,7 @@ function usGuncelle(dt, t) {
   else isi -= (0.9 + f * 1.6) * US.soguk * dt;
   $('ton').style.background = isi < 30 ? `rgba(120,180,255,${(30 - isi) / 90})` : 'transparent';
   if (isi <= 0) {
-    istatistik.usume++; isi = 100; p.set(lab.x, zemin(lab.x, lab.z), lab.z + 7); oyuncu.rotation.y = Math.PI;
+    istatistik.usume++; isi = 100; if (yaya) bin(true); p.set(lab.x, zemin(lab.x, lab.z), lab.z + 7); oyuncu.rotation.y = Math.PI;
     Oyun.ses.hafif(); Oyun.ipucu('Çok üşüdün! Ekip seni istasyona getirdi. Isınınca aramaya devam.', 'serin', 3200);
   } else if (isi < 25 && !usGuncelle.isiUyari) { usGuncelle.isiUyari = 1; Oyun.ipucu('Üşüyorsun! İstasyonun yanına dönüp ısın.', 'serin', 2600); setTimeout(() => (usGuncelle.isiUyari = 0), 8000); }
 
@@ -602,8 +651,10 @@ function usGuncelle(dt, t) {
   sonEylem = eylem;
 
   /* Hedef oku: laboratuvar ya da uzun süre bulunamazsa ipucu */
+  const aracUzak = yaya ? Math.hypot(p.x - parkYer.x, p.z - parkYer.z) : 0;
   if (bulunan >= 3) okGuncelle(oyuncu, lab, 'Laboratuvar');
   else if (isi < 30) okGuncelle(oyuncu, lab, 'Isınma yeri');
+  else if (yaya && aracUzak > 14 && !inceBuzMu(p.x, p.z) && !yakinKanit(p, 14)) okGuncelle(oyuncu, parkYer, 'Kar motosikleti');
   else if (en && usSure - sonBulma > 40) okGuncelle(oyuncu, en, 'Termo\'nun ipucu');
   else okGuncelle(oyuncu, null);
 
