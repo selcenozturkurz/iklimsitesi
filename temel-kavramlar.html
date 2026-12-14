@@ -5,17 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Temel Kavramlar · iklimsitesi (taslak)</title>
+<title>Bilgi Köşesi: Temel Kavramlar · iklimsitesi (taslak)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <script src="ortak.js"></script>
+<script src="veriler.js"></script>
+<script src="kavram-metinleri.js"></script>
 <style>
   :root {
     --yaprak: #2FB36F; --yaprak-koyu: #1E8A52; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D;
     --murekkep: #23264A; --soluk: #565D80;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: #BFE6F5; }
   h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
   a { color: inherit; text-decoration: none; }
@@ -47,10 +50,11 @@
   .balon { background: #fff; border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 230px; margin-bottom: 64px; box-shadow: 0 4px 0 var(--murekkep); }
 
   /* İlerleme */
-  .ilerleme { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.45); border-radius: 18px; padding: 12px 16px; margin-bottom: 20px; font-weight: 800; }
-  .cubuk { flex: 1; height: 16px; background: rgba(0,0,0,.18); border-radius: 999px; overflow: hidden; }
+  .ilerleme { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.45); border-radius: 18px; padding: 12px 16px; margin-bottom: 20px; font-weight: 800; flex-wrap: wrap; }
+  .cubuk { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.18); border-radius: 999px; overflow: hidden; }
   .cubuk i { display: block; height: 100%; width: 0; background: var(--gunes); border-radius: 999px; transition: width .5s; }
   .ilerleme .ikon { width: 40px; height: 40px; flex: none; }
+  .ilerleme .ek { font-size: 14px; opacity: .9; }
 
   /* Kavram kartları */
   .katman { padding: 26px 0 40px; background: linear-gradient(#2FB36F, #1E8A52); color: #fff; }
@@ -64,6 +68,7 @@
   .kart .no { position: absolute; left: 10px; top: 10px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 3px solid var(--murekkep); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
   .kart .tamam { position: absolute; right: 10px; top: 10px; background: var(--yaprak); color: #fff; border: 3px solid var(--murekkep); border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; display: none; }
   .kart.gorulen .tamam { display: block; }
+  .kart .dene { position: absolute; left: 10px; bottom: 10px; background: var(--gunes); border: 3px solid var(--murekkep); border-radius: 999px; padding: 1px 9px; font-weight: 800; font-size: 12.5px; }
   .kart .yazi { padding: 10px 14px 14px; border-top: 3px solid var(--murekkep); flex: 1; }
   .kart h3 { font-size: 21px; }
   .kart p { margin: 3px 0 0; font-size: 14.5px; font-weight: 700; color: var(--soluk); }
@@ -73,27 +78,70 @@
   .rozet-kart h3 { font-size: 22px; } .rozet-kart p { color: #fff; opacity: .9; }
 
   /* Bilgi kartı (açılır pencere) */
-  dialog { border: 3px solid var(--murekkep); border-radius: 26px; padding: 0; width: min(920px, 94vw); max-height: 92vh; box-shadow: 0 8px 0 var(--murekkep); color: var(--murekkep); }
+  dialog { border: 3px solid var(--murekkep); border-radius: 26px; padding: 0; width: min(1000px, 95vw); max-height: 92vh; box-shadow: 0 8px 0 var(--murekkep); color: var(--murekkep); }
   dialog::backdrop { background: rgba(35,38,74,.55); }
-  .p-ust { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 3px solid var(--murekkep); position: sticky; top: 0; z-index: 2; }
-  .p-ust .ikon, .p-ust .termo { width: 64px; height: 64px; flex: none; }
+  .p-ust { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-bottom: 3px solid var(--murekkep); position: sticky; top: 0; z-index: 2; }
+  .p-ust .ikon, .p-ust .termo { width: 60px; height: 60px; flex: none; }
   .p-ust small { font-weight: 800; color: var(--soluk); }
   .p-ust h2 { font-size: 30px; }
   .kapat { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--murekkep); background: #fff; font-size: 22px; font-weight: 800; flex: none; }
-  .p-govde { padding: 18px 22px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .p-govde { padding: 18px 22px 22px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
   .tam { grid-column: 1 / -1; }
-  .sekme-dugmeler { display: flex; gap: 8px; margin-bottom: 10px; }
+  .ikili { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .sekme-dugmeler { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
   .sekme-dugmeler button { border: 3px solid var(--murekkep); border-radius: 999px; padding: 6px 16px; font-weight: 800; background: #fff; }
   .sekme-dugmeler button[aria-selected="true"] { background: var(--murekkep); color: #fff; }
   .sekme-dugmeler button small { font-weight: 700; opacity: .7; }
-  .gorsel { border: 3px dashed #AAB0C4; border-radius: 18px; min-height: 180px; display: grid; place-items: center; text-align: center; color: var(--soluk); font-weight: 800; padding: 14px; background: #F4F6FA; }
-  .gorsel .ikon, .gorsel .termo { width: 110px; height: 110px; display: block; margin: 0 auto 8px; }
+  .metin p { margin: 0 0 8px; font-size: 17px; font-weight: 700; line-height: 1.45; }
   .kutu { border: 3px solid var(--murekkep); border-radius: 18px; padding: 12px 14px; }
-  .kutu h3 { font-size: 19px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .kutu h3 { font-size: 19px; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
   .kutu h3 .ikon { width: 30px; height: 30px; }
-  .sari { background: #FFF1B8; } .yesil { background: #DDF5E7; } .mavi { background: #DDF3FF; }
+  .kutu p { margin: 0; font-weight: 700; }
+  .sari { background: #FFF1B8; } .yesil { background: #DDF5E7; } .mavi { background: #DDF3FF; } .beyaz { background: #fff; }
   .yer { font-weight: 700; color: var(--soluk); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(35,38,74,.04) 8px 16px); border-radius: 10px; padding: 8px 10px; margin: 4px 0 0; }
   .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
+  .kaynak-kucuk { font-size: 13px; color: var(--soluk); font-weight: 700; margin-top: 6px; }
+  .kaynak-kucuk a { text-decoration: underline; }
+
+  /* Dene ve gör */
+  .dene-kutu { border: 3px solid var(--murekkep); border-radius: 18px; overflow: hidden; background: #fff; }
+  .dene-kutu .dk-baslik { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #FFF1B8; border-bottom: 3px solid var(--murekkep); font-weight: 800; }
+  .dene-kutu .dk-baslik .ikon { width: 26px; height: 26px; }
+  .dene-kutu .dk-baslik small { margin-left: auto; font-weight: 700; opacity: .8; font-size: 12.5px; }
+  .dk-ic { padding: 10px 12px 12px; }
+  .dk-ic svg.sahne-svg { width: 100%; height: auto; display: block; border-radius: 12px; touch-action: manipulation; }
+  .kontrol { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-weight: 800; }
+  .kontrol label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 200px; }
+  .kontrol input[type=range] { flex: 1; accent-color: var(--yaprak); height: 28px; }
+  .kontrol .deger { background: var(--murekkep); color: #fff; border-radius: 10px; padding: 2px 10px; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .k-dugme { border: 3px solid var(--murekkep); border-radius: 999px; padding: 5px 14px; font-weight: 800; background: var(--gunes); box-shadow: 0 3px 0 var(--murekkep); }
+  .k-dugme.ikinci { background: #fff; }
+  .k-dugme[aria-pressed="true"] { background: var(--yaprak); color: #fff; }
+  .isaretler { position: relative; height: 18px; font-size: 11.5px; font-weight: 800; color: var(--soluk); margin: 0 4px; }
+  .isaretler span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .isaretler span::before { content: '▲'; display: block; text-align: center; font-size: 8px; line-height: 8px; }
+  .durum-satir { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 800; flex-wrap: wrap; }
+  .durum-satir .termo { width: 46px; height: 48px; flex: none; }
+  .temsili { font-size: 12px; color: var(--soluk); font-weight: 700; margin-top: 6px; }
+  .cubuklar { display: grid; gap: 6px; }
+  .cubuklar .s { display: grid; grid-template-columns: 150px 1fr 82px; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; }
+  .cubuklar .s .b { height: 22px; border-radius: 0 6px 6px 0; background: var(--ates); transition: width .4s; min-width: 3px; }
+  .cubuklar .s .v { text-align: right; font-variant-numeric: tabular-nums; }
+  .ska-izgara { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .ska-izgara button { aspect-ratio: 1; border: 3px solid var(--murekkep); border-radius: 10px; color: #fff; font: 800 20px 'Baloo 2', sans-serif; position: relative; }
+  .ska-izgara button.acik::after { content: '✓'; position: absolute; right: 3px; top: 0; font-size: 12px; }
+  .ska-izgara .ortadaki { grid-column: span 1; }
+  .ska-yazi { min-height: 54px; margin-top: 10px; border: 3px solid var(--murekkep); border-radius: 14px; padding: 8px 12px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .ska-yazi .no { font: 800 28px 'Baloo 2', sans-serif; border-radius: 10px; color: #fff; padding: 0 10px; }
+
+  /* Gerçek veri */
+  .veri-satirlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+  .veri { background: #fff; border: 3px solid var(--murekkep); border-radius: 14px; padding: 8px 12px; }
+  .veri .sayi { font: 800 26px 'Baloo 2', sans-serif; line-height: 1.1; }
+  .veri .et { font-weight: 800; font-size: 14px; }
+  .veri .kk { font-size: 12px; color: var(--soluk); font-weight: 700; margin-top: 4px; }
+  .veri .kk a { text-decoration: underline; }
+
   .secenekler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .secenekler button { border: 3px solid var(--murekkep); border-radius: 14px; padding: 8px 14px; background: #fff; font-weight: 800; }
   .secenekler button.dogru { background: var(--yaprak); color: #fff; }
@@ -110,7 +158,7 @@
 
   footer { background: #1E8A52; color: #DDF5E7; text-align: center; font-weight: 700; padding: 10px 20px 34px; font-size: 14px; }
 
-  @media (max-width: 900px) { .kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .p-govde { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
     header { position: static; background: #BFE6F5; }
     .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
@@ -123,17 +171,21 @@
     .kartlar { gap: 12px; }
     .kart h3 { font-size: 18px; } .kart p { font-size: 13px; }
     .kart .uzun { display: none; } .kart .tamam { padding: 0 8px; font-size: 16px; }
+    .kart .dene { font-size: 11px; padding: 0 7px; }
     .ilerleme { font-size: 14px; }
     dialog { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; border: 0; margin: 0; }
-    .p-ust h2 { font-size: 24px; } .p-ust .ikon, .p-ust .termo { width: 48px; height: 48px; }
-    .p-govde { grid-template-columns: 1fr; padding: 14px; }
-    .gorsel { min-height: 130px; }
-    .p-alt { padding: 0 14px 20px; }
+    .p-ust { padding: 10px 14px; gap: 10px; }
+    .p-ust h2 { font-size: 22px; } .p-ust .ikon, .p-ust .termo { width: 44px; height: 44px; }
+    .p-govde { padding: 12px; gap: 12px; }
+    .ikili { grid-template-columns: 1fr; gap: 12px; }
+    .p-alt { padding: 0 12px 20px; }
+    .cubuklar .s { grid-template-columns: 108px 1fr 70px; font-size: 12.5px; }
+    .ska-izgara button { font-size: 16px; border-width: 2px; }
   }
 </style>
 </head>
 <body>
-<div class="taslak-not">TASLAK · Temel Kavramlar. Yazılar örnektir, içerik sonra Uraz tarafından yazılacak.</div>
+<div class="taslak-not">TASLAK · Bilgi Köşesi. Etkileşimli görseller ve kaynaklı veriler hazır; kavram metinlerini Uraz yazacak.</div>
 <header>
   <div class="ust">
     <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
@@ -159,12 +211,12 @@
   </svg>
   <div class="sahne">
     <div>
-      <div class="yol"><a href="index.html">Ana Sayfa</a> › Temel Kavramlar</div>
-      <h1>Temel Kavramlar</h1>
-      <p class="alt">İklim değişikliğini anlamak için 7 anahtar kelime</p>
+      <div class="yol"><a href="index.html">Ana Sayfa</a> › Bilgi Köşesi</div>
+      <h1>Bilgi Köşesi</h1>
+      <p class="alt">İklim değişikliğini anlamak için 7 temel kavram</p>
     </div>
     <div class="termo-kose">
-      <div class="balon">Bir karta dokun, birlikte öğrenelim!</div>
+      <div class="balon">Bir karta dokun, dene ve gör!</div>
       <span class="termo" data-termo="mutlu"></span>
     </div>
   </div>
@@ -172,7 +224,7 @@
 
 <section class="katman">
   <div class="ic">
-    <div class="ilerleme"><span class="ikon" data-ikon="rozet"></span><span id="sayac">0 / 7 kavram keşfedildi</span><div class="cubuk"><i id="dolum"></i></div></div>
+    <div class="ilerleme"><span class="ikon" data-ikon="rozet"></span><span id="sayac">0 / 7 kavram keşfedildi</span><div class="cubuk"><i id="dolum"></i></div><span class="ek" id="dogru-sayac"></span></div>
     <div class="kartlar" id="kartlar"></div>
   </div>
 </section>
@@ -190,101 +242,493 @@
         <button role="tab" aria-selected="true" data-sekme="kisa">Kısaca <small>7+</small></button>
         <button role="tab" aria-selected="false" data-sekme="uzun">Merak edenlere <small>10+</small></button>
       </div>
-      <div data-panel="kisa"><p class="yer"><b>Uraz yazacak</b> 1–2 cümle. 7 yaşındaki bir çocuk da anlayabilmeli. Zor kelime kullanma; kullanırsan hemen açıkla.</p></div>
-      <div data-panel="uzun" hidden><p class="yer"><b>Uraz yazacak</b> 3–5 cümle. Neden-sonuç ilişkisini anlat: "…olursa …olur". Bir örnek ya da sayı ver, kaynağını aşağıya yaz.</p></div>
+      <div class="metin" data-panel="kisa" id="m-kisa"></div>
+      <div class="metin" data-panel="uzun" id="m-uzun" hidden></div>
     </div>
-    <div class="gorsel" id="p-gorsel"></div>
-    <div class="kutu sari"><h3><span class="ikon" data-ikon="damla"></span>Biliyor muydun?</h3><p class="yer"><b>Uraz yazacak</b> Şaşırtıcı, kısa bir bilgi. Kaynağı olsun.</p></div>
-    <div class="kutu yesil"><h3><span class="ikon" data-ikon="hedef"></span>Ne yapabilirim?</h3><p class="yer"><b>Uraz yazacak</b> Bir çocuğun evde ya da okulda yapabileceği küçük bir şey.</p></div>
-    <div class="kutu mavi tam">
+    <div class="dene-kutu">
+      <div class="dk-baslik"><span class="ikon" data-ikon="lab"></span><span id="dk-ad">Dene ve gör</span><small id="dk-not"></small></div>
+      <div class="dk-ic" id="dk-ic"></div>
+    </div>
+    <div class="kutu mavi tam" id="veri-kutu">
+      <h3><span class="ikon" data-ikon="grafik"></span>Gerçek veriler</h3>
+      <div class="veri-satirlar" id="veri-satirlar"></div>
+    </div>
+    <div class="ikili">
+      <div class="kutu sari"><h3><span class="ikon" data-ikon="damla"></span>Biliyor muydun?</h3><div id="m-biliyor"></div></div>
+      <div class="kutu yesil"><h3><span class="ikon" data-ikon="hedef"></span>Ne yapabilirim?</h3><div id="m-yap"></div></div>
+    </div>
+    <div class="kutu beyaz tam">
       <h3><span class="ikon" data-ikon="ampul"></span>Kendini dene</h3>
-      <p class="yer"><b>Uraz yazacak</b> Bu kavramla ilgili tek bir soru? (Taslakta doğru cevap B.)</p>
-      <div class="secenekler" id="secenekler"><button data-dogru="0">A) Seçenek</button><button data-dogru="1">B) Seçenek</button><button data-dogru="0">C) Seçenek</button></div>
+      <div id="m-soru"></div>
+      <div class="secenekler" id="secenekler"></div>
       <div class="geri-bildirim" id="geri"></div>
     </div>
-    <div class="tam ilgili">Bununla ilgili:
-      <a href="#"><span class="ikon" data-ikon="video"></span>2 dk video</a>
-      <a href="#"><span class="ikon" data-ikon="lab"></span>Laboratuvar</a>
-      <a href="#"><span class="ikon" data-ikon="oyun"></span>Oyun</a>
-    </div>
-    <div class="tam kaynak">Kaynak: <span class="yer" style="display:inline">Uraz yazacak · APA biçiminde, ör. Kurum (Yıl). Başlık. Adres</span></div>
+    <div class="tam ilgili" id="ilgili"></div>
+    <div class="tam kaynak" id="m-kaynak"></div>
   </div>
   <div class="p-alt"><button id="onceki">← Önceki</button><button id="sonraki">Sonraki →</button></div>
 </dialog>
 
 <script>
-  // Word belgesindeki sıra. "soru" kartta görünen kısa merak sorusu (örnek).
-  const KAVRAMLAR = [
-    { ad: 'İklim Değişikliği', termo: 'sicak', renk: '#FFE1D6', soru: "Dünya'nın ateşi neden yükseliyor?" },
-    { ad: 'Ekoloji', ikon: 'yaprak', renk: '#DDF5E7', soru: 'Canlılar birbirine nasıl bağlı?' },
-    { ad: 'Karbon Ayak İzi', ikon: 'ayakizi', renk: '#F4F6FA', soru: 'Her gün ne kadar iz bırakıyoruz?' },
-    { ad: 'Biyoçeşitlilik', ikon: 'ari', renk: '#FFF1B8', soru: 'Arılar olmasaydı ne olurdu?' },
-    { ad: 'Yenilenebilir Enerji', ikon: 'ruzgar', renk: '#DDF3FF', soru: 'Güneşten ve rüzgârdan elektrik' },
-    { ad: 'Sürdürülebilir Kalkınma', ikon: 'dongu', renk: '#E8F5EE', soru: 'Bugünü yaşarken yarını korumak' },
-    { ad: 'Ekosistem', ikon: 'gol', renk: '#E8F0FF', soru: 'Bir göldeki küçük dünya' },
-  ];
-  const gorulen = new Set();
-  const resim = (k) => (k.termo ? termoSVG(k.termo) : ikonSVG(k.ikon));
+/* Bilgi Köşesi: 7 temel kavram.
+   - Kavram metinleri Uraz'ın: kavram-metinleri.js dosyasından gelir. Boş alan "Uraz yazacak" kutusu olarak görünür.
+   - "Dene ve gör" görselleri ve "Gerçek veriler" kutuları kaynaklı sayılar kullanır (Kaynaklar sayfasında da var).
+   - İlerleme yalnızca bu cihazda saklanır (kişisel bilgi yok). */
+const V = window.VERILER || {}, M = window.KAVRAM_METIN || {};
+const $ = (id) => document.getElementById(id);
+const sayi = (x, b = 1) => x.toLocaleString('tr-TR', { minimumFractionDigits: b, maximumFractionDigits: b });
+const NS = 'http://www.w3.org/2000/svg';
+const svgYap = (ad, ozel = {}) => { const e = document.createElementNS(NS, ad); for (const k in ozel) e.setAttribute(k, ozel[k]); return e; };
 
-  const kap = document.getElementById('kartlar');
-  KAVRAMLAR.forEach((k, i) => {
-    const b = document.createElement('button');
-    b.className = 'kart';
-    b.innerHTML = `<div class="resim" style="background:${k.renk}"><span class="no">${i + 1}</span><span class="tamam">✓<span class="uzun"> Keşfedildi</span></span><span class="${k.termo ? 'termo' : 'ikon'}">${resim(k)}</span></div>
-      <div class="yazi"><h3>${k.ad}</h3><p>${k.soru}</p></div>`;
-    b.onclick = () => ac(i);
-    kap.appendChild(b);
-  });
-  const rozet = document.createElement('div');
-  rozet.className = 'kart rozet-kart';
-  rozet.innerHTML = `<span class="ikon">${ikonSVG('rozet')}</span><h3>Kavram Kâşifi</h3><p>7 kavramın hepsini keşfet, bu rozeti kazan!</p>`;
-  kap.appendChild(rozet);
+/* ---------- Kaynak bağlantıları (Kaynaklar sayfasındakiyle aynı) ---------- */
+const K = {
+  noaa: ['NOAA GML, Mauna Loa', 'https://gml.noaa.gov/ccgg/trends/'],
+  nasa: ['NASA GISS, GISTEMP v4', 'https://data.giss.nasa.gov/gistemp/'],
+  owidUlasim: ['Our World in Data; İngiltere Enerji Bakanlığı (DESNZ) 2022 dönüşüm katsayıları', 'https://ourworldindata.org/travel-carbon-footprint'],
+  owidYen: ['Our World in Data; Ember (2026)', 'https://ourworldindata.org/grapher/share-electricity-renewables'],
+  fao: ['FAO, Pollination', 'https://www.fao.org/pollination/en/'],
+  undp: ['UNDP Türkiye, SKA Türkçe çeviriler tablosu', 'https://www.undp.org/sites/g/files/zskgke326/files/migration/tr/UNDP-TR-SKA-Yeni-Ceviriler-Tablosu.pdf'],
+  bm: ['BM Türkiye, Sürdürülebilir Kalkınma Amaçları', 'https://turkiye.un.org/tr/sdgs'],
+  usgs: ['USGS, DOTABLES (Benson ve Krause denklemleri)', 'https://water.usgs.gov/water-resources/software/DOTABLES/'],
+};
+const kaynakYaz = (k) => `Kaynak: <a href="${K[k][1]}" target="_blank" rel="noopener">${K[k][0]}</a>`;
 
-  const pen = document.getElementById('pencere');
-  let simdiki = 0;
-  function ac(i) {
-    simdiki = i;
-    const k = KAVRAMLAR[i];
-    document.getElementById('p-ust').style.background = k.renk;
-    document.getElementById('p-resim').innerHTML = `<span class="${k.termo ? 'termo' : 'ikon'}" style="display:block">${resim(k)}</span>`;
-    document.getElementById('p-sira').textContent = `Kavram ${i + 1} / ${KAVRAMLAR.length}`;
-    document.getElementById('p-baslik').textContent = k.ad;
-    document.getElementById('p-gorsel').innerHTML = `<div><span class="${k.termo ? 'termo' : 'ikon'}">${resim(k)}</span>Görsel alanı: küçük bir çizim ya da animasyon</div>`;
-    sekmeSec('kisa');
-    document.querySelectorAll('#secenekler button').forEach((x) => (x.className = ''));
-    document.getElementById('geri').innerHTML = '';
-    document.getElementById('onceki').disabled = i === 0;
-    document.getElementById('sonraki').disabled = i === KAVRAMLAR.length - 1;
-    if (!pen.open) pen.showModal();
-    pen.scrollTop = 0;
-    gorulen.add(i);
-    kap.children[i].classList.add('gorulen');
-    const n = gorulen.size;
-    document.getElementById('sayac').textContent = `${n} / ${KAVRAMLAR.length} kavram keşfedildi`;
-    document.getElementById('dolum').style.width = `${(n / KAVRAMLAR.length) * 100}%`;
-    rozet.classList.toggle('kazanildi', n === KAVRAMLAR.length);
+/* ---------- Ulaşım: gram CO₂e / yolcu-km (OWID, DESNZ 2022) ---------- */
+const ULASIM = [
+  { ad: '🚗 Benzinli araba', g: 170.48, not: 'içinde tek kişi' },
+  { ad: '🚌 Otobüs', g: 96.5 },
+  { ad: '🔌 Elektrikli araba', g: 47.09, not: 'içinde tek kişi' },
+  { ad: '🚆 Tren', g: 35.49 },
+  { ad: '🚋 Tramvay', g: 28.61 },
+  { ad: '🚶 Yürüyüş, 🚲 bisiklet', g: 0, not: 'yakıt yakmaz' },
+];
+/* ---------- Sürdürülebilir Kalkınma Amaçları (UNDP Türkiye çevirisi, BM renkleri) ---------- */
+const SKA = [
+  ['Yoksulluğa Son', '#E5243B'], ['Açlığa Son', '#DDA63A'], ['Sağlık ve Kaliteli Yaşam', '#4C9F38'], ['Nitelikli Eğitim', '#C5192D'],
+  ['Toplumsal Cinsiyet Eşitliği', '#FF3A21'], ['Temiz Su ve Sanitasyon', '#26BDE2'], ['Erişilebilir ve Temiz Enerji', '#FCC30B'], ['İnsana Yakışır İş ve Ekonomik Büyüme', '#A21942'],
+  ['Sanayi, Yenilikçilik ve Altyapı', '#FD6925'], ['Eşitsizliklerin Azaltılması', '#DD1367'], ['Sürdürülebilir Şehirler ve Topluluklar', '#FD9D24'], ['Sorumlu Üretim ve Tüketim', '#BF8B2E'],
+  ['İklim Eylemi', '#3F7E44'], ['Sudaki Yaşam', '#0A97D9'], ['Karasal Yaşam', '#56C02B'], ['Barış, Adalet ve Güçlü Kurumlar', '#00689D'], ['Amaçlar için Ortaklıklar', '#19486A'],
+];
+/* Tatlı suda, deniz seviyesinde doygun çözünmüş oksijen (mg/L): Benson ve Krause denklemi (USGS DOTABLES'ın kullandığı) */
+const oksijen = (t) => { const T = t + 273.15; return Math.exp(-139.34411 + 1.575701e5 / T - 6.642308e7 / T ** 2 + 1.2438e10 / T ** 3 - 8.621949e11 / T ** 4); };
+
+/* ---------- Kavramlar ---------- */
+const KAVRAMLAR = [
+  { id: 'iklim', ad: 'İklim Değişikliği', termo: 'sicak', renk: '#FFE1D6', soru: "Dünya'nın ateşi neden yükseliyor?", dene: 'Sera etkisi', gorsel: seraEtkisi,
+    ilgili: [['zaman-makinesi.html#co2', 'grafik', 'Zaman Makinesi: CO₂'], ['zaman-makinesi.html#sicaklik', 'grafik', 'Zaman Makinesi: Sıcaklık'], ['oyunlar/buzul-dedektifi.html', 'buzulDedektif', 'Buzul Dedektifi']],
+    veri: () => [
+      V.co2 && { sayi: `${sayi(V.co2.son)} ppm`, et: `Havadaki CO₂ (${V.co2.son_ay})`, k: 'noaa' },
+      V.co2 && { sayi: `${sayi(V.co2.degerler[0])} ppm`, et: `Havadaki CO₂ (${V.co2.yillar[0]} ortalaması)`, k: 'noaa' },
+      V.sicaklik && { sayi: `+${sayi(V.sicaklik.son, 2)} °C`, et: `Dünya ${V.sicaklik.son_yil}'te 1951–1980 ortalamasından bu kadar sıcaktı`, k: 'nasa' },
+    ] },
+  { id: 'ekoloji', ad: 'Ekoloji', ikon: 'yaprak', renk: '#DDF5E7', soru: 'Canlılar birbirine nasıl bağlı?', dene: 'Besin ağı', gorsel: besinAgi,
+    ilgili: [['oyunlar/istilaci-avi.html', 'istilaci', 'İstilacı Avı'], ['oyunlar/super-ari.html', 'ari', 'Süper Arı']], veri: () => [] },
+  { id: 'ayakizi', ad: 'Karbon Ayak İzi', ikon: 'ayakizi', renk: '#F4F6FA', soru: 'Her gün ne kadar iz bırakıyoruz?', dene: 'Okula nasıl gidiyorsun?', gorsel: ayakIzi,
+    ilgili: [['oyunlar/iklims-3d.html', 'oyun', 'İklims 3D']],
+    veri: () => [
+      { sayi: '170 g', et: 'Benzinli araba, içinde tek kişi, 1 km', k: 'owidUlasim' },
+      { sayi: '97 g', et: 'Otobüs, yolcu başına 1 km', k: 'owidUlasim' },
+      { sayi: '35 g', et: 'Tren, yolcu başına 1 km', k: 'owidUlasim' },
+    ] },
+  { id: 'biyocesitlilik', ad: 'Biyoçeşitlilik', ikon: 'ari', renk: '#FFF1B8', soru: 'Arılar olmasaydı ne olurdu?', dene: 'Elma bahçesi', gorsel: tozlasma,
+    ilgili: [['oyunlar/super-ari.html', 'ari', 'Süper Arı'], ['oyunlar/istilaci-avi.html', 'istilaci', 'İstilacı Avı']],
+    veri: () => [
+      { sayi: "%80'den fazla", et: 'Çiçekli bitki türlerini hayvanlar, çoğunlukla böcekler tozlar', k: 'fao' },
+      { sayi: '%35', et: 'Dünyadaki tarım ürünlerinin tozlayıcılara bağlı payı', k: 'fao' },
+    ] },
+  { id: 'yenilenebilir', ad: 'Yenilenebilir Enerji', ikon: 'ruzgar', renk: '#DDF3FF', soru: 'Güneşten ve rüzgârdan elektrik', dene: 'Güneş ve rüzgâr', gorsel: enerji,
+    ilgili: [['oyunlar/iklims-3d.html', 'oyun', 'İklims 3D']],
+    veri: () => [{ sayi: '%43,3', et: "Türkiye'de 2025'te üretilen elektriğin yenilenebilir kaynaklardan gelen payı", k: 'owidYen' }] },
+  { id: 'surdurulebilir', ad: 'Sürdürülebilir Kalkınma', ikon: 'dongu', renk: '#E8F5EE', soru: 'Bugünü yaşarken yarını korumak', dene: '17 amaç', gorsel: skaIzgara,
+    ilgili: [['oyunlar/iklims-3d.html', 'oyun', 'İklims 3D']],
+    veri: () => [{ sayi: '17', et: 'Sürdürülebilir Kalkınma Amacı', k: 'bm' }, { sayi: '169', et: 'bu amaçlara bağlı hedef', k: 'bm' }, { sayi: '2030', et: 'amaçlar için belirlenen yıl', k: 'bm' }] },
+  { id: 'ekosistem', ad: 'Ekosistem', ikon: 'gol', renk: '#E8F0FF', soru: 'Bir göldeki küçük dünya', dene: 'Göl ve sıcaklık', gorsel: golSicaklik,
+    ilgili: [['oyunlar/istilaci-avi.html', 'istilaci', 'İstilacı Avı'], ['zaman-makinesi.html#deniz', 'grafik', 'Zaman Makinesi: Deniz']],
+    veri: () => [
+      { sayi: `${sayi(oksijen(10))} mg/L`, et: '10 °C suda çözünebilen en fazla oksijen', k: 'usgs' },
+      { sayi: `${sayi(oksijen(20))} mg/L`, et: '20 °C suda', k: 'usgs' },
+      { sayi: `${sayi(oksijen(30))} mg/L`, et: '30 °C suda', k: 'usgs' },
+    ] },
+];
+
+/* Uraz'a yol gösteren kısa notlar (yalnızca metin boşken görünür) */
+const REHBER = {
+  kisa: '1–2 cümle. 7 yaşındaki bir çocuk da anlayabilmeli. Zor kelime kullanırsan hemen açıkla.',
+  uzun: '3–5 cümle. Neden-sonuç ilişkisini anlat: "…olursa …olur". Yandaki denemeden ya da aşağıdaki gerçek verilerden bir örnek kullanabilirsin.',
+  biliyor: 'Şaşırtıcı, kısa bir bilgi. Nereden öğrendiğini de yaz.',
+  yap: 'Bir çocuğun evde ya da okulda yapabileceği küçük bir şey.',
+  soru: 'Bu kavramla ilgili tek bir soru ve 3 seçenek.',
+  kaynak: 'APA biçiminde, ör. Kurum. (Yıl). Başlık. Adres',
+};
+const yerTutucu = (alan) => `<p class="yer"><b>Uraz yazacak</b> ${REHBER[alan]}</p>`;
+function metinKoy(el, metin, alan) {
+  el.innerHTML = '';
+  if (!metin || !metin.trim()) { el.innerHTML = yerTutucu(alan); return; }
+  metin.split(/\n\s*\n/).forEach((p) => { const e = document.createElement('p'); e.textContent = p.trim(); el.appendChild(e); });
+}
+
+/* ---------- İlerleme (yalnızca bu cihazda) ---------- */
+const KAYIT = 'iklimsitesi_kavramlar';
+const kayit = Object.assign({ gorulen: [], dogru: [] }, JSON.parse(localStorage.getItem(KAYIT) || '{}'));
+const kaydet = () => localStorage.setItem(KAYIT, JSON.stringify(kayit));
+
+/* ---------- Kartlar ---------- */
+const resim = (k) => (k.termo ? termoSVG(k.termo) : ikonSVG(k.ikon));
+const kap = $('kartlar');
+KAVRAMLAR.forEach((k, i) => {
+  const b = document.createElement('button');
+  b.className = 'kart';
+  b.innerHTML = `<div class="resim" style="background:${k.renk}"><span class="no">${i + 1}</span><span class="tamam">✓<span class="uzun"> Keşfedildi</span></span><span class="${k.termo ? 'termo' : 'ikon'}">${resim(k)}</span><span class="dene">🔬 ${k.dene}</span></div>
+    <div class="yazi"><h3>${k.ad}</h3><p>${k.soru}</p></div>`;
+  b.onclick = () => ac(i);
+  kap.appendChild(b);
+});
+const rozet = document.createElement('div');
+rozet.className = 'kart rozet-kart';
+rozet.innerHTML = `<span class="ikon">${ikonSVG('rozet')}</span><h3>Kavram Kâşifi</h3><p>7 kavramın hepsini keşfet, bu rozeti kazan!</p>`;
+kap.appendChild(rozet);
+function ilerlemeYaz() {
+  const n = kayit.gorulen.length;
+  KAVRAMLAR.forEach((k, i) => kap.children[i].classList.toggle('gorulen', kayit.gorulen.includes(k.id)));
+  $('sayac').textContent = `${n} / ${KAVRAMLAR.length} kavram keşfedildi`;
+  $('dolum').style.width = `${(n / KAVRAMLAR.length) * 100}%`;
+  $('dogru-sayac').textContent = kayit.dogru.length ? `🎯 ${kayit.dogru.length} soru doğru` : '';
+  rozet.classList.toggle('kazanildi', n === KAVRAMLAR.length);
+}
+ilerlemeYaz();
+
+/* ---------- Bilgi kartı ---------- */
+const pen = $('pencere');
+let simdiki = 0, durdur = null;
+function ac(i) {
+  simdiki = i;
+  const k = KAVRAMLAR[i], m = M[k.id] || {};
+  $('p-ust').style.background = k.renk;
+  $('p-resim').innerHTML = `<span class="${k.termo ? 'termo' : 'ikon'}" style="display:block">${resim(k)}</span>`;
+  $('p-sira').textContent = `Kavram ${i + 1} / ${KAVRAMLAR.length}`;
+  $('p-baslik').textContent = k.ad;
+  metinKoy($('m-kisa'), m.kisa, 'kisa');
+  metinKoy($('m-uzun'), m.uzun, 'uzun');
+  metinKoy($('m-biliyor'), m.biliyor, 'biliyor');
+  if (m.biliyor && m.biliyorKaynak) $('m-biliyor').insertAdjacentHTML('beforeend', '<div class="kaynak-kucuk"></div>'), ($('m-biliyor').lastChild.textContent = 'Kaynak: ' + m.biliyorKaynak);
+  metinKoy($('m-yap'), m.yap, 'yap');
+  // Soru
+  const sec = $('secenekler'); sec.innerHTML = ''; $('geri').innerHTML = '';
+  const soruVar = m.soru && m.soru.trim() && (m.secenekler || []).filter((s) => s && s.trim()).length >= 2;
+  if (!soruVar) $('m-soru').innerHTML = yerTutucu('soru');
+  else {
+    $('m-soru').innerHTML = ''; const p = document.createElement('p'); p.style.fontWeight = 800; p.textContent = m.soru; $('m-soru').appendChild(p);
+    m.secenekler.forEach((s, j) => {
+      if (!s || !s.trim()) return;
+      const b = document.createElement('button'); b.textContent = `${'ABC'[j]}) ${s}`;
+      b.onclick = () => cevapla(b, j === m.dogru, m.ipucu, k.id);
+      sec.appendChild(b);
+    });
   }
-  function sekmeSec(ad) {
-    document.querySelectorAll('[data-sekme]').forEach((b) => b.setAttribute('aria-selected', b.dataset.sekme === ad));
-    document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== ad));
-  }
-  document.querySelectorAll('[data-sekme]').forEach((b) => (b.onclick = () => sekmeSec(b.dataset.sekme)));
-  document.getElementById('kapat').onclick = () => pen.close();
-  pen.addEventListener('click', (e) => { if (e.target === pen) pen.close(); });
-  document.getElementById('onceki').onclick = () => ac(simdiki - 1);
-  document.getElementById('sonraki').onclick = () => ac(simdiki + 1);
+  // Gerçek veriler
+  const veriler = k.veri().filter(Boolean);
+  $('veri-kutu').hidden = !veriler.length;
+  $('veri-satirlar').innerHTML = veriler.map((v) => `<div class="veri"><div class="sayi">${v.sayi}</div><div class="et">${v.et}</div><div class="kk">${kaynakYaz(v.k)}</div></div>`).join('');
+  // İlgili
+  $('ilgili').innerHTML = 'Bununla ilgili: ' + k.ilgili.map(([h, ik, ad]) => `<a href="${h}"><span class="ikon">${ikonSVG(ik)}</span>${ad}</a>`).join('');
+  // Kaynak
+  $('m-kaynak').innerHTML = 'Metin kaynağı: ';
+  if (m.kaynak && m.kaynak.trim()) $('m-kaynak').append(m.kaynak); else $('m-kaynak').insertAdjacentHTML('beforeend', `<span class="yer" style="display:inline-block"><b>Uraz yazacak</b> ${REHBER.kaynak}</span>`);
+  // Dene ve gör
+  if (durdur) durdur();
+  $('dk-ad').textContent = 'Dene ve gör: ' + k.dene; $('dk-not').textContent = '';
+  $('dk-ic').innerHTML = '';
+  durdur = k.gorsel($('dk-ic')) || null;
 
-  // Yanlış cevapta ceza yok, ipucu var (Termo oyunundaki ilke)
-  document.querySelectorAll('#secenekler button').forEach((b) => (b.onclick = () => {
-    const geri = document.getElementById('geri');
-    if (b.dataset.dogru === '1') {
-      b.className = 'dogru';
-      geri.innerHTML = `<span class="termo">${termoSVG('serin')}</span>Harika! Termo serinledi.`;
-    } else {
-      b.className = 'yanlis';
-      geri.innerHTML = `<span class="termo">${termoSVG('mutlu')}</span>Bir daha düşün! İpucu: <span class="yer" style="display:inline">Uraz yazacak</span>`;
+  sekmeSec('kisa');
+  $('onceki').disabled = i === 0;
+  $('sonraki').disabled = i === KAVRAMLAR.length - 1;
+  if (!pen.open) pen.showModal();
+  pen.scrollTop = 0;
+  if (!kayit.gorulen.includes(k.id)) { kayit.gorulen.push(k.id); kaydet(); }
+  ilerlemeYaz();
+}
+function cevapla(b, dogru, ipucu, id) {
+  const geri = $('geri');
+  if (dogru) {
+    b.className = 'dogru';
+    geri.innerHTML = `<span class="termo">${termoSVG('serin')}</span>Harika! Termo serinledi.`;
+    if (!kayit.dogru.includes(id)) { kayit.dogru.push(id); kaydet(); ilerlemeYaz(); }
+  } else {
+    b.className = 'yanlis';
+    geri.innerHTML = `<span class="termo">${termoSVG('mutlu')}</span><span></span>`;
+    geri.lastChild.textContent = 'Bir daha düşün! ' + (ipucu || '');
+  }
+}
+function sekmeSec(ad) {
+  document.querySelectorAll('[data-sekme]').forEach((b) => b.setAttribute('aria-selected', b.dataset.sekme === ad));
+  document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== ad));
+}
+document.querySelectorAll('[data-sekme]').forEach((b) => (b.onclick = () => sekmeSec(b.dataset.sekme)));
+$('kapat').onclick = () => pen.close();
+pen.addEventListener('click', (e) => { if (e.target === pen) pen.close(); });
+pen.addEventListener('close', () => { if (durdur) durdur(); durdur = null; });
+$('onceki').onclick = () => ac(simdiki - 1);
+$('sonraki').onclick = () => ac(simdiki + 1);
+if (location.hash) { const i = KAVRAMLAR.findIndex((k) => '#' + k.id === location.hash); if (i >= 0) ac(i); }
+
+/* Ortak: animasyon döngüsü, durdurma fonksiyonu döner */
+function dongu(fn) {
+  let acik = true, son = performance.now();
+  const kare = (s) => { if (!acik) return; const dt = Math.min(0.05, (s - son) / 1000); son = s; fn(dt, s / 1000); requestAnimationFrame(kare); };
+  requestAnimationFrame(kare);
+  return () => (acik = false);
+}
+const kaydirici = (etiket, min, max, adim, deger, birim) => `<div class="kontrol"><label>${etiket}<input type="range" min="${min}" max="${max}" step="${adim}" value="${deger}"></label><span class="deger"></span></div>`;
+
+/* ==================== 1. Sera etkisi ==================== */
+function seraEtkisi(el) {
+  const co2Son = V.co2 ? V.co2.son : 427, co2Ilk = V.co2 ? V.co2.degerler[0] : 316, ilkYil = V.co2 ? V.co2.yillar[0] : 1959;
+  const MIN = 250, MAX = 650;
+  el.innerHTML = `<svg class="sahne-svg" viewBox="0 0 400 250">
+      <defs><linearGradient id="se-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB6E8"/><stop offset="1" stop-color="#DDF3FF"/></linearGradient></defs>
+      <rect width="400" height="250" fill="url(#se-gok)"/>
+      <rect id="se-kat" x="0" y="62" width="400" height="30" fill="#7A8794" opacity=".3"/>
+      <text x="8" y="81" font-size="11" font-weight="800" fill="#23264A">Sera gazları (CO₂ ve diğerleri)</text>
+      <g transform="translate(42 30)"><circle r="20" fill="#FFC93C"/><circle r="27" fill="#FFC93C" opacity=".3"/></g>
+      <path d="M0 205 Q100 190 200 200 T400 198 V250 H0Z" fill="#2FB36F"/><path d="M0 225 Q120 212 240 222 T400 220 V250 H0Z" fill="#1E8A52"/>
+      <g id="se-par"></g>
+      <g transform="translate(372 110)"><rect x="-8" y="0" width="16" height="96" rx="8" fill="#fff" stroke="#23264A" stroke-width="2.5"/><rect id="se-civa" x="-4" y="92" width="8" height="0" rx="4" fill="#FF6B3D"/><circle cy="104" r="11" fill="#FF6B3D" stroke="#23264A" stroke-width="2.5"/></g>
+      <g font-size="10.5" font-weight="800" fill="#23264A"><circle cx="232" cy="236" r="4" fill="#FFC93C"/><text x="240" y="240">güneş ışığı</text><circle cx="308" cy="236" r="4" fill="#FF6B3D"/><text x="316" y="240">ısı</text></g>
+    </svg>
+    ${kaydirici('Havadaki CO₂', MIN, MAX, 1, Math.round(co2Son))}
+    <div class="isaretler"><span style="left:${((co2Ilk - MIN) / (MAX - MIN)) * 100}%">${ilkYil}</span><span style="left:${((co2Son - MIN) / (MAX - MIN)) * 100}%">bugün</span></div>
+    <div class="durum-satir"><span class="termo" id="se-termo"></span><span id="se-yazi"></span></div>
+    <div class="temsili">Benzetim: parçacıklar ve termometre temsilidir. İşaretli CO₂ değerleri gerçek (NOAA, Mauna Loa).</div>`;
+  const g = el.querySelector('#se-par'), kat = el.querySelector('#se-kat'), civa = el.querySelector('#se-civa');
+  const giris = el.querySelector('input'), deger = el.querySelector('.deger'), termo = el.querySelector('#se-termo');
+  let ppm = +giris.value, sonDurum = '';
+  const guncelle = () => {
+    ppm = +giris.value; deger.textContent = ppm + ' ppm'; kat.setAttribute('opacity', (0.12 + (ppm - MIN) / (MAX - MIN) * 0.6).toFixed(2));
+    const d = ppm < 330 ? 'serin' : ppm < 400 ? 'mutlu' : 'sicak';
+    if (d !== sonDurum) { termo.innerHTML = termoSVG(d); sonDurum = d; }
+  };
+  giris.oninput = guncelle; guncelle();
+  const par = [], havuz = [];
+  let uret = 0, seviye = 0;
+  const yeni = () => { const c = havuz.pop() || g.appendChild(svgYap('circle', { r: 3.5 })); c.style.display = ''; return c; };
+  const durdurF = dongu((dt) => {
+    uret += dt;
+    while (uret > 0.12) { uret -= 0.12; if (par.length < 170) { const c = yeni(); c.setAttribute('fill', '#FFC93C'); par.push({ c, x: 50 + Math.random() * 30, y: 40, vx: 40 + Math.random() * 120, vy: 110, tur: 'isik' }); } }
+    const p = (ppm - 200) / 520;   // sera gazının ısıyı geri yollama olasılığı (temsili)
+    let altta = 0;
+    for (let i = par.length - 1; i >= 0; i--) {
+      const q = par[i];
+      const oncekiY = q.y; q.x += q.vx * dt; q.y += q.vy * dt;
+      if (q.x < 0) { q.x = 0; q.vx = Math.abs(q.vx); } if (q.x > 352) { q.x = 352; q.vx = -Math.abs(q.vx); }
+      if (q.y >= 200 && q.vy > 0) { q.tur = 'isi'; q.c.setAttribute('fill', '#FF6B3D'); q.y = 200; q.vy = -(60 + Math.random() * 40); q.vx = (Math.random() - 0.5) * 80; }
+      if (q.tur === 'isi' && q.vy < 0 && oncekiY > 92 && q.y <= 92) { if (Math.random() < p) { q.vy = -q.vy; q.y = 92; } }
+      if (q.y < -6) { q.c.style.display = 'none'; havuz.push(q.c); par.splice(i, 1); continue; }
+      if (q.tur === 'isi' && q.y > 92) altta++;
+      q.c.setAttribute('cx', q.x.toFixed(1)); q.c.setAttribute('cy', q.y.toFixed(1));
     }
+    seviye += (altta - seviye) * Math.min(1, dt * 0.8);
+    const h = Math.min(90, seviye * 1.5);
+    civa.setAttribute('y', (92 - h).toFixed(1)); civa.setAttribute('height', (h + 4).toFixed(1));
+    el.querySelector('#se-yazi').textContent = `Atmosferde tutulan ısı: ${Math.round(seviye)} parçacık`;
+  });
+  return durdurF;
+}
+
+/* ==================== 2. Besin ağı ==================== */
+function besinAgi(el) {
+  const T = {
+    kartal: ['🦅', 'Kartal', 200, 34], tilki: ['🦊', 'Tilki', 78, 98], yilan: ['🐍', 'Yılan', 228, 98], kurbaga: ['🐸', 'Kurbağa', 338, 128],
+    tavsan: ['🐇', 'Tavşan', 48, 172], fare: ['🐭', 'Fare', 160, 168], cekirge: ['🦗', 'Çekirge', 282, 182], ot: ['🌿', 'Bitkiler', 200, 230],
+  };
+  const YER = { kartal: ['yilan', 'tavsan'], tilki: ['tavsan', 'fare'], yilan: ['fare', 'kurbaga'], kurbaga: ['cekirge'], tavsan: ['ot'], fare: ['ot'], cekirge: ['ot'], ot: [] };
+  el.innerHTML = `<svg class="sahne-svg" viewBox="0 0 400 272"><rect width="400" height="272" fill="#F2FBF5"/><g id="ba-ok"></g><g id="ba-dug"></g></svg>
+    <div class="durum-satir"><span id="ba-yazi"></span><button class="k-dugme ikinci" id="ba-sifir">↺ Baştan</button></div>
+    <div class="temsili">Bir canlıya dokun: ağdan çıkar. Okların yönü: kim kimi yiyor (enerji yiyene akar). Örnek, basit bir besin ağı.</div>`;
+  const okG = el.querySelector('#ba-ok'), dugG = el.querySelector('#ba-dug');
+  okG.innerHTML = `<defs><marker id="ba-uc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1E8A52"/></marker></defs>`;
+  const oklar = [];
+  for (const [yiyen, liste] of Object.entries(YER)) liste.forEach((av) => {
+    const [, , x1, y1] = T[av], [, , x2, y2] = T[yiyen], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d;
+    const l = svgYap('line', { x1: x1 + ux * 22, y1: y1 + uy * 22, x2: x2 - ux * 25, y2: y2 - uy * 25, stroke: '#1E8A52', 'stroke-width': 2.5, 'marker-end': 'url(#ba-uc)', 'stroke-dasharray': '6 4' });
+    okG.appendChild(l); oklar.push({ l, av, yiyen });
+  });
+  const dug = {};
+  for (const [id, [em, ad, x, y]] of Object.entries(T)) {
+    const g = svgYap('g', { transform: `translate(${x} ${y})`, style: 'cursor:pointer' });
+    g.innerHTML = `<circle r="21" fill="#fff" stroke="#23264A" stroke-width="3"/><text y="7" text-anchor="middle" font-size="20">${em}</text><text y="34" text-anchor="middle" font-size="11.5" font-weight="800" fill="#23264A">${ad}</text><text class="x" y="8" text-anchor="middle" font-size="30" font-weight="800" fill="#E63946" display="none">✕</text>`;
+    g.onclick = () => { cikarilan.has(id) ? cikarilan.delete(id) : cikarilan.add(id); hesapla(); };
+    dugG.appendChild(g); dug[id] = g;
+  }
+  const cikarilan = new Set();
+  function hesapla() {
+    const olu = new Set(cikarilan);
+    for (let tur = 0; tur < 6; tur++) for (const [id, av] of Object.entries(YER)) if (av.length && !olu.has(id) && av.every((a) => olu.has(a))) olu.add(id);
+    for (const [id, g] of Object.entries(dug)) {
+      const o = olu.has(id); g.style.opacity = o ? 0.35 : 1; g.querySelector('.x').setAttribute('display', o ? '' : 'none');
+      g.querySelector('circle').setAttribute('fill', cikarilan.has(id) ? '#FFE1D6' : o ? '#E3E6EE' : '#fff');
+    }
+    oklar.forEach((o) => { const kop = olu.has(o.av) || olu.has(o.yiyen); o.l.setAttribute('stroke', kop ? '#C9CED9' : '#1E8A52'); o.l.style.opacity = kop ? 0.5 : 1; });
+    const kalan = Object.keys(T).length - olu.size, ac = olu.size - cikarilan.size;
+    el.querySelector('#ba-yazi').textContent = `Ağda kalan canlı: ${kalan} / ${Object.keys(T).length}` + (ac > 0 ? ` · ${ac} tanesi besinsiz kaldı` : '');
+  }
+  el.querySelector('#ba-sifir').onclick = () => { cikarilan.clear(); hesapla(); };
+  hesapla();
+  let ofs = 0;
+  return dongu((dt) => { ofs -= dt * 14; oklar.forEach((o) => o.l.setAttribute('stroke-dashoffset', ofs.toFixed(1))); });
+}
+
+/* ==================== 3. Karbon ayak izi: okul yolu ==================== */
+function ayakIzi(el) {
+  el.innerHTML = `${kaydirici('Okul ile ev arası', 1, 20, 1, 5)}
+    <div class="kontrol"><button class="k-dugme ikinci" id="ai-yil" aria-pressed="false">📅 Bir okul yılı boyunca</button><span id="ai-aciklama" style="font-size:13.5px"></span></div>
+    <div class="cubuklar" id="ai-c" style="margin-top:10px"></div>
+    <div class="temsili">Gram CO₂ eşdeğeri, yolcu başına. İngiltere 2022 ortalamaları (Our World in Data). "Bir okul yılı": 180 gün, gidiş-dönüş varsayımıyla.</div>`;
+  const giris = el.querySelector('input'), yilD = el.querySelector('#ai-yil'), c = el.querySelector('#ai-c');
+  c.innerHTML = ULASIM.map((u) => `<div class="s"><span>${u.ad}${u.not ? `<br><small style="font-weight:700;color:var(--soluk)">${u.not}</small>` : ''}</span><div><div class="b"></div></div><span class="v"></span></div>`).join('');
+  const yaz = () => {
+    const km = +giris.value, yil = yilD.getAttribute('aria-pressed') === 'true', carpan = yil ? 360 : 1;
+    el.querySelector('.deger').textContent = km + ' km';
+    el.querySelector('#ai-aciklama').textContent = yil ? `${km} km × 2 × 180 gün = ${sayi(km * 360, 0)} km` : 'tek gidiş';
+    const enCok = ULASIM[0].g * km * carpan;
+    [...c.children].forEach((s, i) => {
+      const g = ULASIM[i].g * km * carpan;
+      s.querySelector('.b').style.width = (g / enCok * 100) + '%';
+      s.querySelector('.b').style.background = g === 0 ? 'var(--yaprak)' : 'var(--ates)';
+      s.querySelector('.v').textContent = g === 0 ? '0' : g >= 1000 ? `${sayi(g / 1000, g >= 10000 ? 0 : 1)} kg` : `${sayi(g, 0)} g`;
+    });
+  };
+  giris.oninput = yaz; yilD.onclick = () => { yilD.setAttribute('aria-pressed', yilD.getAttribute('aria-pressed') !== 'true'); yaz(); };
+  yaz();
+}
+
+/* ==================== 4. Biyoçeşitlilik: tozlaşma ==================== */
+function tozlasma(el) {
+  const AGAC = [[60, 150], [140, 135], [220, 150], [300, 135], [370, 152]];
+  el.innerHTML = `<svg class="sahne-svg" viewBox="0 0 420 250"><rect width="420" height="250" fill="#DDF3FF"/><rect y="190" width="420" height="60" fill="#8BE0AE"/>
+      <g id="tz-agac"></g><g id="tz-ari"></g><text id="tz-sayac" x="12" y="24" font-size="15" font-weight="800" fill="#23264A"></text></svg>
+    <div class="kontrol"><button class="k-dugme" id="tz-ari-d" aria-pressed="true">🐝 Tozlayıcılar: var</button><button class="k-dugme ikinci" id="tz-bas">▶ Bahar gelsin</button></div>
+    <div class="temsili">Benzetim, sayılar temsilidir. Arılar çiçekleri tozlar; tozlanan çiçek meyveye dönüşür.</div>`;
+  const agG = el.querySelector('#tz-agac'), ariG = el.querySelector('#tz-ari'), ariD = el.querySelector('#tz-ari-d');
+  let cicekler = [];
+  const kur = () => {
+    agG.innerHTML = ''; ariG.innerHTML = ''; cicekler = [];
+    AGAC.forEach(([x, y]) => {
+      agG.insertAdjacentHTML('beforeend', `<rect x="${x - 5}" y="${y}" width="10" height="${190 - y + 4}" fill="#8A5A34" stroke="#23264A" stroke-width="2"/><circle cx="${x}" cy="${y - 8}" r="34" fill="#4E9E45" stroke="#23264A" stroke-width="2.5"/>`);
+      for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 + x, r = 12 + (k % 3) * 7, cx = x + Math.cos(a) * r, cy = y - 8 + Math.sin(a) * r * 0.8; const c = svgYap('circle', { cx, cy, r: 4.5, fill: '#FFC0D9', stroke: '#23264A', 'stroke-width': 1.2 }); agG.appendChild(c); cicekler.push({ c, x: cx, y: cy, durum: 'cicek' }); }
+    });
+    el.querySelector('#tz-sayac').textContent = `Çiçek: ${cicekler.length} · Elma: 0`;
+  };
+  kur();
+  ariD.onclick = () => { const v = ariD.getAttribute('aria-pressed') !== 'true'; ariD.setAttribute('aria-pressed', v); ariD.textContent = `🐝 Tozlayıcılar: ${v ? 'var' : 'yok'}`; kur(); oyn = null; };
+  let oyn = null;
+  el.querySelector('#tz-bas').onclick = () => {
+    kur();
+    const arili = ariD.getAttribute('aria-pressed') === 'true';
+    const arilar = arili ? [0, 1, 2, 3, 4, 5].map(() => { const g = svgYap('g'); g.innerHTML = '<ellipse rx="7" ry="5" fill="#FFC93C" stroke="#23264A" stroke-width="1.5"/><path d="M-2 -5 v10 M2 -5 v10" stroke="#23264A" stroke-width="1.5"/><ellipse cx="-2" cy="-7" rx="4" ry="3" fill="#fff" opacity=".8"/>'; ariG.appendChild(g); return { g, x: 10 + Math.random() * 40, y: 30 + Math.random() * 40, hedef: null }; }) : [];
+    // Arısız: çiçeklerin küçük bir kısmı başka yollarla (ör. rüzgâr) tozlanır (temsili)
+    if (!arili) cicekler.forEach((c) => (c.ruzgar = Math.random() < 0.15));
+    oyn = { t: 0, arilar, arili };
+  };
+  return dongu((dt) => {
+    if (!oyn) return;
+    oyn.t += dt;
+    oyn.arilar.forEach((a) => {
+      if (!a.hedef || a.hedef.durum !== 'cicek') a.hedef = cicekler.filter((c) => c.durum === 'cicek').sort(() => Math.random() - 0.5)[0] || null;
+      if (!a.hedef) { a.x += 60 * dt; } else {
+        const dx = a.hedef.x - a.x, dy = a.hedef.y - a.y, d = Math.hypot(dx, dy);
+        if (d < 4) { a.hedef.durum = 'tozlandi'; a.hedef.c.setAttribute('fill', '#FFE36B'); a.hedef = null; }
+        else { a.x += dx / d * 170 * dt; a.y += dy / d * 170 * dt + Math.sin(oyn.t * 20) * 0.6; }
+      }
+      a.g.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`);
+    });
+    if (!oyn.arili && oyn.t > 1.5) cicekler.forEach((c) => { if (c.ruzgar && c.durum === 'cicek') { c.durum = 'tozlandi'; c.c.setAttribute('fill', '#FFE36B'); } });
+    if (oyn.t > 7) cicekler.forEach((c) => { if (c.durum === 'tozlandi') { c.durum = 'elma'; c.c.setAttribute('fill', '#E63946'); c.c.setAttribute('r', 6.5); } else if (c.durum === 'cicek') { c.durum = 'dokuldu'; c.c.setAttribute('opacity', 0.25); } });
+    const elma = cicekler.filter((c) => c.durum === 'elma').length;
+    el.querySelector('#tz-sayac').textContent = oyn.t > 7 ? `Yaz geldi! Elma: ${elma} / ${cicekler.length} çiçek` : `Bahar… tozlanan çiçek: ${cicekler.filter((c) => c.durum !== 'cicek').length}`;
+    if (oyn.t > 7) oyn = null;
+  });
+}
+
+/* ==================== 5. Yenilenebilir enerji ==================== */
+function enerji(el) {
+  el.innerHTML = `<svg class="sahne-svg" viewBox="0 0 400 240">
+      <rect id="en-gok" width="400" height="240" fill="#4FB6E8"/>
+      <circle id="en-gunes" cx="70" cy="50" r="22" fill="#FFC93C"/>
+      <rect y="180" width="400" height="60" fill="#5FA352"/>
+      <g transform="translate(40 150)"><path d="M0 30 L10 0 H70 L60 30Z" fill="#2A6DD9" stroke="#23264A" stroke-width="2.5" id="en-panel"/><path d="M20 0 L10 30 M40 0 L30 30 M58 0 L48 30 M5 15 H66" stroke="#9FDCF5" stroke-width="1.5"/><rect x="30" y="30" width="6" height="12" fill="#555"/></g>
+      <g transform="translate(150 70)"><path d="M0 0 L-4 112 H4Z" fill="#fff" stroke="#23264A" stroke-width="2"/><g id="en-rotor"><path d="M0 0 L-4 -48 Q0 -52 4 -48Z M0 0 L43 22 Q44 27 39 27Z M0 0 L-39 27 Q-44 27 -43 22Z" fill="#fff" stroke="#23264A" stroke-width="2"/></g><circle r="5" fill="#FFC93C" stroke="#23264A" stroke-width="2"/></g>
+      <g id="en-evler"></g>
+      <text id="en-sayac" x="390" y="24" text-anchor="end" font-size="14" font-weight="800" fill="#23264A"></text>
+    </svg>
+    ${kaydirici('☀️ Güneş', 0, 100, 1, 70)}${kaydirici('💨 Rüzgâr', 0, 100, 1, 30)}
+    <div class="temsili">Benzetim: üretim ve ev sayısı temsilidir.</div>`;
+  const evG = el.querySelector('#en-evler'), evler = [];
+  for (let i = 0; i < 8; i++) { const x = 205 + (i % 4) * 46, y = i < 4 ? 140 : 182; const g = svgYap('g', { transform: `translate(${x} ${y})` }); g.innerHTML = '<path d="M-16 0 V-20 L0 -34 L16 -20 V0Z" fill="#F4EDE0" stroke="#23264A" stroke-width="2"/><rect class="p" x="-6" y="-18" width="12" height="10" fill="#555" stroke="#23264A" stroke-width="1.5"/>'; evG.appendChild(g); evler.push(g.querySelector('.p')); }
+  const [gunesG, ruzgarG] = el.querySelectorAll('input'), [gD, rD] = el.querySelectorAll('.deger');
+  let aci = 0;
+  return dongu((dt) => {
+    const gu = +gunesG.value / 100, ru = +ruzgarG.value / 100;
+    gD.textContent = Math.round(gu * 100) + '%'; rD.textContent = Math.round(ru * 100) + '%';
+    const gok = el.querySelector('#en-gok'), gn = el.querySelector('#en-gunes');
+    gok.setAttribute('fill', `hsl(${200 + (1 - gu) * 30} ${40 + gu * 35}% ${18 + gu * 47}%)`);
+    gn.setAttribute('cy', (150 - gu * 110).toFixed(0)); gn.setAttribute('opacity', (0.25 + gu * 0.75).toFixed(2));
+    aci += ru * ru * 600 * dt; el.querySelector('#en-rotor').setAttribute('transform', `rotate(${aci.toFixed(1)})`);
+    const uretim = gu * 4.5 + ru * ru * 5;   // temsili
+    const yanan = Math.min(8, Math.floor(uretim));
+    evler.forEach((p, i) => p.setAttribute('fill', i < yanan ? '#FFE36B' : '#555'));
+    el.querySelector('#en-sayac').textContent = `Işığı yanan ev: ${yanan} / 8`;
+  });
+}
+
+/* ==================== 6. Sürdürülebilir Kalkınma Amaçları ==================== */
+function skaIzgara(el) {
+  const acilan = new Set();
+  el.innerHTML = `<div class="ska-izgara">${SKA.map(([, r], i) => `<button style="background:${r}" data-i="${i}" aria-label="Amaç ${i + 1}">${i + 1}</button>`).join('')}<button disabled style="background:#fff;color:var(--murekkep);font-size:12px;line-height:1.1">SKA<br>2030</button></div>
+    <div class="ska-yazi" id="ska-y">Bir kareye dokun: 17 amacın adını öğren.</div>
+    <div class="temsili">Adlar: UNDP Türkiye'nin yeni Türkçe çevirisi. Renkler: Birleşmiş Milletler.</div>`;
+  el.querySelectorAll('[data-i]').forEach((b) => (b.onclick = () => {
+    const i = +b.dataset.i; acilan.add(i); b.classList.add('acik');
+    const y = el.querySelector('#ska-y');
+    y.innerHTML = `<span class="no" style="background:${SKA[i][1]}">${i + 1}</span><span></span>`;
+    y.lastChild.textContent = SKA[i][0] + (acilan.size === 17 ? ' · 17 amacın hepsini açtın!' : ` · ${acilan.size} / 17`);
   }));
+}
+
+/* ==================== 7. Ekosistem: göl ve sıcaklık ==================== */
+function golSicaklik(el) {
+  const W = 400;
+  el.innerHTML = `<svg class="sahne-svg" viewBox="0 0 ${W} 250">
+      <rect width="${W}" height="250" fill="#DDF3FF"/>
+      <path d="M0 40 H${W} V250 H0Z" id="gl-su" fill="#4FB6E8"/>
+      <path d="M0 225 Q100 210 200 222 T${W} 218 V250 H0Z" fill="#C99A55"/>
+      ${[30, 60, 330, 362].map((x, i) => `<path d="M${x} 228 q${i % 2 ? 6 : -6} -50 0 -100" stroke="#3E8E5A" stroke-width="5" fill="none" class="gl-ot"/>`).join('')}
+      <g id="gl-kab"></g><g id="gl-bal"></g>
+      <g transform="translate(14 14)"><rect width="170" height="22" rx="11" fill="#fff" stroke="#23264A" stroke-width="2"/><text id="gl-o2" x="85" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#23264A"></text></g>
+    </svg>
+    ${kaydirici('🌡️ Su sıcaklığı', 5, 35, 1, 15)}
+    <svg viewBox="0 0 400 120" style="width:100%;height:auto;display:block;margin-top:6px" id="gl-graf"></svg>
+    <div class="temsili">Grafik ve oksijen sayısı gerçek: tatlı su, deniz seviyesinde, havayla dengede (USGS'in kullandığı Benson ve Krause denklemi). Balıklar ve kabarcıklar temsilidir.</div>`;
+  const giris = el.querySelector('input'), gD = el.querySelector('.deger');
+  const graf = el.querySelector('#gl-graf'), X = (t) => 44 + (t - 5) / 30 * 340, Y = (o) => 100 - (o - 6) / 8 * 88;
+  let yol = ''; for (let t = 5; t <= 35; t += 0.5) yol += `${t === 5 ? 'M' : 'L'}${X(t).toFixed(1)},${Y(oksijen(t)).toFixed(1)}`;
+  graf.innerHTML = `${[6, 8, 10, 12, 14].map((o) => `<line x1="44" x2="384" y1="${Y(o)}" y2="${Y(o)}" stroke="#E3E6EE"/><text x="38" y="${Y(o) + 4}" text-anchor="end" font-size="10" font-weight="700" fill="#565D80">${o}</text>`).join('')}
+    ${[5, 15, 25, 35].map((t) => `<text x="${X(t)}" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#565D80">${t} °C</text>`).join('')}
+    <text x="48" y="10" font-size="10.5" font-weight="800" fill="#23264A">Suda çözünebilen en fazla oksijen (mg/L)</text>
+    <path d="${yol}" fill="none" stroke="#2A6DD9" stroke-width="2.5"/><circle id="gl-nokta" r="5.5" fill="#FF6B3D" stroke="#23264A" stroke-width="2"/>`;
+  const balG = el.querySelector('#gl-bal'), kabG = el.querySelector('#gl-kab');
+  const baliklar = [0, 1, 2, 3].map((i) => { const g = svgYap('g'); g.innerHTML = '<path d="M0 0 q12 -9 24 0 q-12 9 -24 0z" fill="#FF8A3D" stroke="#23264A" stroke-width="1.5"/><path d="M0 0 l-8 -6 v12z" fill="#FF8A3D" stroke="#23264A" stroke-width="1.5"/><circle cx="18" cy="-1.5" r="1.6" fill="#23264A"/>'; balG.appendChild(g); return { g, x: 60 + i * 80, y: 90 + (i % 2) * 60, v: 25 + i * 6, yon: i % 2 ? -1 : 1 }; });
+  const kab = [];
+  let o2 = 0, t0 = 0;
+  const yaz = () => { const t = +giris.value; o2 = oksijen(t); gD.textContent = t + ' °C'; el.querySelector('#gl-o2').textContent = `Oksijen: ${sayi(o2)} mg/L`; const n = el.querySelector('#gl-nokta'); n.setAttribute('cx', X(t)); n.setAttribute('cy', Y(o2)); el.querySelector('#gl-su').setAttribute('fill', `hsl(${200 - (t - 5) * 1.6} 65% ${58 - (t - 5) * 0.4}%)`); };
+  giris.oninput = yaz; yaz();
+  return dongu((dt, t) => {
+    baliklar.forEach((b) => { b.x += b.v * b.yon * dt; if (b.x > W - 30) b.yon = -1; if (b.x < 20) b.yon = 1; b.g.setAttribute('transform', `translate(${b.x.toFixed(1)} ${(b.y + Math.sin(t * 2 + b.v) * 4).toFixed(1)}) scale(${b.yon} 1)`); });
+    t0 += dt; const aralik = 1.2 / Math.max(0.6, o2 - 5);   // oksijen azaldıkça daha az kabarcık (temsili)
+    if (t0 > aralik) { t0 = 0; const c = svgYap('circle', { r: 2 + Math.random() * 2.5, fill: 'none', stroke: '#fff', 'stroke-width': 1.5 }); kabG.appendChild(c); kab.push({ c, x: 40 + Math.random() * 320, y: 220 }); }
+    for (let i = kab.length - 1; i >= 0; i--) { const k = kab[i]; k.y -= 40 * dt; k.c.setAttribute('cx', (k.x + Math.sin(k.y / 9) * 3).toFixed(1)); k.c.setAttribute('cy', k.y.toFixed(1)); if (k.y < 44) { k.c.remove(); kab.splice(i, 1); } }
+  });
+}
 </script>
 </body>
 </html>
