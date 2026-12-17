@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Başlamadan Önce · iklimsitesi (taslak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<script src="veriler.js"></script>
+<script src="baslamadan-metinleri.js"></script>
+<style>
+  :root {
+    --yaprak: #2FB36F; --yaprak-koyu: #1E8A52; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D;
+    --murekkep: #23264A; --soluk: #565D80;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: #BFE6F5; }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .taslak-not { background: var(--murekkep); color: #fff; text-align: center; font-size: 13px; padding: 6px; }
+
+  /* Menü (diğer sayfalarla aynı) */
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  nav a.aktif { background: var(--yaprak); color: #fff; }
+
+  /* Şafak manzarası */
+  .manzara { position: relative; height: 330px; overflow: hidden; }
+  .manzara svg.arka { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bulut { animation: suz 40s linear infinite; }
+  @keyframes suz { from { transform: translateX(-200px); } to { transform: translateX(1400px); } }
+  .sahne { position: absolute; left: 0; right: 0; bottom: 34px; max-width: 1240px; margin: 0 auto; padding: 0 20px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
+  .yol-izi { font-weight: 800; font-size: 14px; color: var(--murekkep); opacity: .75; margin-bottom: 6px; }
+  .yol-izi a { text-decoration: underline; }
+  .sahne h1 { font-size: clamp(34px, 5vw, 54px); color: #fff; text-shadow: 0 3px 0 rgba(35,38,74,.45); }
+  .sahne p.alt { margin: 6px 0 0; font-weight: 800; color: #fff; font-size: 18px; text-shadow: 0 2px 0 rgba(35,38,74,.35); }
+  .termo-kose { display: flex; align-items: flex-end; gap: 10px; }
+  .termo-kose .termo { width: 110px; height: 114px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-8px); } }
+  .balon { background: #fff; border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 240px; margin-bottom: 64px; box-shadow: 0 4px 0 var(--murekkep); }
+
+  /* Katmanlar */
+  .katman { padding: 26px 0 44px; color: #fff; }
+  .cimen { background: linear-gradient(#2FB36F, #1E8A52); }
+  .toprak { background: linear-gradient(#C99A55, #8A5A34); }
+  .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+  .bolum-bas { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .bolum-bas h2 { font-size: clamp(26px, 3.4vw, 36px); text-shadow: 0 2px 0 rgba(35,38,74,.3); }
+  .bolum-bas .ikon { width: 46px; height: 46px; flex: none; background: #fff; border-radius: 14px; border: 3px solid var(--murekkep); padding: 3px; }
+  .giris-kutu { background: rgba(255,255,255,.95); color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 18px; padding: 12px 16px; margin-bottom: 18px; }
+  .giris-kutu p { margin: 0 0 6px; font-weight: 700; font-size: 17px; line-height: 1.45; }
+  .giris-kutu p:last-child { margin-bottom: 0; }
+
+  /* Uraz'ın yazacağı yerler */
+  .yer { font-weight: 700; color: var(--soluk); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(35,38,74,.05) 8px 16px); border-radius: 10px; padding: 8px 10px; margin: 0; }
+  .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
+  .metin p { margin: 0 0 8px; font-size: 16.5px; font-weight: 700; line-height: 1.45; }
+  .metin p:last-child { margin-bottom: 0; }
+  .kaynak { font-size: 13px; color: var(--soluk); font-weight: 700; }
+  .kaynak a { text-decoration: underline; }
+
+  /* Bilim dalı kartları */
+  .dallar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .dal { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 22px; overflow: hidden; box-shadow: 0 5px 0 rgba(0,0,0,.25); scroll-margin-top: 20px; }
+  .dal-bas { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 3px solid var(--murekkep); }
+  .dal-bas .ikon { width: 54px; height: 54px; flex: none; }
+  .dal-bas h3 { font-size: 28px; }
+  .dal-bas small { display: block; font-weight: 800; color: var(--soluk); font-size: 14px; }
+  .dal-govde { padding: 14px 16px 16px; display: grid; gap: 12px; }
+  .etiket { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--soluk); margin-bottom: 4px; }
+  .kutu { border: 3px solid var(--murekkep); border-radius: 16px; padding: 10px 12px; }
+  .sari { background: #FFF1B8; } .mavi { background: #DDF3FF; }
+
+  /* Dene ve gör */
+  .dene-kutu { border: 3px solid var(--murekkep); border-radius: 18px; overflow: hidden; background: #fff; }
+  .dk-baslik { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: #FFF1B8; border-bottom: 3px solid var(--murekkep); font-weight: 800; }
+  .dk-baslik .ikon { width: 26px; height: 26px; flex: none; }
+  .dk-ic { padding: 10px 12px 12px; }
+  .sahne-svg { width: 100%; height: auto; display: block; border-radius: 12px; touch-action: manipulation; }
+  .secim { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .k-dugme { border: 3px solid var(--murekkep); border-radius: 999px; padding: 4px 12px; font-weight: 800; background: #fff; box-shadow: 0 3px 0 var(--murekkep); font-size: 14px; }
+  .k-dugme[aria-pressed="true"] { background: var(--gunes); }
+  .kontrol { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-weight: 800; }
+  .kontrol label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 180px; }
+  .kontrol input[type=range] { flex: 1; accent-color: var(--yaprak); height: 28px; }
+  .deger { background: var(--murekkep); color: #fff; border-radius: 10px; padding: 2px 10px; min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+  .tam-kaydirici { width: 100%; margin: 4px 0 0; accent-color: var(--yaprak); height: 28px; display: block; }
+  .isaretler { position: relative; height: 30px; font-size: 11.5px; font-weight: 800; color: var(--soluk); margin: 0 9px; }
+  .isaretler span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; line-height: 1.1; }
+  .isaretler span::before { content: '▲'; display: block; font-size: 8px; line-height: 8px; }
+  .durum-satir { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-weight: 800; }
+  .durum-satir .termo { width: 46px; height: 48px; flex: none; }
+  .temsili { font-size: 12px; color: var(--soluk); font-weight: 700; margin-top: 6px; }
+  .veri-satirlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+  .veri { background: #fff; border: 3px solid var(--murekkep); border-radius: 14px; padding: 6px 10px; }
+  .veri .sayi { font: 800 24px 'Baloo 2', sans-serif; line-height: 1.1; }
+  .veri .et { font-weight: 800; font-size: 13px; }
+  .ilgili { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 800; font-size: 14px; }
+  .ilgili a { display: inline-flex; align-items: center; gap: 6px; border: 3px solid var(--murekkep); border-radius: 999px; padding: 4px 12px 4px 6px; background: #fff; color: var(--murekkep); }
+  .ilgili a .ikon { width: 24px; height: 24px; }
+
+  /* Zaman yolu */
+  .ilerleme { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.45); border-radius: 18px; padding: 10px 16px; margin-bottom: 16px; font-weight: 800; flex-wrap: wrap; }
+  .ilerleme .ikon { width: 40px; height: 40px; flex: none; filter: grayscale(1) opacity(.6); transition: filter .5s; }
+  .ilerleme.kazanildi .ikon { filter: none; }
+  .cubuk { flex: 1; min-width: 120px; height: 16px; background: rgba(0,0,0,.18); border-radius: 999px; overflow: hidden; }
+  .cubuk i { display: block; height: 100%; width: 0; background: var(--gunes); border-radius: 999px; transition: width .5s; }
+  .yol-cerceve { background: #FFF8EC; border: 3px solid var(--murekkep); border-radius: 22px; box-shadow: 0 5px 0 rgba(0,0,0,.25); color: var(--murekkep); overflow: hidden; }
+  .yol-kutu { overflow-x: auto; scroll-behavior: smooth; scrollbar-width: thin; outline: none; }
+  .yol-kutu:focus-visible { box-shadow: inset 0 0 0 3px var(--gok); }
+  .yol-ic { position: relative; }
+  .yol-ic svg { display: block; }
+  .durak { cursor: pointer; }
+  .durak:focus { outline: none; }
+  .durak:focus-visible circle.halka { stroke: var(--gok); stroke-width: 5; }
+  .yol-termo { position: absolute; width: 74px; height: 77px; transition: left .7s cubic-bezier(.45,.05,.4,1); pointer-events: none; }
+  .yol-termo.yuruyor { animation: sek .23s ease-in-out infinite alternate; }
+  @keyframes sek { to { transform: translateY(-10px) rotate(4deg); } }
+  .yol-alt { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 16px 10px; border-top: 2px dashed rgba(35,38,74,.2); font-size: 13px; font-weight: 700; color: var(--soluk); }
+  .yol-alt .olcek { display: inline-block; width: 120px; height: 12px; border-radius: 4px; border: 2px solid var(--murekkep); vertical-align: middle; }
+  .yol-alt a { text-decoration: underline; }
+
+  .durak-kart { margin-top: 18px; background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 22px; box-shadow: 0 5px 0 rgba(0,0,0,.25); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 18px; padding: 18px; }
+  .dk-cizim { border: 3px solid var(--murekkep); border-radius: 18px; overflow: hidden; align-self: start; }
+  .dk-cizim svg { width: 100%; height: auto; display: block; }
+  .dk-yil { font: 800 56px 'Baloo 2', sans-serif; line-height: .9; color: var(--ates); }
+  .dk-yil small { font-size: 18px; color: var(--soluk); margin-left: 6px; }
+  .dk-bas h3 { font-size: 30px; margin-top: 4px; }
+  .dk-bas .kim { font-weight: 800; color: var(--soluk); margin-top: 2px; }
+  .dk-sag { display: grid; gap: 12px; align-content: start; }
+  .o-yil { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; align-items: stretch; }
+  .o-yil .termo { width: 64px; height: 66px; align-self: center; }
+  .o-yil .veri .sayi { font-size: 22px; }
+  .o-yil .veri.yok .sayi { color: var(--soluk); font-size: 18px; }
+  .dk-dugmeler { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 10px; }
+  .dk-dugmeler button { border: 3px solid var(--murekkep); border-radius: 999px; padding: 8px 18px; font-weight: 800; background: var(--gunes); box-shadow: 0 3px 0 var(--murekkep); }
+  .dk-dugmeler button:disabled { opacity: .35; cursor: default; }
+
+  footer { background: #6E4626; color: #F8E7B0; text-align: center; font-weight: 700; padding: 10px 20px 34px; font-size: 14px; }
+
+  @media (max-width: 1100px) { .dallar { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; } }
+  @media (max-width: 800px) { .durak-kart { grid-template-columns: 1fr; } .dk-cizim { max-width: 420px; } }
+  @media (max-width: 600px) {
+    header { position: static; background: #BFE6F5; }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    .logo { color: var(--murekkep); text-shadow: none; }
+    nav { margin-left: 0; }
+    .manzara { height: 250px; }
+    .sahne { bottom: 26px; }
+    .termo-kose .termo { width: 76px; height: 80px; }
+    .balon { display: none; }
+    .ic { padding: 0 12px; }
+    .dal-bas h3 { font-size: 24px; }
+    .durak-kart { padding: 12px; }
+    .dk-yil { font-size: 44px; }
+    .dk-bas h3 { font-size: 24px; }
+    .o-yil { grid-template-columns: 1fr 1fr; }
+    .o-yil .termo { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK · Başlamadan Önce. Etkileşimli denemeler, zaman yolu ve kaynaklı veriler hazır; metinleri Uraz yazacak.</div>
+<header>
+  <div class="ust">
+    <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a><a class="aktif" href="baslamadan-once.html">Başlamadan Önce</a><a href="temel-kavramlar.html">Temel Kavramlar</a><a href="guncel-veriler.html">Güncel Veriler</a><a href="zaman-makinesi.html">Zaman Makinesi</a>
+      <a href="#">Challengelar</a><a href="#">Videolar</a><a href="#">Lab</a><a href="oyunlar/">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="manzara">
+  <svg class="arka" viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="safak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB6E8"/><stop offset=".6" stop-color="#BFE6F5"/><stop offset="1" stop-color="#FFE7A8"/></linearGradient></defs>
+    <rect width="1200" height="330" fill="url(#safak)"/>
+    <g transform="translate(560 196)"><circle r="78" fill="#FFC93C" opacity=".22"/><circle r="56" fill="#FFC93C"/></g>
+    <g class="bulut" fill="#fff" opacity=".9"><ellipse cx="200" cy="90" rx="60" ry="20"/><ellipse cx="230" cy="74" rx="36" ry="24"/></g>
+    <path d="M0 230 C180 190 330 200 470 225 C620 250 760 180 920 195 C1040 205 1120 185 1200 200 V330 H0Z" fill="#8BE0AE"/>
+    <path d="M0 285 C220 245 400 255 580 275 C780 297 980 250 1200 268 V330 H0Z" fill="#2FB36F"/>
+    <g stroke="#23264A" stroke-width="3">
+      <g transform="translate(760 283)"><path d="M0 0 V-26"/><circle cy="-42" r="22" fill="#1E8A52"/></g>
+      <g transform="translate(810 290)"><path d="M0 0 V-18"/><circle cy="-30" r="15" fill="#25A062"/></g>
+    </g>
+  </svg>
+  <div class="sahne">
+    <div>
+      <div class="yol-izi"><a href="index.html">Ana Sayfa</a> › Başlamadan Önce</div>
+      <h1>Başlamadan Önce</h1>
+      <p class="alt">Bilim dalları ve iklimin hikâyesi</p>
+    </div>
+    <div class="termo-kose">
+      <div class="balon">Önce denemelere dokun, sonra benimle zamanda yürü!</div>
+      <span class="termo" data-termo="mutlu"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 1. Bilim dalları ========== -->
+<section class="katman cimen">
+  <div class="ic">
+    <div class="giris-kutu metin" id="giris"></div>
+    <div class="bolum-bas"><span class="ikon" data-ikon="ampul"></span><h2>Bilim dalları ve iklim</h2></div>
+    <div class="dallar" id="dallar"></div>
+  </div>
+</section>
+
+<!-- ========== 2. Zaman çizelgesi ========== -->
+<section class="katman toprak" id="tarih">
+  <div class="ic">
+    <div class="bolum-bas"><span class="ikon" data-ikon="kumsaati"></span><h2>İklim değişikliğinin kısa tarihi</h2></div>
+    <div class="giris-kutu metin" id="tarih-giris"></div>
+    <div class="ilerleme" id="ilerleme"><span class="ikon" data-ikon="rozet"></span><span id="sayac"></span><div class="cubuk"><i id="dolum"></i></div><span id="rozet-yazi"></span></div>
+    <div class="yol-cerceve">
+      <div class="yol-kutu" id="yol-kutu" tabindex="0" aria-label="Zaman yolu: duraklar arasında sol ve sağ ok tuşlarıyla gezin">
+        <div class="yol-ic" id="yol-ic"><span class="yol-termo" id="yol-termo"></span></div>
+      </div>
+      <div class="yol-alt">
+        <span>Yolun renkleri o yıllarda Dünya'nın ne kadar sıcak ya da serin olduğunu gösterir:</span>
+        <span>serin <span class="olcek" id="olcek"></span> sıcak</span>
+        <span>· gri: küresel ölçüm kaydı yok · <a href="zaman-makinesi.html#sicaklik">ısınma şeritleri</a> (NASA GISTEMP, 1951–1980 ortalamasına göre)</span>
+      </div>
+    </div>
+    <article class="durak-kart" id="durak-kart" aria-live="polite">
+      <div class="dk-cizim" id="dk-cizim"></div>
+      <div class="dk-sag">
+        <div class="dk-bas"><div class="dk-yil" id="dk-yil"></div><h3 id="dk-baslik"></h3><div class="kim" id="dk-kim"></div></div>
+        <div class="metin" id="dk-metin"></div>
+        <div>
+          <div class="etiket">O yıl</div>
+          <div class="o-yil"><span class="termo" id="dk-termo"></span><div class="veri" id="dk-co2"></div><div class="veri" id="dk-sic"></div></div>
+        </div>
+        <div class="ilgili" id="dk-ilgili"></div>
+        <div class="kaynak" id="dk-kaynak"></div>
+      </div>
+      <div class="dk-dugmeler"><button id="onceki">← Önceki durak</button><button id="sonraki">Sonraki durak →</button></div>
+    </article>
+  </div>
+</section>
+<footer>iklimsitesi · Uraz'ın TÜBİTAK 2204-B projesi · <a href="kaynaklar.html" style="color:inherit;text-decoration:underline">Kaynaklar</a></footer>
+
+<script>
+/* Başlamadan Önce
+   - Metinler Uraz'ın: baslamadan-metinleri.js dosyasından gelir. Boş alan "Uraz yazacak" kutusu olarak görünür.
+   - Olayların yılları ve başlıkları kaynaklıdır (Kaynaklar sayfasında da var).
+   - "Dene ve gör" denemelerini ve zaman yolunu Claude Code yaptı (raporda beyan edilecek).
+   - İlerleme yalnızca bu cihazda saklanır (kişisel bilgi yok). */
+const V = window.VERILER || {}, M = window.BASLAMADAN_METIN || {};
+const $ = (id) => document.getElementById(id);
+const sayi = (x, b = 1) => x.toLocaleString('tr-TR', { minimumFractionDigits: b, maximumFractionDigits: b });
+const isaretli = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + sayi(Math.abs(x), 2);
+const NS = 'http://www.w3.org/2000/svg';
+const svgYap = (ad, ozel = {}) => { const e = document.createElementNS(NS, ad); for (const k in ozel) e.setAttribute(k, ozel[k]); return e; };
+
+/* ---------- Kaynaklar (Kaynaklar sayfasındakiyle aynı) ---------- */
+const K = {
+  weart: ['Weart, AIP, The Discovery of Global Warming: Timeline', 'https://history.aip.org/climate/timeline.htm'],
+  foote: ['Foote (1856), American Journal of Science and Arts; NOAA Climate.gov', 'https://www.climate.gov/news-features/features/happy-200th-birthday-eunice-foote-hidden-climate-science-pioneer'],
+  noaa: ['NOAA GML, Mauna Loa', 'https://gml.noaa.gov/ccgg/trends/'],
+  nasa: ['NASA GISS, GISTEMP v4', 'https://data.giss.nasa.gov/gistemp/'],
+  nasaFakt: ['NASA, Earth Fact Sheet', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],
+  farman: ['Farman, Gardiner ve Shanklin (1985), Nature', 'https://www.nature.com/articles/315207a0'],
+  unep: ['UNEP Ozon Sekretaryası, Montreal Protokolü', 'https://ozone.unep.org/treaties/montreal-protocol'],
+  ipcc: ['IPCC', 'https://www.ipcc.ch/'],
+  unfccc: ['UNFCCC, What is the UNFCCC?', 'https://unfccc.int/process-and-meetings/what-is-the-united-nations-framework-convention-on-climate-change'],
+  kyoto: ['UNFCCC, Kyoto Protocol', 'https://unfccc.int/kyoto_protocol'],
+  paris: ['UNFCCC, The Paris Agreement', 'https://unfccc.int/process-and-meetings/the-paris-agreement'],
+  tr: ["Türkiye'nin Uzun Dönemli İklim Stratejisi (2024)", 'https://unfccc.int/sites/default/files/resource/Turkiye_Long_Term_Climate_Strategy.pdf'],
+  wmo: ['WMO (2025), 2024 kayıtlardaki en sıcak yıl', 'https://wmo.int/news/media-centre/wmo-confirms-2024-warmest-year-record-about-155degc-above-pre-industrial-level'],
+  unfcccAna: ['UNFCCC', 'https://unfccc.int/'],
+};
+const kaynakBag = (k) => `<a href="${K[k][1]}" target="_blank" rel="noopener">${K[k][0]}</a>`;
+
+/* ---------- Uraz'ın metinleri ---------- */
+const REHBER = {
+  giris: 'Sayfanın başında okuyucuyu karşılayan 1–2 cümle: Bu sayfada neler var, neden önce burayı okumalı?',
+  tarihGiris: 'Zaman yolundan önce 1–2 cümle. İpucu: Bilim insanları bu konuyu ne zamandan beri inceliyor?',
+  kisa: 'Bu bilim dalı neyi inceler? 1–2 cümle; 7 yaşındaki bir çocuk da anlamalı.',
+  ornek: 'Bu bilim dalı iklim değişikliğini anlamamıza nasıl yardım eder? Bir örnek ver. Yandaki denemeden yararlanabilirsin.',
+  kaynak: 'APA biçiminde, ör. Kurum. (Yıl). Başlık. Adres',
+};
+const yerTutucu = (ipucu) => `<p class="yer"><b>Uraz yazacak</b> ${ipucu}</p>`;
+function metinKoy(el, metin, ipucu) {
+  el.innerHTML = '';
+  if (!metin || !metin.trim()) { el.innerHTML = yerTutucu(ipucu); return; }
+  metin.split(/\n\s*\n/).forEach((p) => { const e = document.createElement('p'); e.textContent = p.trim(); el.appendChild(e); });
+}
+function kaynakKoy(el, metin, onEk = 'Metin kaynağı: ') {
+  el.innerHTML = '';
+  if (metin && metin.trim()) el.textContent = onEk + metin;
+  else el.innerHTML = `${onEk}<span class="yer" style="display:inline-block;padding:2px 8px"><b>Uraz yazacak</b> ${REHBER.kaynak}</span>`;
+}
+metinKoy($('giris'), M.giris, REHBER.giris);
+metinKoy($('tarih-giris'), M.tarihGiris, REHBER.tarihGiris);
+
+/* Görünürken çalışan animasyon döngüsü */
+function dongu(el, fn) {
+  let gorunur = false, son = performance.now();
+  new IntersectionObserver(([e]) => (gorunur = e.isIntersecting)).observe(el);
+  const kare = (s) => { const dt = Math.min(0.05, (s - son) / 1000); son = s; if (gorunur) fn(dt, s / 1000); requestAnimationFrame(kare); };
+  requestAnimationFrame(kare);
+}
+
+/* =====================================================================
+   1. BİLİM DALLARI
+   ===================================================================== */
+const DALLAR = [
+  { id: 'kimya', ad: 'Kimya', ikon: 'molekul', renk: '#FFE1D6', soru: 'Hangi gaz ısıyı tutar?', dene: kimyaDene,
+    ilgili: [['#tarih-1859', 'kumsaati', 'Zaman yolu: Tyndall, 1859'], ['temel-kavramlar.html#iklim', 'ampul', 'Bilgi Köşesi: Sera etkisi']] },
+  { id: 'biyoloji', ad: 'Biyoloji', ikon: 'yaprak', renk: '#DDF5E7', soru: 'Bitkiler nasıl nefes alır?', dene: biyolojiDene,
+    ilgili: [['zaman-makinesi.html#co2', 'grafik', 'Zaman Makinesi: Dünya nefes alıyor'], ['temel-kavramlar.html#ekoloji', 'ampul', 'Bilgi Köşesi: Ekoloji']] },
+  { id: 'cografya', ad: 'Coğrafya', ikon: 'dunya', renk: '#DDF3FF', soru: 'Kutuplar neden soğuk?', dene: cografyaDene,
+    ilgili: [['zaman-makinesi.html#buz', 'grafik', 'Zaman Makinesi: Kutup buzu'], ['oyunlar/buzul-dedektifi.html', 'buzulDedektif', 'Buzul Dedektifi']] },
+];
+DALLAR.forEach((d) => {
+  const m = (M.dallar || {})[d.id] || {};
+  const kart = document.createElement('article');
+  kart.className = 'dal'; kart.id = d.id;
+  kart.innerHTML = `<div class="dal-bas" style="background:${d.renk}"><span class="ikon">${ikonSVG(d.ikon)}</span><div><h3>${d.ad}</h3><small>${d.soru}</small></div></div>
+    <div class="dal-govde">
+      <div><div class="etiket">Kısaca</div><div class="metin" data-m="kisa"></div></div>
+      <div class="dene-kutu"><div class="dk-baslik"><span class="ikon">${ikonSVG('lab')}</span>Dene ve gör: ${d.soru}</div><div class="dk-ic"></div></div>
+      <div class="kutu sari"><div class="etiket">İklimle bağı</div><div class="metin" data-m="ornek"></div></div>
+      <div class="ilgili">Bununla ilgili: ${d.ilgili.map(([h, ik, ad]) => `<a href="${h}"><span class="ikon">${ikonSVG(ik)}</span>${ad}</a>`).join('')}</div>
+      <div class="kaynak" data-m="kaynak"></div>
+    </div>`;
+  $('dallar').appendChild(kart);
+  metinKoy(kart.querySelector('[data-m=kisa]'), m.kisa, REHBER.kisa);
+  metinKoy(kart.querySelector('[data-m=ornek]'), m.ornek, REHBER.ornek);
+  kaynakKoy(kart.querySelector('[data-m=kaynak]'), m.kaynak);
+  d.dene(kart.querySelector('.dk-ic'));
+});
+
+/* ==================== Kimya: hangi gaz ısıyı tutar? ==================== */
+function kimyaDene(el) {
+  // Azot ve oksijen kızılötesi ışığı (ısıyı) soğurmaz; CO₂ ve su buharı soğurur.
+  const GAZ = {
+    N2: { ad: 'Azot (N₂)', tutar: false, ciz: '<circle cx="-13" r="16" fill="#6C8CF5"/><circle cx="13" r="16" fill="#6C8CF5"/>' },
+    O2: { ad: 'Oksijen (O₂)', tutar: false, ciz: '<circle cx="-12" r="15" fill="#FF6B3D"/><circle cx="12" r="15" fill="#FF6B3D"/>' },
+    CO2: { ad: 'Karbondioksit (CO₂)', tutar: true, ciz: '<circle cx="-25" r="13" fill="#FF6B3D"/><circle cx="25" r="13" fill="#FF6B3D"/><circle r="14" fill="#3B3F5C"/>' },
+    H2O: { ad: 'Su buharı (H₂O)', tutar: true, ciz: '<circle cx="-15" cy="12" r="9" fill="#fff"/><circle cx="15" cy="12" r="9" fill="#fff"/><circle r="15" fill="#FF6B3D"/>' },
+  };
+  const MX = 180, MY = 92;
+  el.innerHTML = `<div class="secim">${Object.entries(GAZ).map(([k, g]) => `<button class="k-dugme" data-gaz="${k}" aria-pressed="${k === 'N2'}">${g.ad}</button>`).join('')}</div>
+    <svg class="sahne-svg" viewBox="0 0 360 220">
+      <defs><linearGradient id="km-gok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FB6E8"/><stop offset="1" stop-color="#DDF3FF"/></linearGradient></defs>
+      <rect width="360" height="220" fill="url(#km-gok)"/>
+      <path d="M0 200 Q90 190 180 198 T360 196 V220 H0Z" fill="#C99A55" stroke="#23264A" stroke-width="2.5"/>
+      <text x="10" y="214" font-size="11" font-weight="800" fill="#23264A">Güneşte ısınan yer, ısı yayar</text>
+      <g id="km-dalga"></g>
+      <g transform="translate(${MX} ${MY})"><g id="km-mol" stroke="#23264A" stroke-width="2.5"></g></g>
+      <g font-size="11.5" font-weight="800" fill="#23264A"><text x="8" y="18" id="km-s1"></text><text x="8" y="34" id="km-s2"></text><text x="8" y="50" id="km-s3"></text></g>
+    </svg>
+    <div class="durum-satir"><span class="termo" id="km-termo"></span><span id="km-yazi"></span></div>
+    <div class="kutu mavi" style="margin-top:10px"><div class="etiket">Gerçek veriler: kuru havadaki her 10.000 molekülden yaklaşık</div>
+      <div class="veri-satirlar">
+        <div class="veri"><div class="sayi">7.808</div><div class="et">azot (N₂)</div></div>
+        <div class="veri"><div class="sayi">2.095</div><div class="et">oksijen (O₂)</div></div>
+        <div class="veri"><div class="sayi">${V.co2 ? Math.round(V.co2.son / 100) : 4}</div><div class="et">karbondioksit (CO₂)</div></div>
+      </div>
+      <div class="kaynak" style="margin-top:6px">Kaynak: ${kaynakBag('nasaFakt')} (azot, oksijen); ${kaynakBag('noaa')} (CO₂${V.co2 ? ', ' + V.co2.son_ay + ': ' + sayi(V.co2.son) + ' ppm' : ''}). Geri kalanın çoğu argondur.</div>
+    </div>
+    <div class="temsili">Benzetim: ısı dalgalarının sayısı ve hızı temsilidir. Hangi gazın ısıyı tuttuğu gerçektir.</div>`;
+  const molG = el.querySelector('#km-mol'), dalgaG = el.querySelector('#km-dalga');
+  let gaz = 'N2', say = { yakalanan: 0, geri: 0, gecen: 0 }, titresim = 0, uret = 0;
+  const dalgalar = [], bekleyen = [];
+  const sec = (k) => {
+    gaz = k; say = { yakalanan: 0, geri: 0, gecen: 0 };
+    molG.innerHTML = GAZ[k].ciz;
+    el.querySelectorAll('[data-gaz]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.gaz === k));
+    el.querySelector('#km-termo').innerHTML = termoSVG(GAZ[k].tutar ? 'sicak' : 'serin');
+    el.querySelector('#km-yazi').textContent = GAZ[k].tutar ? `${GAZ[k].ad} ısıyı yakalıyor ve her yöne geri saçıyor.` : `Isı, ${GAZ[k].ad} molekülünün içinden geçip gidiyor.`;
+  };
+  el.querySelectorAll('[data-gaz]').forEach((b) => (b.onclick = () => sec(b.dataset.gaz)));
+  sec('N2');
+  const yeniDalga = (x, y, vx, vy, molden) => {
+    const p = svgYap('path', { d: 'M-12 0 q3 -5 6 0 t6 0 t6 0 t6 0', stroke: '#FF6B3D', 'stroke-width': 2.6, fill: 'none', 'stroke-linecap': 'round' });
+    dalgaG.appendChild(p); dalgalar.push({ p, x, y, vx, vy, vurdu: molden });
+  };
+  dongu(el, (dt, t) => {
+    uret += dt;
+    if (uret > 0.55) { uret = 0; yeniDalga(MX - 50 + Math.random() * 100, 198, (Math.random() - 0.5) * 30, -95, false); }
+    for (let i = bekleyen.length - 1; i >= 0; i--) {
+      bekleyen[i] -= dt;
+      if (bekleyen[i] <= 0) { bekleyen.splice(i, 1); const a = Math.random() * Math.PI * 2; yeniDalga(MX + Math.cos(a) * 30, MY + Math.sin(a) * 30, Math.cos(a) * 95, Math.sin(a) * 95, true); }
+    }
+    for (let i = dalgalar.length - 1; i >= 0; i--) {
+      const d = dalgalar[i];
+      d.x += d.vx * dt; d.y += d.vy * dt;
+      if (!d.vurdu && Math.hypot(d.x - MX, d.y - MY) < 28) {
+        d.vurdu = true;
+        if (GAZ[gaz].tutar) { d.p.remove(); dalgalar.splice(i, 1); say.yakalanan++; titresim = 0.5; bekleyen.push(0.35); continue; }
+        say.gecen++;
+      }
+      if (d.y > 200) { if (d.vurdu) say.geri++; d.p.remove(); dalgalar.splice(i, 1); continue; }
+      if (d.y < -10 || d.x < -15 || d.x > 375) { d.p.remove(); dalgalar.splice(i, 1); continue; }
+      d.p.setAttribute('transform', `translate(${d.x.toFixed(1)} ${d.y.toFixed(1)}) rotate(${(Math.atan2(d.vy, d.vx) * 180 / Math.PI).toFixed(0)})`);
+    }
+    titresim = Math.max(0, titresim - dt);
+    const s = titresim > 0 ? Math.sin(t * 45) * 0.14 * (titresim / 0.5) : 0;
+    molG.setAttribute('transform', `scale(${(1 + s).toFixed(3)} ${(1 - s * 0.6).toFixed(3)})`);
+    el.querySelector('#km-s1').textContent = `Yakalanan ısı: ${say.yakalanan}`;
+    el.querySelector('#km-s2').textContent = `Yere geri dönen: ${say.geri}`;
+    el.querySelector('#km-s3').textContent = `İçinden geçip giden: ${say.gecen}`;
+  });
+}
+
+/* ==================== Biyoloji: bitkiler nasıl nefes alır? ==================== */
+function biyolojiDene(el) {
+  // Gündüz: fotosentez (CO₂ alır, O₂ verir) + solunum. Gece: yalnız solunum (O₂ alır, CO₂ verir).
+  const YAPRAK = [[150, 112], [212, 100], [140, 150], [222, 140], [181, 78]];
+  el.innerHTML = `<div class="secim"><button class="k-dugme" data-z="gunduz" aria-pressed="true">☀️ Gündüz</button><button class="k-dugme" data-z="gece" aria-pressed="false">🌙 Gece</button></div>
+    <svg class="sahne-svg" viewBox="0 0 360 220">
+      <rect width="360" height="220" id="by-gok" fill="#BFE6F5"/>
+      <g id="by-gunes" transform="translate(320 36)"><circle r="20" fill="#FFC93C" stroke="#23264A" stroke-width="2.5"/></g>
+      <g id="by-ay" transform="translate(320 36)" display="none"><path d="M6 -18 a19 19 0 1 0 12 30 a15 15 0 1 1 -12 -30z" fill="#FFF1B8" stroke="#23264A" stroke-width="2.5"/></g>
+      <path d="M0 196 Q90 186 180 194 T360 192 V220 H0Z" fill="#5FA352" stroke="#23264A" stroke-width="2.5"/>
+      <g stroke="#23264A" stroke-width="2.5">
+        <path d="M181 196 C178 160 184 120 181 84" fill="none" stroke="#1E8A52" stroke-width="6"/>
+        <path d="M181 84 C181 84 181 84 181 84" fill="none"/>
+        ${YAPRAK.map(([x, y], i) => `<path d="M181 ${y + 6} Q${(x + 181) / 2} ${y - 16} ${x} ${y}" fill="none" stroke="#1E8A52" stroke-width="4"/><ellipse cx="${x}" cy="${y}" rx="22" ry="12" fill="#2FB36F" transform="rotate(${x < 181 ? 20 : -20} ${x} ${y})"/>`).join('')}
+      </g>
+      <g id="by-par"></g>
+      <g transform="translate(10 12)"><rect width="128" height="44" rx="10" fill="#fff" stroke="#23264A" stroke-width="2"/>
+        <text x="8" y="17" font-size="10.5" font-weight="800" fill="#23264A">Bitkide biriken karbon</text>
+        <rect x="8" y="25" width="112" height="11" rx="5" fill="#E3E6EE"/><rect id="by-depo" x="8" y="25" width="40" height="11" rx="5" fill="#2FB36F"/></g>
+      <g font-size="11" font-weight="800" fill="#23264A"><circle cx="16" cy="70" r="7" fill="#8A90A8"/><text x="27" y="74">CO₂</text><circle cx="68" cy="70" r="7" fill="#4FB6E8"/><text x="79" y="74">O₂</text></g>
+    </svg>
+    <div class="durum-satir"><span class="termo" id="by-termo"></span><span id="by-yazi"></span></div>
+    <div class="temsili">Benzetim: parçacık sayıları ve biriken karbon temsilidir. Gündüz fotosentez ve solunum birlikte olur, gece yalnızca solunum olur.</div>`;
+  const parG = el.querySelector('#by-par'), depoR = el.querySelector('#by-depo');
+  let gunduz = true, depo = 40;
+  const sayac = { co2Al: 0, o2Ver: 0, co2Ver: 0, o2Al: 0 };
+  const zaman = (z) => {
+    gunduz = z === 'gunduz';
+    el.querySelectorAll('[data-z]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.z === z));
+    el.querySelector('#by-gok').setAttribute('fill', gunduz ? '#BFE6F5' : '#2B3066');
+    el.querySelector('#by-gunes').setAttribute('display', gunduz ? '' : 'none');
+    el.querySelector('#by-ay').setAttribute('display', gunduz ? 'none' : '');
+    el.querySelector('#by-termo').innerHTML = termoSVG(gunduz ? 'mutlu' : 'serin');
+    // Gece fotosentez durur: yoldaki fotosentez parçacıkları kaybolur
+    if (!gunduz) for (let i = par.length - 1; i >= 0; i--) if (par[i].foto) { par[i].g.remove(); par.splice(i, 1); }
+    el.querySelector('#by-yazi').textContent = gunduz ?'Gündüz: fotosentez + solunum. Bitki havadan aldığından daha az CO₂ veriyor.' : 'Gece: yalnız solunum. Bitki havaya biraz CO₂ veriyor.';
+  };
+  const par = [];
+  el.querySelectorAll('[data-z]').forEach((b) => (b.onclick = () => zaman(b.dataset.z)));
+  zaman('gunduz');
+  const kenar = () => (Math.random() < 0.5 ? [20 + Math.random() * 320, 85 + Math.random() * 20] : [Math.random() < 0.5 ? 10 : 350, 80 + Math.random() * 100]);
+  const yeni = (tur, iceri, foto) => {
+    const y = YAPRAK[Math.floor(Math.random() * YAPRAK.length)], d = kenar();
+    const g = svgYap('g'); g.innerHTML = `<circle r="7" fill="${tur === 'co2' ? '#8A90A8' : '#4FB6E8'}" stroke="#23264A" stroke-width="1.5"/>`;
+    parG.appendChild(g);
+    const [bx, by] = iceri ? d : y, [hx, hy] = iceri ? y : d;
+    // Bitkiden çıkan CO₂ çıktığı anda bitkideki karbondan düşülür; giren CO₂ yaprağa varınca eklenir
+    if (tur === 'co2' && !iceri) depo = Math.max(0, depo - 1.2);
+    par.push({ g, x: bx, y: by, hx, hy, tur, iceri, foto });
+  };
+  const oran = { co2Al: 2.6, o2Ver: 2.6, co2Ver: 0.5, o2Al: 0.5 }, birik = { co2Al: 0, o2Ver: 0, co2Ver: 0, o2Al: 0 };
+  dongu(el, (dt) => {
+    for (const k in oran) {
+      if (!gunduz && (k === 'co2Al' || k === 'o2Ver')) continue;
+      birik[k] += dt * oran[k];
+      if (birik[k] >= 1) { birik[k] -= 1; yeni(k.startsWith('co2') ? 'co2' : 'o2', k.endsWith('Al'), k === 'co2Al' || k === 'o2Ver'); }
+    }
+    for (let i = par.length - 1; i >= 0; i--) {
+      const p = par[i], dx = p.hx - p.x, dy = p.hy - p.y, d = Math.hypot(dx, dy);
+      if (d < 3) {
+        if (p.tur === 'co2' && p.iceri) depo = Math.min(112, depo + 1.2);
+        p.g.remove(); par.splice(i, 1); continue;
+      }
+      p.x += dx / d * 55 * dt; p.y += dy / d * 55 * dt;
+      p.g.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
+    }
+    depoR.setAttribute('width', depo.toFixed(1));
+  });
+}
+
+/* ==================== Coğrafya: kutuplar neden soğuk? ==================== */
+function cografyaDene(el) {
+  // Ekinoks günü öğle vakti, enlem φ'de Güneş'in yüksekliği 90° − φ. Aynı ışık demeti yere 1 / cos φ kat geniş yayılır.
+  const MAX = 85, isaret = [[0, 'Ekvator'], [40, 'Ankara<br>40°'], [66.6, 'Kuzey Kutup<br>Dairesi']];
+  el.innerHTML = `<svg class="sahne-svg" viewBox="0 0 380 230">
+      <rect width="380" height="230" fill="#DDF3FF"/>
+      <defs><clipPath id="cg-kes"><rect x="194" y="8" width="178" height="214" rx="10"/></clipPath></defs>
+      <g id="cg-sol"></g>
+      <rect x="194" y="8" width="178" height="214" rx="10" fill="#BFE6F5" stroke="#23264A" stroke-width="2.5"/>
+      <g clip-path="url(#cg-kes)"><polygon id="cg-demet" fill="#FFE36B" opacity=".75"/><rect x="194" y="180" width="178" height="50" fill="#5FA352"/><line id="cg-iz" y1="180" y2="180" stroke="#FF6B3D" stroke-width="6" stroke-linecap="round"/></g>
+      <rect x="194" y="8" width="178" height="214" rx="10" fill="none" stroke="#23264A" stroke-width="2.5"/>
+      <text x="283" y="26" text-anchor="middle" font-size="11.5" font-weight="800" fill="#23264A">Yakından bakınca</text>
+      <text x="283" y="203" text-anchor="middle" font-size="11" font-weight="800" fill="#fff" id="cg-iz-yazi"></text>
+    </svg>
+    <div class="kontrol"><span>Enlem: kuzeye doğru git</span><span class="deger"></span></div>
+    <input class="tam-kaydirici" type="range" min="0" max="${MAX}" step="1" value="40" aria-label="Enlem">
+    <div class="isaretler">${isaret.map(([v, ad]) => `<span style="left:${v / MAX * 100}%">${ad}</span>`).join('')}</div>
+    <div class="durum-satir"><span class="termo" id="cg-termo"></span><span id="cg-yazi"></span></div>
+    <div class="temsili">Hesap: ilkbahar ve sonbahar ekinoksunda (20–21 Mart, 22–23 Eylül) öğle vakti, havayı ve bulutları saymadan. Başka günlerde Dünya'nın eksen eğikliği yüzünden açı değişir.</div>`;
+  // Sol: Dünya ve paralel güneş ışınları
+  const CX = 100, CY = 118, R = 74;
+  const sol = el.querySelector('#cg-sol');
+  let isinlar = '';
+  for (let y = CY - 66; y <= CY + 66; y += 22) { const x = CX - Math.sqrt(R * R - (y - CY) ** 2); isinlar += `<line x1="4" x2="${x.toFixed(1)}" y1="${y}" y2="${y}" stroke="#FFC93C" stroke-width="3" stroke-dasharray="7 5"/>`; }
+  sol.innerHTML = `${isinlar}<text x="6" y="22" font-size="11.5" font-weight="800" fill="#23264A">☀️ Güneş ışığı</text>
+    <circle cx="${CX}" cy="${CY}" r="${R}" fill="#4FB6E8" stroke="#23264A" stroke-width="3"/>
+    <path d="M${CX - 10} ${CY - R + 2} a${R} ${R} 0 0 1 20 0z" fill="#fff"/>
+    <line x1="${CX - R}" x2="${CX + R}" y1="${CY}" y2="${CY}" stroke="#23264A" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="${CX + 4}" y="${CY - 4}" font-size="10" font-weight="800" fill="#23264A">Ekvator</text>
+    <path id="cg-enlem" fill="none" stroke="#FF6B3D" stroke-width="2" stroke-dasharray="4 3"/>
+    <circle id="cg-nokta" r="6.5" fill="#FF6B3D" stroke="#23264A" stroke-width="2.5"/>`;
+  const giris = el.querySelector('input');
+  const yaz = () => {
+    const f = +giris.value, r = f * Math.PI / 180, cos = Math.cos(r);
+    el.querySelector('.deger').textContent = `${f}° K`;
+    const px = CX - R * cos, py = CY - R * Math.sin(r);
+    const n = el.querySelector('#cg-nokta'); n.setAttribute('cx', px.toFixed(1)); n.setAttribute('cy', py.toFixed(1));
+    el.querySelector('#cg-enlem').setAttribute('d', `M${px.toFixed(1)} ${py.toFixed(1)} H${(CX + R * cos).toFixed(1)}`);
+    // Sağ: yer yatay, ışık 90° − φ yükseklikten geliyor
+    const W = 34, L = W / cos, QX = 283, YER = 180, a = (90 - f) * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a);
+    const A = [QX - L / 2, YER], B = [QX + L / 2, YER], U = 400;
+    el.querySelector('#cg-demet').setAttribute('points', [A, B, [B[0] - U * dx, B[1] - U * dy], [A[0] - U * dx, A[1] - U * dy]].map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '));
+    const iz = el.querySelector('#cg-iz'); iz.setAttribute('x1', A[0].toFixed(1)); iz.setAttribute('x2', B[0].toFixed(1));
+    el.querySelector('#cg-iz-yazi').textContent = `Işığın düştüğü yer: ${sayi(1 / cos, 1)} kat`;
+    el.querySelector('#cg-termo').innerHTML = termoSVG(f < 23.5 ? 'sicak' : f < 55 ? 'mutlu' : 'serin');
+    el.querySelector('#cg-yazi').textContent = f === 0 ? 'Güneş tam tepede: ışık en küçük alana düşüyor, her metrekare en çok ışığı alıyor.' : `Aynı ışık ${sayi(1 / cos, 1)} kat geniş bir alana yayılıyor. Her metrekareye ekvatordaki ışığın %${Math.round(cos * 100)} kadarı düşüyor.`;
+  };
+  giris.oninput = yaz; yaz();
+}
+
+/* =====================================================================
+   2. ZAMAN YOLU
+   ===================================================================== */
+const OLAYLAR = [
+  { id: 'fourier', yil: 1824, baslik: "Atmosfer Dünya'yı ısıtıyor mu?", kim: 'Joseph Fourier', k: ['weart'],
+    ipucu: 'Fourier neyi merak etti? Atmosfer olmasaydı Dünya nasıl olurdu?', ilgili: [['temel-kavramlar.html#iklim', 'ampul', 'Bilgi Köşesi: Sera etkisi']] },
+  { id: 'foote', yil: 1856, baslik: 'Güneşte ısınan cam silindirler', kim: 'Eunice Foote', k: ['foote'],
+    ipucu: 'Foote deneyinde ne kullandı, ne buldu? Bu buluş neden uzun yıllar pek bilinmedi?', ilgili: [['#kimya', 'molekul', 'Kimya: Hangi gaz ısıyı tutar?']] },
+  { id: 'tyndall', yil: 1859, baslik: 'Isıyı tutan gazlar', kim: 'John Tyndall', k: ['weart'],
+    ipucu: 'Tyndall hangi gazların ısıyı tuttuğunu buldu? Yukarıdaki Kimya denemesine bakabilirsin.', ilgili: [['#kimya', 'molekul', 'Kimya: Hangi gaz ısıyı tutar?']] },
+  { id: 'arrhenius', yil: 1896, baslik: 'CO₂ ve sıcaklık hesabı', kim: 'Svante Arrhenius', k: ['weart'],
+    ipucu: 'Arrhenius neyi hesapladı? O zamanlar bilgisayar yoktu, hesabı nasıl yaptı?', ilgili: [['temel-kavramlar.html#iklim', 'ampul', 'Bilgi Köşesi: Sera etkisi']] },
+  { id: 'callendar', yil: 1938, baslik: 'Dünya ısınıyor olabilir', kim: 'Guy Stewart Callendar', k: ['weart'],
+    ipucu: 'Callendar ölçümlere bakarak ne fark etti? Çevresindekiler ona inandı mı?', ilgili: [['zaman-makinesi.html#sicaklik', 'grafik', 'Zaman Makinesi: Sıcaklık']] },
+  { id: 'keeling', yil: 1958, baslik: 'CO₂ ölçümleri başladı', kim: 'Charles David Keeling · Mauna Loa, Hawaii', k: ['weart', 'noaa'],
+    ipucu: 'Keeling nerede, neyi ölçmeye başladı? Ölçümler bugün hâlâ sürüyor mu?', ilgili: [['zaman-makinesi.html#co2', 'grafik', 'Zaman Makinesi: Keeling eğrisi']] },
+  { id: 'ozon', yil: 1985, baslik: 'Ozon deliği bulundu', kim: 'Joseph Farman, Brian Gardiner, Jonathan Shanklin · Antarktika', k: ['farman'],
+    ipucu: 'Ozon deliği nerede bulundu? Dikkat: ozon deliği ile küresel ısınma farklı konular; farkını anlat.', ilgili: [['zaman-makinesi.html#ozon', 'grafik', 'Zaman Makinesi: Ozon deliği'], ['oyunlar/buzul-dedektifi.html', 'buzulDedektif', 'Buzul Dedektifi']] },
+  { id: 'montreal', yil: 1987, baslik: 'Montreal Protokolü', kim: 'Ozon tabakasını koruma anlaşması', k: ['unep'],
+    ipucu: 'Ülkeler neyi yasaklamaya karar verdi? Bu anlaşma neden başarılı sayılıyor?', ilgili: [['zaman-makinesi.html#ozon', 'grafik', 'Zaman Makinesi: Ozon deliği']] },
+  { id: 'ipcc', yil: 1988, baslik: 'IPCC kuruldu', kim: 'Hükümetlerarası İklim Değişikliği Paneli', k: ['ipcc', 'weart'],
+    ipucu: 'IPCC ne iş yapar? Raporlarını kimler yazar?', ilgili: [['guncel-veriler.html', 'grafik', 'Güncel Veriler']] },
+  { id: 'rio', yil: 1992, baslik: 'Rio Yer Zirvesi', kim: 'BM İklim Değişikliği Çerçeve Sözleşmesi', k: ['unfccc'],
+    ipucu: "Rio'da hangi sözleşme imzaya açıldı? COP toplantıları nereden çıktı?", ilgili: [['temel-kavramlar.html#surdurulebilir', 'ampul', 'Bilgi Köşesi: Sürdürülebilir Kalkınma']] },
+  { id: 'kyoto', yil: 1997, baslik: 'Kyoto Protokolü', kim: 'Sera gazlarını azaltma sözü', k: ['kyoto'],
+    ipucu: 'Kyoto Protokolü ülkelerden ne istedi?', ilgili: [['temel-kavramlar.html#ayakizi', 'ampul', 'Bilgi Köşesi: Karbon Ayak İzi']] },
+  { id: 'paris', yil: 2015, baslik: 'Paris Anlaşması', kim: 'COP21 · Paris', k: ['paris'],
+    ipucu: "Paris Anlaşması'nın sıcaklık hedefi ne? Ülkeler neye söz verdi?", ilgili: [['zaman-makinesi.html#sicaklik', 'grafik', 'Zaman Makinesi: Sıcaklık']] },
+  { id: 'turkiye', yil: 2021, baslik: "Türkiye Paris Anlaşması'nı onayladı", kim: '2053 net sıfır emisyon hedefi', k: ['tr'],
+    ipucu: "Türkiye neye söz verdi? 2053 net sıfır ne demek? (İklims 3D'deki hedefle aynı.)", ilgili: [['oyunlar/iklims-3d.html', 'oyun', 'İklims 3D']] },
+  { id: 'birbucuk', yil: 2024, baslik: "Bir yılın ortalaması 1,5 °C'yi aştı", kim: 'Sanayi öncesine göre yaklaşık 1,55 °C (WMO)', k: ['wmo'],
+    ipucu: '1,5 °C neden önemli bir sınır? Tek bir yılın aşmasıyla uzun yılların ortalaması arasındaki farkı anlat.', ilgili: [['guncel-veriler.html', 'grafik', 'Güncel Veriler'], ['zaman-makinesi.html#sicaklik', 'grafik', 'Zaman Makinesi: Sıcaklık']] },
+  { id: 'cop31', yil: 2026, baslik: "COP31 Antalya'da", kim: 'BM İklim Değişikliği Konferansı · Türkiye', k: ['unfcccAna'],
+    ipucu: "COP31'de neler konuşuldu? Güncel Veriler sayfasındaki COP31 kartıyla aynı bilgiyi kullanabilirsin.", ilgili: [['guncel-veriler.html', 'grafik', 'Güncel Veriler: COP31']] },
+];
+
+/* ---------- Olay çizimleri (200 × 130) ---------- */
+const cerceve = (ic, zemin) => `<svg viewBox="0 0 200 130" fill="none" stroke="#23264A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="200" height="130" fill="${zemin}" stroke="none"/>${ic}</svg>`;
+const gunes = (x, y, r = 14) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFC93C"/>`;
+const termometre = (x, y, h, dolu) => `<rect x="${x - 6}" y="${y}" width="12" height="${h}" rx="6" fill="#fff"/><rect x="${x - 2.5}" y="${y + h - dolu}" width="5" height="${dolu}" fill="#FF6B3D" stroke="none"/><circle cx="${x}" cy="${y + h + 5}" r="9" fill="#FF6B3D"/>`;
+const belge = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-32" y="-40" width="64" height="80" rx="5" fill="#fff"/><path d="M-22 -26 h44 M-22 -14 h44 M-22 -2 h36 M-22 10 h40"/></g>`;
+const dalga = (x, y, uz = 4) => `<path d="M${x} ${y}${' q4 -6 8 0 t8 0'.repeat(uz / 2)}" stroke="#FF6B3D"/>`;
+const CIZIM = {
+  fourier: () => cerceve(`${gunes(28, 28, 16)}<path d="M48 36 L86 58 M46 50 L82 70" stroke="#FFC93C" stroke-dasharray="6 5"/><circle cx="128" cy="72" r="46" stroke="#8FDBFF" stroke-width="10" opacity=".8"/><circle cx="128" cy="72" r="34" fill="#4FB6E8"/><path d="M106 60 c6 -8 16 -8 18 0 c2 6 -6 9 -10 13 M134 48 c9 0 15 6 16 12 c-6 2 -10 -2 -14 2 c-4 3 -8 -2 -6 -6z M134 86 c5 -2 11 0 12 4 c-4 6 -9 8 -14 7z" fill="#2FB36F"/><text x="176" y="122" font-size="11" font-weight="800" fill="#23264A" stroke="none" text-anchor="end">atmosfer</text>`, '#DDF3FF'),
+  foote: () => cerceve(`${gunes(30, 26, 15)}<g><rect x="62" y="34" width="34" height="74" rx="8" fill="#fff" opacity=".9"/>${termometre(79, 50, 40, 14)}<text x="79" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#23264A" stroke="none">hava</text></g><g><rect x="122" y="34" width="34" height="74" rx="8" fill="#E3E6EE"/>${termometre(139, 50, 40, 32)}<text x="139" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#23264A" stroke="none">CO₂</text></g>`, '#FFF1B8'),
+  tyndall: () => cerceve(`<path d="M14 96 l10 -24 l10 24z" fill="#FF6B3D"/><path d="M19 96 l5 -12 l5 12z" fill="#FFC93C" stroke="none"/><rect x="44" y="46" width="112" height="36" rx="18" fill="#DDF3FF"/><text x="100" y="69" text-anchor="middle" font-size="13" font-weight="800" fill="#23264A" stroke="none">CO₂</text>${dalga(28, 56)}${dalga(28, 72)}${dalga(160, 64)}<circle cx="186" cy="64" r="10" fill="#fff"/><path d="M186 64 l5 -5"/>`, '#F4F6FA'),
+  arrhenius: () => cerceve(`<g transform="rotate(-6 92 66)"><rect x="40" y="18" width="104" height="96" rx="5" fill="#fff"/><g font-size="13" font-weight="800" fill="#23264A" stroke="none" font-family="Georgia, serif"><text x="52" y="44">CO₂ × 2</text><text x="52" y="66">→ °C ?</text><text x="52" y="90" font-size="10.5">∑ ∫ ÷ ×</text></g></g><path d="M150 108 l30 -52 l8 5 l-30 52 l-10 4z" fill="#FFC93C"/>`, '#FFF8EC'),
+  callendar: () => cerceve(`<rect x="34" y="64" width="72" height="48" fill="#C99A55"/><rect x="80" y="26" width="14" height="40" fill="#8A5A34"/><g fill="#B8BDCB" stroke="none"><circle cx="90" cy="16" r="8"/><circle cx="104" cy="10" r="10"/><circle cx="120" cy="8" r="7"/></g><path d="M44 78 h12 v12 h-12z M64 78 h12 v12 h-12z" fill="#FFF1B8"/><rect x="0" y="112" width="200" height="18" fill="#8A5A34" stroke="none"/>${termometre(160, 22, 66, 46)}`, '#FFE1D6'),
+  keeling: () => cerceve(`<path d="M0 118 L70 44 L130 118z" fill="#8A7B6C"/><path d="M56 59 L70 44 L84 59 l-8 4 l-6 -6 l-6 6z" fill="#fff"/><rect x="62" y="30" width="16" height="14" fill="#fff"/><path d="M70 30 V18 M66 18 h8"/><path d="M110 104 l8 -6 l6 4 l8 -9 l6 4 l8 -10 l6 4 l8 -11 l6 3 l8 -12 l6 3 l8 -14" stroke="#FF6B3D" stroke-width="3"/><path d="M108 108 h88 M108 108 V36" stroke-width="2"/>`, '#DDF3FF'),
+  ozon: () => cerceve(`<circle cx="100" cy="66" r="54" fill="#7DBBEB"/><circle cx="100" cy="66" r="30" fill="#6C4BC9" opacity=".75"/><path d="M84 58 c6 -12 22 -14 32 -6 c8 6 6 16 -2 20 c-6 4 -14 2 -20 6 c-8 0 -14 -10 -10 -20z" fill="#fff"/><text x="190" y="122" text-anchor="end" font-size="11" font-weight="800" fill="#fff" stroke="none">Antarktika</text>`, '#23264A'),
+  montreal: () => cerceve(`<path d="M10 40 Q100 -6 190 40" stroke="#4FB6E8" stroke-width="8" opacity=".8"/><rect x="74" y="44" width="40" height="70" rx="6" fill="#E3E6EE"/><rect x="84" y="32" width="20" height="12" fill="#B8BDCB"/><path d="M104 36 h12" /><g fill="#B8BDCB" stroke="none"><circle cx="124" cy="34" r="3"/><circle cx="132" cy="30" r="2.5"/><circle cx="132" cy="40" r="2.5"/></g><path d="M60 50 L130 112 M130 50 L60 112" stroke="#E63946" stroke-width="8"/>`, '#FFF1B8'),
+  ipcc: () => cerceve(`<rect x="58" y="44" width="86" height="72" rx="4" fill="#E3E6EE"/><rect x="52" y="38" width="86" height="72" rx="4" fill="#F4F6FA"/><rect x="46" y="32" width="86" height="72" rx="4" fill="#fff"/><text x="89" y="56" text-anchor="middle" font-size="14" font-weight="800" fill="#23264A" stroke="none">IPCC</text><path d="M58 70 h62 M58 80 h62 M58 90 h44"/><circle cx="160" cy="34" r="20" fill="#4FB6E8"/><path d="M148 28 c4 -5 10 -5 12 0 c1 4 -4 6 -7 9 M163 20 c6 0 10 4 11 8 c-4 1 -7 -1 -9 1z" fill="#2FB36F"/>`, '#DDF5E7'),
+  rio: () => cerceve(`<circle cx="100" cy="66" r="30" fill="#4FB6E8"/><path d="M84 58 c5 -6 12 -6 14 0 c2 5 -5 7 -8 10 M104 44 c7 0 12 5 13 10 c-5 2 -8 -2 -12 2z M104 80 c4 -2 9 0 10 3 c-3 5 -7 7 -11 6z" fill="#2FB36F"/>${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2; return `<circle cx="${(100 + Math.cos(a) * 50).toFixed(1)}" cy="${(66 + Math.sin(a) * 50).toFixed(1)}" r="7" fill="${['#FFC93C', '#FF6B3D', '#2FB36F', '#fff'][i % 4]}"/>`; }).join('')}`, '#FFF8EC'),
+  kyoto: () => cerceve(`${belge(86, 66, -4)}<circle cx="114" cy="92" r="14" fill="#E63946"/><path d="M107 92 l5 5 l9 -10" stroke="#fff" stroke-width="3"/><path d="M146 112 l30 -52 l8 5 l-30 52 l-10 4z" fill="#4FB6E8"/>`, '#F4F6FA'),
+  paris: () => cerceve(`${belge(70, 66, -3)}${termometre(150, 14, 84, 50)}<path d="M162 48 h18 M162 34 h18" stroke-dasharray="3 3"/><g font-size="10.5" font-weight="800" fill="#23264A" stroke="none"><text x="184" y="38">2</text><text x="184" y="52">1,5</text></g>`, '#DDF3FF'),
+  turkiye: () => cerceve(`<rect x="40" y="30" width="120" height="62" rx="10" fill="#fff"/><text x="100" y="72" text-anchor="middle" font-size="30" font-weight="800" fill="#23264A" stroke="none" font-family="'Baloo 2', sans-serif">2053</text><path d="M96 92 V118 M104 92 V118"/><path d="M146 26 C146 10 160 2 176 2 C176 18 164 26 146 26z" fill="#2FB36F"/><text x="58" y="48" font-size="11" font-weight="800" fill="#2FB36F" stroke="none">net 0</text>`, '#DDF5E7'),
+  birbucuk: () => cerceve(`${termometre(100, 10, 92, 60)}<path d="M60 52 H140" stroke="#E63946" stroke-dasharray="6 4"/><text x="146" y="56" font-size="13" font-weight="800" fill="#E63946" stroke="none">1,5 °C</text>${gunes(34, 30, 16)}`, '#FFE1D6'),
+  cop31: () => cerceve(`${gunes(170, 26, 14)}<path d="M0 96 q12 -6 24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 t24 0 V130 H0z" fill="#4FB6E8"/><rect x="52" y="44" width="92" height="50" rx="4" fill="#fff"/><rect x="62" y="30" width="72" height="18" rx="4" fill="#2FB36F"/><text x="98" y="44" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" stroke="none">COP31</text><path d="M66 62 h10 v22 h-10z M90 62 h10 v22 h-10z M114 62 h10 v22 h-10z" fill="#DDF3FF"/><path d="M24 96 C22 70 26 52 30 40" stroke="#8A5A34" stroke-width="4"/><path d="M30 40 q-14 -4 -22 6 M30 40 q12 -10 24 -2 M30 40 q-4 -12 -16 -14 M30 40 q10 0 14 12" stroke="#1E8A52" stroke-width="4"/>`, '#F8E7B0'),
+};
+const cizim = (o) => (CIZIM[o.id] ? CIZIM[o.id]() : `<div style="padding:20px;display:grid;place-items:center">${ikonSVG('kumsaati')}</div>`);
+
+/* ---------- Sıcaklık ve CO₂ (o yıl) ---------- */
+const sicaklik = (yil) => { if (!V.sicaklik) return null; const i = V.sicaklik.yillar.indexOf(yil); return i >= 0 ? V.sicaklik.degerler[i] : null; };
+function seritRenk(a) {
+  if (a === null) return '#C9CED9';
+  const beyaz = [247, 247, 247], hedef = a < 0 ? [33, 102, 172] : [178, 24, 43], t = Math.min(1, a < 0 ? -a / 0.5 : a / 1.2);
+  return `rgb(${beyaz.map((v, i) => Math.round(v + (hedef[i] - v) * t)).join(',')})`;
+}
+$('olcek').style.background = `linear-gradient(90deg, ${[-0.5, -0.25, 0, 0.3, 0.6, 0.9, 1.2].map(seritRenk).join(', ')})`;
+
+/* ---------- Yol ---------- */
+const ARA = 150, KENAR = 90, YOLY = 120, H = 190;
+const xs = OLAYLAR.map((_, i) => KENAR + i * ARA), W = KENAR * 2 + (OLAYLAR.length - 1) * ARA;
+const yolIc = $('yol-ic'), yolSvg = svgYap('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+yolIc.style.width = W + 'px';
+yolIc.prepend(yolSvg);
+(function yolCiz() {
+  const sonYil = V.sicaklik ? V.sicaklik.yillar[V.sicaklik.yillar.length - 1] : 2025;
+  let ic = `<defs><clipPath id="yol-kes"><rect x="20" y="${YOLY}" width="${W - 40}" height="22" rx="11"/></clipPath></defs><g clip-path="url(#yol-kes)"><rect x="20" y="${YOLY}" width="${xs[0] - 20}" height="22" fill="#C9CED9"/>`;
+  for (let i = 0; i < OLAYLAR.length - 1; i++) {
+    const y0 = OLAYLAR[i].yil, y1 = OLAYLAR[i + 1].yil, x0 = xs[i], gen = (xs[i + 1] - x0) / (y1 - y0);
+    for (let y = y0; y < y1; y++) ic += `<rect x="${(x0 + (y - y0) * gen).toFixed(2)}" y="${YOLY}" width="${(gen + 0.6).toFixed(2)}" height="22" fill="${seritRenk(sicaklik(y))}"/>`;
+  }
+  ic += `<rect x="${xs[xs.length - 1]}" y="${YOLY}" width="${W - xs[xs.length - 1]}" height="22" fill="${seritRenk(sicaklik(sonYil))}"/></g>`;
+  ic += `<rect x="20" y="${YOLY}" width="${W - 40}" height="22" rx="11" fill="none" stroke="#23264A" stroke-width="3"/>`;
+  yolSvg.innerHTML = ic;
+  OLAYLAR.forEach((o, i) => {
+    const g = svgYap('g', { class: 'durak', transform: `translate(${xs[i]} ${YOLY + 11})`, tabindex: '-1', role: 'button', 'aria-label': `${o.yil}: ${o.baslik}` });
+    g.innerHTML = `<circle class="halka" r="14" fill="#fff" stroke="#23264A" stroke-width="3"/><text class="tik" y="5" text-anchor="middle" font-size="14" font-weight="800" fill="#1E8A52" display="none">✓</text>
+      <text y="44" text-anchor="middle" font-family="'Baloo 2', sans-serif" font-size="19" font-weight="800" fill="#23264A">${o.yil}</text>`;
+    g.addEventListener('click', () => sec(i));
+    yolSvg.appendChild(g);
+  });
+})();
+
+/* ---------- İlerleme (yalnızca bu cihazda) ---------- */
+const KAYIT = 'iklimsitesi_baslamadan';
+const kayit = Object.assign({ gorulen: [] }, JSON.parse(localStorage.getItem(KAYIT) || '{}'));
+const kaydet = () => localStorage.setItem(KAYIT, JSON.stringify(kayit));
+function ilerlemeYaz() {
+  const n = OLAYLAR.filter((o) => kayit.gorulen.includes(o.id)).length, tamam = n === OLAYLAR.length;
+  $('sayac').textContent = `${n} / ${OLAYLAR.length} durak gezildi`;
+  $('dolum').style.width = `${n / OLAYLAR.length * 100}%`;
+  $('rozet-yazi').textContent = tamam ? '🏅 Zaman Yolcusu rozetini kazandın!' : 'Hepsini gez: Zaman Yolcusu rozeti';
+  $('ilerleme').classList.toggle('kazanildi', tamam);
+  yolSvg.querySelectorAll('.durak').forEach((g, i) => { const gor = kayit.gorulen.includes(OLAYLAR[i].id); g.querySelector('.tik').setAttribute('display', gor && i !== simdiki ? '' : 'none'); });
+}
+
+/* ---------- Durak seçimi ---------- */
+const termoEl = $('yol-termo');
+let simdiki = -1, sonDurum = '';
+function sec(i, kaydir = true) {
+  if (i < 0 || i >= OLAYLAR.length) return;
+  const o = OLAYLAR[i], m = (M.olaylar || {})[o.id] || {};
+  const ilk = simdiki < 0;
+  simdiki = i;
+  // Termo yürür
+  if (!ilk) { termoEl.classList.add('yuruyor'); clearTimeout(sec.t); sec.t = setTimeout(() => termoEl.classList.remove('yuruyor'), 700); }
+  termoEl.style.left = (xs[i] - 37) + 'px'; termoEl.style.top = (YOLY - 70) + 'px';
+  yolSvg.querySelectorAll('.durak').forEach((g, j) => { const c = g.querySelector('.halka'); c.setAttribute('r', j === i ? 17 : 14); c.setAttribute('fill', j === i ? '#FFC93C' : kayit.gorulen.includes(OLAYLAR[j].id) ? '#DDF5E7' : '#fff'); });
+  if (kaydir) { const kutu = $('yol-kutu'); kutu.scrollTo({ left: xs[i] - kutu.clientWidth / 2, behavior: ilk ? 'auto' : 'smooth' }); }
+  // Kart
+  $('dk-cizim').innerHTML = cizim(o);
+  $('dk-yil').innerHTML = `${o.yil}`;
+  $('dk-baslik').textContent = (m.baslik && m.baslik.trim()) || o.baslik;
+  $('dk-kim').textContent = o.kim;
+  metinKoy($('dk-metin'), m.metin, '2–4 cümle: Ne oldu? Neden önemliydi? İpucu: ' + o.ipucu);
+  // O yıl: CO₂ ve sıcaklık
+  let co2;
+  if (!V.co2) co2 = null;
+  else { const j = V.co2.yillar.indexOf(o.yil);
+    if (j >= 0) co2 = [`${sayi(V.co2.degerler[j])} ppm`, `Havadaki CO₂ (${o.yil} ortalaması)`];
+    else if (o.yil > V.co2.yillar[V.co2.yillar.length - 1]) co2 = [`${sayi(V.co2.son)} ppm`, `Havadaki CO₂ (${V.co2.son_ay})`];
+    else if (o.yil === 1958) co2 = ['Başlıyor', "Mauna Loa'da düzenli CO₂ ölçümü bu yıl başladı"];
+    else co2 = ['Ölçülmüyordu', 'Havadaki CO₂ henüz düzenli ölçülmüyordu', true]; }
+  const a = sicaklik(o.yil), sonYil = V.sicaklik ? V.sicaklik.yillar[V.sicaklik.yillar.length - 1] : 0;
+  const sic = !V.sicaklik ? null : a !== null ? [`${isaretli(a)} °C`, `Dünya, 1951–1980 ortalamasına göre`] : o.yil > sonYil ? ['Yıl bitmedi', `${o.yil} ortalaması henüz hesaplanmadı`, true] : ['Kayıt yok', "NASA'nın küresel sıcaklık kaydı 1880'de başlıyor", true];
+  const kutu = (el, v, k) => { el.className = 'veri' + (v && v[2] ? ' yok' : ''); el.innerHTML = v ? `<div class="sayi">${v[0]}</div><div class="et">${v[1]}</div><div class="kaynak">Kaynak: ${kaynakBag(k)}</div>` : ''; el.hidden = !v; };
+  kutu($('dk-co2'), co2, 'noaa'); kutu($('dk-sic'), sic, 'nasa');
+  const durum = a === null ? (o.yil > sonYil && V.sicaklik ? 'sicak' : 'mutlu') : a < 0 ? 'serin' : a < 0.5 ? 'mutlu' : 'sicak';
+  if (durum !== sonDurum) { termoEl.innerHTML = termoSVG(durum); $('dk-termo').innerHTML = termoSVG(durum); sonDurum = durum; }
+  // İlgili ve kaynaklar
+  $('dk-ilgili').innerHTML = 'Bununla ilgili: ' + o.ilgili.map(([h, ik, ad]) => `<a href="${h}"><span class="ikon">${ikonSVG(ik)}</span>${ad}</a>`).join('');
+  const kk = $('dk-kaynak');
+  kk.innerHTML = `<div>Tarih ve başlık kaynağı: ${o.k.map(kaynakBag).join('; ')}</div><div style="margin-top:4px"></div>`;
+  kaynakKoy(kk.lastChild, m.kaynak);
+  $('onceki').disabled = i === 0; $('sonraki').disabled = i === OLAYLAR.length - 1;
+  if (!kayit.gorulen.includes(o.id)) { kayit.gorulen.push(o.id); kaydet(); }
+  ilerlemeYaz();
+}
+$('onceki').onclick = () => sec(simdiki - 1);
+$('sonraki').onclick = () => sec(simdiki + 1);
+$('yol-kutu').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); sec(simdiki + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); sec(simdiki - 1); }
+});
+/* Adresle durak açma: baslamadan-once.html#tarih-1958 */
+function hashAc() {
+  const m = location.hash.match(/^#tarih-(\d{4})$/);
+  if (!m) return false;
+  const i = OLAYLAR.findIndex((o) => o.yil === +m[1]);
+  if (i < 0) return false;
+  sec(i); $('tarih').scrollIntoView({ behavior: 'smooth' });
+  return true;
+}
+window.addEventListener('hashchange', hashAc);
+if (!hashAc()) sec(0);
+</script>
+</body>
+</html>
