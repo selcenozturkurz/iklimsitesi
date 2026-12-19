@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Laboratuvar · iklimsitesi (taslak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="oyunlar/oyun.css">
+<script src="ortak.js"></script>
+<script src="kutuphane/three.min.js"></script>
+<script src="oyunlar/oyun.js"></script>
+<script src="oyunlar/oyun3d.js"></script>
+<script src="lab-ortamlar.js"></script>
+<script src="lab-metinleri.js"></script>
+<style>
+  [hidden] { display: none !important; }
+  .taslak-not { flex: none; background: var(--murekkep); color: #fff; text-align: center; font-size: 12.5px; padding: 4px; }
+  .lab-ana { flex: 1; min-height: 0; display: flex; }
+  .lab-ana .sahne { flex: 1; min-width: 0; background: #CFEFFF; cursor: grab; }
+  .lab-ana .sahne:active { cursor: grabbing; }
+  .panel { width: 400px; flex: none; overflow-y: auto; background: #FFFDF7; border-left: 3px solid var(--murekkep); padding: 0 0 24px; -webkit-user-select: text; user-select: text; }
+  .ortam-dugme { border: 3px solid var(--murekkep); border-radius: 999px; padding: 4px 12px; font-weight: 800; background: var(--gunes-acik); white-space: nowrap; }
+
+  /* Sekmeler */
+  .sekmeler { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; padding: 10px 12px; background: #FFFDF7; border-bottom: 2px dashed rgba(35,38,74,.2); }
+  .sekmeler button { flex: 1; border: 3px solid var(--murekkep); border-radius: 999px; padding: 6px 8px; font-weight: 800; background: #fff; font-size: 15px; }
+  .sekmeler button[aria-selected="true"] { background: var(--murekkep); color: #fff; }
+  .sekmeler button:disabled { opacity: .4; cursor: default; }
+  .bolum { padding: 12px 14px 0; display: grid; gap: 12px; }
+  .bolum h3 { font-size: 20px; display: flex; align-items: center; gap: 8px; }
+  .not { font-size: 13px; color: var(--soluk); font-weight: 700; }
+  .not a { color: inherit; }
+  .yer { font-weight: 700; color: var(--soluk); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(35,38,74,.05) 8px 16px); border-radius: 10px; padding: 6px 9px; margin: 0; font-size: 14px; }
+  .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 11.5px; margin-right: 4px; }
+  .metin p { margin: 0 0 6px; font-weight: 700; }
+
+  /* Kur */
+  .grup-bas { font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .grup-bas i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--murekkep); display: inline-block; }
+  .turler { display: grid; gap: 6px; }
+  .tur { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 8px; background: #fff; border: 2.5px solid var(--murekkep); border-radius: 14px; padding: 5px 8px; }
+  .tur .em { font-size: 26px; text-align: center; line-height: 1; }
+  .tur .ad { font-weight: 800; line-height: 1.15; }
+  .tur .ad small { display: block; font-weight: 700; color: var(--soluk); font-size: 12px; }
+  .sayac { display: flex; align-items: center; gap: 4px; }
+  .sayac button { width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid var(--murekkep); background: var(--gunes); font-weight: 800; font-size: 18px; line-height: 1; padding: 0; }
+  .sayac button:disabled { opacity: .35; cursor: default; }
+  .sayac span { min-width: 22px; text-align: center; font: 800 18px 'Baloo 2', sans-serif; }
+  .dugme-satir { display: flex; gap: 8px; flex-wrap: wrap; }
+  .kd { border: 3px solid var(--murekkep); border-radius: 999px; padding: 6px 14px; font-weight: 800; background: #fff; box-shadow: 0 3px 0 var(--murekkep); font-size: 15px; }
+  .kd.ana { background: var(--gunes); }
+  .kd.yesil { background: var(--yaprak); color: #fff; }
+  .kd:disabled { opacity: .4; cursor: default; box-shadow: none; }
+  .kd[aria-pressed="true"] { background: var(--murekkep); color: #fff; }
+  .denge { background: var(--gok-acik); border: 3px solid var(--murekkep); border-radius: 16px; padding: 10px 12px; }
+  .denge .yildiz { font-size: 26px; letter-spacing: 3px; color: var(--gunes); -webkit-text-stroke: 1.5px var(--murekkep); }
+  .denge .yildiz .bos { color: #E4E7EF; }
+  .denge ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; font-weight: 700; font-size: 14px; }
+  .denge li::before { content: '✗'; color: #E63946; font-weight: 800; margin-right: 6px; }
+  .denge li.ok::before { content: '✓'; color: var(--yaprak-koyu, #1E8A52); }
+
+  /* Test */
+  .kosul { background: #fff; border: 2.5px solid var(--murekkep); border-radius: 14px; padding: 6px 10px 4px; }
+  .kosul .ust { display: flex; align-items: center; gap: 6px; font-weight: 800; }
+  .kosul .ust .deger { margin-left: auto; background: var(--murekkep); color: #fff; border-radius: 9px; padding: 1px 9px; font-variant-numeric: tabular-nums; }
+  .kosul .ust .deger.farkli { background: var(--ates); }
+  .kosul input { width: 100%; accent-color: var(--yaprak); height: 26px; margin: 2px 0 0; }
+  .kosul small { display: block; font-weight: 700; color: var(--soluk); font-size: 12px; margin-top: -2px; }
+  .senaryolar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .senaryolar button { border: 2.5px solid var(--murekkep); border-radius: 999px; padding: 3px 11px; font-weight: 800; background: #fff; font-size: 13.5px; }
+  .ilerle { height: 14px; border: 2.5px solid var(--murekkep); border-radius: 999px; background: #fff; overflow: hidden; }
+  .ilerle i { display: block; height: 100%; width: 0; background: var(--yaprak); }
+  canvas.grafik { width: 100%; height: 170px; display: block; background: #fff; border: 2.5px solid var(--murekkep); border-radius: 14px; }
+  .durumlar { display: grid; gap: 4px; }
+  .durum { display: grid; grid-template-columns: 26px 1fr 70px; gap: 6px; align-items: center; font-size: 13.5px; font-weight: 800; }
+  .durum .em { font-size: 19px; text-align: center; }
+  .durum small { display: block; color: var(--soluk); font-weight: 700; font-size: 12px; }
+  .durum .cub { height: 10px; border: 2px solid var(--murekkep); border-radius: 999px; overflow: hidden; background: #fff; }
+  .durum .cub i { display: block; height: 100%; }
+  .rapor { background: var(--yaprak-acik); border: 3px solid var(--murekkep); border-radius: 16px; padding: 10px 12px; display: grid; gap: 6px; }
+  .rapor h4 { margin: 0; font: 800 19px 'Baloo 2', sans-serif; }
+  .rapor .satir { display: flex; gap: 8px; align-items: baseline; font-weight: 700; font-size: 14px; }
+  .etiket { border-radius: 999px; padding: 0 8px; font-weight: 800; font-size: 12px; white-space: nowrap; border: 2px solid var(--murekkep); }
+  .e-rahat { background: #DDF5E7; } .e-zor { background: #FFF1B8; } .e-cokzor { background: #FFE1D6; }
+
+  /* Defter */
+  .kayit { background: #fff; border: 2.5px solid var(--murekkep); border-radius: 14px; padding: 8px 10px; font-size: 13.5px; font-weight: 700; }
+  .kayit b { font-family: 'Baloo 2', sans-serif; font-size: 16px; }
+  .kayit .k { color: var(--soluk); margin: 2px 0 4px; }
+
+  /* Sahne üstü */
+  .lab-olcer { position: absolute; left: 10px; top: 10px; z-index: 11; display: grid; gap: 6px; pointer-events: none; }
+  .lab-olcer div { background: rgba(255,255,255,.94); border: 3px solid var(--murekkep); border-radius: 14px; padding: 4px 10px; font-weight: 800; font-size: 14px; }
+  .lab-olcer small { display: block; font-weight: 700; color: var(--soluk); font-size: 12px; }
+  .lab-kontrol { position: absolute; left: 10px; bottom: 10px; z-index: 11; background: rgba(255,255,255,.85); border-radius: 12px; padding: 3px 10px; font-weight: 700; font-size: 12.5px; color: var(--soluk); pointer-events: none; }
+  .lab-hafta { position: absolute; right: 10px; top: 10px; z-index: 11; background: rgba(255,255,255,.94); border: 3px solid var(--murekkep); border-radius: 999px; padding: 3px 12px; font-weight: 800; pointer-events: none; }
+  .tur-kart { position: absolute; right: 10px; bottom: 10px; z-index: 20; width: min(320px, calc(100% - 20px)); background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; box-shadow: 0 5px 0 var(--murekkep); padding: 10px 12px; font-weight: 700; font-size: 14px; display: grid; gap: 6px; }
+  .tur-kart .bas { display: flex; align-items: center; gap: 8px; }
+  .tur-kart .bas .em { font-size: 34px; }
+  .tur-kart h3 { font-size: 22px; }
+  .tur-kart .kapat { margin-left: auto; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid var(--murekkep); background: #fff; font-weight: 800; flex: none; }
+  .tip { border-radius: 999px; padding: 0 8px; font-size: 12px; font-weight: 800; border: 2px solid var(--murekkep); }
+  .tip-uretici { background: #DDF5E7; } .tip-tuketici { background: #FFE1D6; } .tip-ayristirici { background: #F1E3CF; }
+
+  /* Ortam seçici */
+  .secici { position: fixed; inset: 0; z-index: 50; background: rgba(35,38,74,.6); display: grid; place-items: center; padding: 14px; overflow: auto; }
+  .secici-kart { background: #fff; border: 3px solid var(--murekkep); border-radius: 26px; box-shadow: 0 7px 0 var(--murekkep); width: min(860px, 100%); padding: 18px 20px; display: grid; gap: 12px; }
+  .secici-bas { display: flex; align-items: center; gap: 12px; }
+  .secici-bas .termo { width: 84px; height: 88px; flex: none; }
+  .secici-bas h2 { font-size: 32px; }
+  .guvenli { background: var(--yaprak-acik); border: 3px solid var(--murekkep); border-radius: 16px; padding: 8px 12px; font-weight: 700; }
+  .ortamlar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+  .ortam { border: 3px solid var(--murekkep); border-radius: 18px; padding: 12px 8px; text-align: center; box-shadow: 0 4px 0 var(--murekkep); position: relative; display: grid; gap: 4px; justify-items: center; }
+  .ortam:hover { transform: translateY(-3px); }
+  .ortam .em { font-size: 44px; line-height: 1; }
+  .ortam b { font: 800 18px 'Baloo 2', sans-serif; line-height: 1.1; }
+  .ortam small { font-weight: 700; color: var(--soluk); font-size: 12.5px; line-height: 1.2; }
+  .ortam .tik { position: absolute; right: 6px; top: 6px; background: var(--yaprak); color: #fff; border: 2px solid var(--murekkep); border-radius: 999px; font-size: 11px; font-weight: 800; padding: 0 6px; }
+
+  @media (max-width: 860px) {
+    .lab-ana { flex-direction: column; }
+    .lab-ana .sahne { flex: none; height: 46vh; height: 46dvh; }
+    .panel { width: auto; flex: 1; border-left: 0; border-top: 3px solid var(--murekkep); }
+    .ortamlar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tur-kart { font-size: 13px; }
+    .lab-kontrol { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK · Laboratuvar. Benzetim ve ortamlar hazır; metinleri Uraz yazacak.</div>
+<header class="oyun-ust">
+  <a class="geri" href="index.html">← Site</a>
+  <h1><span class="termo" data-termo="mutlu"></span><span>Laboratuvar</span></h1>
+  <div class="bilgi">
+    <button class="ortam-dugme" id="ortam-dugme">Ortam seç ▾</button>
+    <span class="rozetcik" id="rozet"></span>
+    <button class="ses-dugme" aria-label="Ses"></button>
+  </div>
+</header>
+<div class="lab-ana">
+  <div class="sahne" id="sahne">
+    <div class="lab-olcer" id="olcer"></div>
+    <div class="lab-hafta" id="hafta" hidden></div>
+    <div class="lab-kontrol">Sürükle: döndür · Tekerlek: yakınlaş · Canlıya dokun: bilgi</div>
+    <div class="tur-kart" id="tur-kart" hidden></div>
+  </div>
+  <aside class="panel" id="panel">
+    <div class="sekmeler" role="tablist">
+      <button role="tab" data-sekme="kur" aria-selected="true">1 · Kur</button>
+      <button role="tab" data-sekme="test" aria-selected="false">2 · Test et</button>
+      <button role="tab" data-sekme="defter" aria-selected="false">📓 Defter</button>
+    </div>
+
+    <section class="bolum" data-panel="kur">
+      <div class="metin" id="ortam-giris"></div>
+      <div id="tur-listesi"></div>
+      <div class="dugme-satir"><button class="kd" id="hazir">✨ Hazır ekosistem</button><button class="kd" id="temizle">🧹 Temizle</button></div>
+      <div class="denge" id="denge"></div>
+      <button class="kd ana" id="teste-gec">Teste geç →</button>
+      <div class="not" id="ortam-kaynak"></div>
+    </section>
+
+    <section class="bolum" data-panel="test" hidden>
+      <h3>🌡️ Koşulları değiştir</h3>
+      <div id="kosullar" style="display:grid;gap:8px"></div>
+      <div><div class="not" style="margin-bottom:4px">Hazır deneyler:</div><div class="senaryolar" id="senaryolar"></div></div>
+      <div class="not">Dünya'nın ortalaması 1,5 °C ısındığında bazı yerler bundan daha çok ısınır. Türkiye'nin ne kadar ısındığını <a href="zaman-makinesi.html#sicaklik">Zaman Makinesi</a>'nde görebilirsin.</div>
+      <div id="deney-kutu" style="display:grid;gap:8px"></div>
+      <canvas class="grafik" id="grafik" width="740" height="340" aria-label="Canlıların sayısı, haftalara göre"></canvas>
+      <div class="durumlar" id="durumlar"></div>
+      <div class="not">Bu bir benzetimdir. Canlıların rahat olduğu aralıklar yaklaşıktır ve oyun için basitleştirilmiştir. Benzetimde hiçbir canlı zarar görmez: koşullar kötüleşince canlılar saklanır, serin ya da güvenli bir yere göç eder, bitkiler tohum olarak bekler. Koşullar düzelince geri gelirler.</div>
+    </section>
+
+    <section class="bolum" data-panel="defter" hidden>
+      <h3>📓 Deney defteri</h3>
+      <div class="not">Yaptığın deneyler bu cihazda saklanır. İsim ya da kişisel bilgi kaydedilmez.</div>
+      <div id="defter" style="display:grid;gap:8px"></div>
+      <button class="kd" id="defter-sil">Defteri temizle</button>
+    </section>
+  </aside>
+</div>
+
+<script>
+/* Laboratuvar: 5 ortam, ekosistem kur ve koşulları değiştirerek test et.
+   Benzetim ve 3D çizimleri Claude Code yaptı (raporda beyan edilecek). Metinler Uraz'ın: lab-metinleri.js.
+   Kural: laboratuvarda hiçbir canlıya zarar verilmez. Zorlanan canlı saklanır ya da göç eder, iyileşince geri gelir. */
+const T = THREE, ORTAMLAR = window.LAB_ORTAMLAR, MT = window.LAB_METIN || {};
+const $ = (id) => document.getElementById(id);
+const sayi = (x, b = 1) => x.toLocaleString('tr-TR', { minimumFractionDigits: b, maximumFractionDigits: b });
+const sinir = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const TIP = { uretici: ['Üreticiler', 'Üretici', '#2FB36F'], tuketici: ['Tüketiciler', 'Tüketici', '#FF6B3D'], ayristirici: ['Ayrıştırıcılar', 'Ayrıştırıcı', '#A0703A'] };
+/* Tatlı suda doygun oksijen (mg/L), Benson ve Krause denklemi (USGS DOTABLES) */
+const oksijen = (t) => { const K = t + 273.15; return Math.exp(-139.34411 + 1.575701e5 / K - 6.642308e7 / K ** 2 + 1.2438e10 / K ** 3 - 8.621949e11 / K ** 4); };
+const yerTutucu = (ipucu) => `<p class="yer"><b>Uraz yazacak</b> ${ipucu}</p>`;
+const metinKoy = (el, metin, ipucu) => { el.innerHTML = ''; if (!metin || !metin.trim()) { el.innerHTML = yerTutucu(ipucu); return; } metin.split(/\n\s*\n/).forEach((p) => { const e = document.createElement('p'); e.textContent = p.trim(); el.appendChild(e); }); };
+
+/* ---------- Kayıt (yalnızca bu cihazda) ---------- */
+const KAYIT = 'iklimsitesi_lab';
+const kayit = Object.assign({ test: {}, defter: [] }, JSON.parse(localStorage.getItem(KAYIT) || '{}'));
+const kaydet = () => localStorage.setItem(KAYIT, JSON.stringify(kayit));
+const rozetYaz = () => { const n = ORTAMLAR.filter((o) => kayit.test[o.id]).length; $('rozet').textContent = n === ORTAMLAR.length ? '🏅 Laboratuvar Uzmanı' : `🔬 ${n}/${ORTAMLAR.length} ortam test edildi`; };
+rozetYaz();
+
+/* =====================================================================
+   3D SAHNE VE KAMERA
+   ===================================================================== */
+const kap = $('sahne');
+const { renderer, scene, camera, hemi, gunes } = O3.kur(kap, { gok: '#CFEFFF', sis: [60, 170] });
+// Masa ve diorama tabanı: tabanın üstü y = -3.4 (gölet ve deniz dibi bunun üstünde kalır)
+const masa = new T.Mesh(new T.CircleGeometry(60, 48), new T.MeshLambertMaterial({ color: '#EDE6D8' })); masa.rotation.x = -Math.PI / 2; masa.position.y = -4.7; scene.add(masa);
+const taban = new T.Mesh(new T.CylinderGeometry(10.6, 10.9, 1.3, 56), new T.MeshLambertMaterial({ color: '#D9CBB0', flatShading: true })); taban.position.y = -4.05; scene.add(taban);
+const kam = { teta: 0.6, fi: 0.62, uzak: 22, hedef: new T.Vector3(0, 1, 0), oto: true, sonDokunma: 0 };
+function kameraYaz() {
+  camera.position.set(kam.hedef.x + kam.uzak * Math.cos(kam.fi) * Math.sin(kam.teta), kam.hedef.y + kam.uzak * Math.sin(kam.fi), kam.hedef.z + kam.uzak * Math.cos(kam.fi) * Math.cos(kam.teta));
+  camera.lookAt(kam.hedef);
+}
+const imlecler = new Map(); let surukle = null, tutam = null;
+const tuval = renderer.domElement;
+tuval.addEventListener('pointerdown', (e) => { tuval.setPointerCapture(e.pointerId); imlecler.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }); kam.oto = false; kam.sonDokunma = performance.now(); if (imlecler.size === 2) { const [a, b] = [...imlecler.values()]; tutam = { d: Math.hypot(a.x - b.x, a.y - b.y), u: kam.uzak }; } });
+tuval.addEventListener('pointermove', (e) => {
+  const p = imlecler.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (imlecler.size === 1) { kam.teta -= dx * 0.008; kam.fi = sinir(kam.fi + dy * 0.006, 0.12, 1.4); }
+  else if (tutam) { const [a, b] = [...imlecler.values()]; kam.uzak = sinir(tutam.u * tutam.d / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), 8, 42); }
+  kam.sonDokunma = performance.now();
+});
+const birak = (e) => {
+  const p = imlecler.get(e.pointerId); imlecler.delete(e.pointerId); if (imlecler.size < 2) tutam = null;
+  if (p && e.type === 'pointerup' && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) < 7 && imlecler.size === 0) secim(e);
+};
+tuval.addEventListener('pointerup', birak); tuval.addEventListener('pointercancel', birak);
+tuval.addEventListener('wheel', (e) => { e.preventDefault(); kam.uzak = sinir(kam.uzak * (1 + Math.sign(e.deltaY) * 0.1), 8, 42); kam.oto = false; kam.sonDokunma = performance.now(); }, { passive: false });
+
+/* Canlıya dokununca bilgi kartı */
+const isin = new T.Raycaster(), fare = new T.Vector2();
+function secim(e) {
+  const r = tuval.getBoundingClientRect();
+  fare.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  isin.setFromCamera(fare, camera);
+  const adaylar = []; Object.values(S).forEach((s) => s.ornekler.forEach((o) => o.aktif && adaylar.push(o.obj)));
+  const vur = isin.intersectObjects(adaylar, true)[0];
+  if (!vur) { $('tur-kart').hidden = true; return; }
+  let o = vur.object; while (o && !o.userData.tur) o = o.parent;
+  if (o) turKart(o.userData.tur);
+}
+
+/* Durum simgeleri (emoji sprite) */
+const simgeDoku = new Map();
+function simge(emoji) {
+  if (!simgeDoku.has(emoji)) {
+    const c = document.createElement('canvas'); c.width = c.height = 96; const g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.strokeStyle = '#23264A'; g.lineWidth = 6; g.beginPath(); g.arc(48, 48, 40, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.font = '50px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(emoji, 48, 52);
+    simgeDoku.set(emoji, new T.SpriteMaterial({ map: new T.CanvasTexture(c), depthTest: false }));
+  }
+  return simgeDoku.get(emoji);
+}
+
+/* =====================================================================
+   ORTAM VE CANLILAR
+   ===================================================================== */
+let ortam = null, sahneApi = null, kok = null, S = {}, K = {}, besin = 1, ozelDeger = {}, mod = 'kur', deney = null;
+const KAHVE = new T.Color('#B39553'), GRI = new T.Color('#9AA0AE');
+
+function ortamYukle(o) {
+  if (deney) deney = null;
+  if (kok) { scene.remove(kok); kok.traverse((c) => { if (c.geometry) c.geometry.dispose(); }); }
+  ortam = o; kok = new T.Group(); scene.add(kok);
+  sahneApi = o.sahne({ kok, scene });
+  K = {}; o.kosullar.forEach((c) => (K[c.id] = c.normal));
+  S = {}; besin = 1;
+  o.turler.forEach((t, i) => {
+    const sablon = t.model(window.LAB_YARDIM());
+    // userData kopyalanırken nesne başvurusu taşımasın: kanatları sonra son iki çocuktan bul
+    const kanatVar = !!sablon.userData.kanatlar, cirp = !!sablon.userData.cirp; sablon.userData = {};
+    const malzemeler = []; sablon.traverse((c) => { if (c.material && !malzemeler.find((m) => m.m === c.material)) malzemeler.push({ m: c.material, r0: c.material.color.clone() }); });
+    const ornekler = [];
+    for (let k = 0; k < t.max; k++) {
+      const obj = k === 0 ? sablon : sablon.clone(true);
+      obj.visible = false; obj.userData.tur = t.id; obj.userData.cirp = cirp;
+      if (kanatVar) obj.userData.kanatlar = [obj.children[obj.children.length - 2], obj.children[obj.children.length - 1]];
+      kok.add(obj);
+      ornekler.push({ obj, aktif: false, cikis: false, olcek: 0, faz: Math.random() * 10, hedef: null, sprite: null });
+    }
+    S[t.id] = { t, malzemeler, ornekler, N0: 0, N: 0, h: 1, hGor: 1, neden: null, gecmis: [], renk: `hsl(${(i * 47) % 360} 70% 45%)` };
+  });
+  const k = sahneApi.kamera || {}; kam.uzak = k.uzak || 22; kam.hedef.set(0, k.hedefY || 1, 0); kam.fi = 0.62; kam.oto = true;
+  $('ortam-dugme').textContent = `${o.emoji} ${o.ad} ▾`;
+  $('tur-kart').hidden = true;
+  const m = MT[o.id] || {};
+  metinKoy($('ortam-giris'), m.giris, `${o.ad} nasıl bir yer? 1–2 cümle (lab-metinleri.js, ${o.id}.giris).`);
+  $('ortam-kaynak').innerHTML = ''; $('ortam-kaynak').append('Metin kaynağı: ');
+  if (m.kaynak && m.kaynak.trim()) $('ortam-kaynak').append(m.kaynak); else $('ortam-kaynak').insertAdjacentHTML('beforeend', '<span class="yer" style="display:inline-block;padding:1px 6px"><b>Uraz yazacak</b> APA biçiminde</span>');
+  turListesiKur(); kosullariKur(); sekme('kur');
+  hesapla(); arayuzYaz();
+  Oyun.ipucu(`${o.ad}: canlıları ekle ya da "Hazır ekosistem"e dokun.`, 'mutlu', 3200);
+}
+
+/* ---------- Kur paneli ---------- */
+function turListesiKur() {
+  const kapT = $('tur-listesi'); kapT.innerHTML = '';
+  ['uretici', 'tuketici', 'ayristirici'].forEach((tip) => {
+    const liste = ortam.turler.filter((t) => t.tip === tip); if (!liste.length) return;
+    const g = document.createElement('div'); g.style.marginBottom = '10px';
+    g.innerHTML = `<div class="grup-bas"><i style="background:${TIP[tip][2]}"></i>${TIP[tip][0]}</div><div class="turler"></div>`;
+    liste.forEach((t) => {
+      const r = document.createElement('div'); r.className = 'tur';
+      const alt = tip === 'uretici' ? 'Güneş ışığıyla besin yapar' : tip === 'ayristirici' ? 'Ölü yaprak ve atıkları toprağa döndürür' : t.filtre ? 'Sudaki minik canlıları süzer' : 'Yer: ' + t.yer.map((y) => ortam.turler.find((x) => x.id === y).ad.toLocaleLowerCase('tr')).join(', ');
+      r.innerHTML = `<span class="em">${t.emoji}</span><span class="ad">${t.ad}<small>${alt}</small></span><span class="sayac"><button aria-label="${t.ad} çıkar">−</button><span>0</span><button aria-label="${t.ad} ekle">+</button></span>`;
+      const [eksi, , arti] = r.querySelector('.sayac').children;
+      eksi.onclick = () => adetDegis(t.id, -1); arti.onclick = () => adetDegis(t.id, 1);
+      S[t.id].satir = r;
+      g.querySelector('.turler').appendChild(r);
+    });
+    kapT.appendChild(g);
+  });
+}
+function adetDegis(id, d) {
+  if (deney) return;
+  const s = S[id]; s.N0 = sinir(s.N0 + d, 0, s.t.max); s.N = s.N0;
+  if (d > 0) Oyun.ses.topla(); else Oyun.ses.hafif();
+  hesapla(); arayuzYaz();
+}
+$('hazir').onclick = () => { if (deney) return; ortam.turler.forEach((t) => { S[t.id].N0 = S[t.id].N = t.hazir; }); Oyun.ses.dogru(); hesapla(); arayuzYaz(); };
+$('temizle').onclick = () => { if (deney) return; ortam.turler.forEach((t) => { S[t.id].N0 = S[t.id].N = 0; }); hesapla(); arayuzYaz(); };
+$('teste-gec').onclick = () => sekme('test');
+
+function denge() {
+  const var_ = (t) => S[t.id].N0 > 0, liste = ortam.turler, satir = [];
+  const tipVar = (tip) => liste.some((t) => t.tip === tip && var_(t));
+  const ucTip = tipVar('uretici') && tipVar('tuketici') && tipVar('ayristirici');
+  satir.push([tipVar('uretici'), 'Üretici var (bitki ya da alg)']);
+  satir.push([tipVar('tuketici'), 'Tüketici var (hayvan)']);
+  satir.push([tipVar('ayristirici'), 'Ayrıştırıcı var (toprağa besin geri döner)']);
+  const ac = liste.filter((t) => t.tip === 'tuketici' && var_(t) && !t.filtre && !t.yer.some((y) => S[y].N0 > 0));
+  satir.push([tipVar('tuketici') && !ac.length, ac.length ? `Yiyeceği olmayan: ${ac.map((t) => t.ad).join(', ')}` : 'Her hayvanın yiyeceği var']);
+  const uret = liste.filter((t) => t.tip === 'uretici').reduce((a, t) => a + S[t.id].N0, 0), tuk = liste.filter((t) => t.tip === 'tuketici').reduce((a, t) => a + S[t.id].N0, 0);
+  const yeter = uret >= tuk && uret > 0;
+  satir.push([yeter, yeter ? 'Bitkiler hayvanlara yetiyor' : 'Hayvanlar bitkilerden fazla']);
+  const yildiz = !ucTip ? 0 : ac.length ? 1 : yeter ? 3 : 2;
+  return { yildiz, satir };
+}
+
+/* ---------- Test paneli ---------- */
+function kosullariKur() {
+  const k = $('kosullar'); k.innerHTML = '';
+  ortam.kosullar.forEach((c) => {
+    const d = document.createElement('div'); d.className = 'kosul';
+    d.innerHTML = `<div class="ust">${c.ikon} ${c.ad}<span class="deger"></span></div><input type="range" min="${c.min}" max="${c.max}" step="${c.adim}" aria-label="${c.ad}"><small>Normal: ${String(c.normal).replace('.', ',')}${c.birim}</small>`;
+    const inp = d.querySelector('input'); inp.value = K[c.id];
+    inp.oninput = () => { K[c.id] = +inp.value; kosulYaz(); hesapla(); };
+    c.el = d; k.appendChild(d);
+  });
+  const sn = $('senaryolar'); sn.innerHTML = '';
+  ortam.senaryolar.forEach((s) => {
+    const b = document.createElement('button'); b.textContent = s.ad;
+    b.onclick = () => { ortam.kosullar.forEach((c) => (K[c.id] = c.normal)); if (s.ayar) for (const [k2, v] of Object.entries(s.ayar)) K[k2] = s.goreli ? ortam.kosullar.find((c) => c.id === k2).normal + v : v; kosulYaz(); hesapla(); Oyun.ses.tik(); };
+    sn.appendChild(b);
+  });
+  kosulYaz();
+}
+function kosulYaz() {
+  ortam.kosullar.forEach((c) => {
+    const inp = c.el.querySelector('input'); inp.value = K[c.id];
+    const d = c.el.querySelector('.deger'); d.textContent = `${String(K[c.id]).replace('.', ',')}${c.birim}`; d.classList.toggle('farkli', K[c.id] !== c.normal);
+  });
+}
+const kosulMetni = () => ortam.kosullar.map((c) => `${c.ad} ${String(K[c.id]).replace('.', ',')}${c.birim}`).join(' · ');
+
+/* =====================================================================
+   BENZETİM
+   ===================================================================== */
+function hesapla() {
+  const liste = ortam.turler, var_ = (id) => S[id] && S[id].N0 > 0;
+  ozelDeger = {};
+  if (ortam.ozel === 'o2') {
+    const bitki = liste.filter((t) => t.tip === 'uretici').reduce((a, t) => a + S[t.id].N * S[t.id].h, 0), bitkiMax = liste.filter((t) => t.tip === 'uretici').reduce((a, t) => a + t.max, 0);
+    const hayvan = liste.filter((t) => t.tip === 'tuketici').reduce((a, t) => a + S[t.id].N, 0);
+    // Doygun oksijen gerçek hesap; bitkiler ışıkta ekler, hayvanlar tüketir (sıcakta daha hızlı nefes alırlar). Ekler temsilidir.
+    ozelDeger.o2 = Math.max(0.5, oksijen(K.sicaklik) * (0.78 + 0.32 * (bitki / bitkiMax) * (K.isik / 100)) - 0.15 * hayvan * Math.max(0.3, K.sicaklik / 18));
+  }
+  if (ortam.ozel === 'hava') {
+    const uret = liste.filter((t) => t.tip === 'uretici').reduce((a, t) => a + S[t.id].N * S[t.id].h, 0) * (K.isik / 100) * 1.6;
+    const tuk = liste.filter((t) => t.tip !== 'uretici').reduce((a, t) => a + S[t.id].N, 0) * 0.35;
+    ozelDeger.hava = tuk <= 0 ? 1 : sinir(uret / tuk);
+  }
+  liste.forEach((t) => {
+    const s = S[t.id]; let h = 1, neden = null, ikon = null;
+    const dene = (f, n, i) => { if (f < h) { h = f; neden = n; ikon = i; } };
+    ortam.kosullar.forEach((c) => {
+      const r = t.rahat[c.id]; if (!r) return; const v = K[c.id];
+      if (v < r[0]) dene(1 - (r[0] - v) / c.tol, c.az, c.azIkon); else if (v > r[1]) dene(1 - (v - r[1]) / c.tol, c.cok, c.cokIkon);
+    });
+    if (t.tip === 'tuketici' && !t.filtre) {
+      const avli = t.yer.filter(var_);
+      if (!avli.length) dene(0, 'yiyeceği yok', '🍽️');
+      else { const bulunan = avli.reduce((a, y) => a + S[y].N * S[y].h, 0); dene(sinir(bulunan / Math.max(0.6, s.N * 0.6)), 'yiyecek az', '🍽️'); }
+    }
+    if (t.tip === 'ayristirici') dene(sinir(liste.filter((x) => x.tip === 'uretici').reduce((a, x) => a + S[x.id].N, 0) / 2), 'çürüyecek yaprak yok', '🍂');
+    if (t.tip === 'uretici') dene(besin, 'besin azaldı', '🪨');
+    if (t.o2 && ozelDeger.o2 !== undefined) dene(sinir((ozelDeger.o2 - (t.o2 - 3)) / 3), 'oksijen az', '🫧');
+    if (ozelDeger.hava !== undefined && t.tip !== 'uretici') dene(sinir(ozelDeger.hava * 1.25), 'kavanozda oksijen az', '🫧');
+    s.h = Math.max(0, h); s.neden = h < 0.999 ? neden : null; s.ikon = ikon;
+  });
+}
+function haftaIlerle() {
+  hesapla();
+  const ayr = ortam.turler.filter((t) => t.tip === 'ayristirici').reduce((a, t) => a + S[t.id].N * S[t.id].h, 0);
+  besin = ayr >= 1 ? Math.min(1, besin + 0.06) : Math.max(0.35, besin - 0.035);
+  ortam.turler.forEach((t) => {
+    const s = S[t.id]; if (s.N0 <= 0) return;
+    if (s.h >= 0.6) s.N += (s.N0 - s.N) * 0.22 * (s.h - 0.5) * 2;
+    else s.N -= s.N * 0.16 * (0.6 - s.h) / 0.6;
+    s.N = sinir(s.N, 1, s.N0);
+    s.gecmis.push(s.N / s.N0);
+    if (deney && deney.tip === 'test') { const d = deney.kayit[t.id]; if (s.h < d.minH) { d.minH = s.h; d.neden = s.neden; } }
+  });
+}
+
+/* ---------- Deney ---------- */
+function deneyBaslat() {
+  if (!ortam.turler.some((t) => S[t.id].N0 > 0)) { Oyun.ipucu('Önce "Kur" bölümünde canlı ekle.', 'mutlu'); return; }
+  ortam.turler.forEach((t) => { const s = S[t.id]; s.N = s.N0; s.gecmis = s.N0 ? [1] : []; });
+  besin = 1;
+  deney = { tip: 'test', hafta: 0, sure: 30, hiz: 1.5, birikim: 0, kosul: kosulMetni(), kayit: Object.fromEntries(ortam.turler.map((t) => [t.id, { minH: 1, neden: null }])) };
+  Oyun.ses.tik(); arayuzYaz();
+}
+function iyilestir() {
+  ortam.kosullar.forEach((c) => (K[c.id] = c.normal)); kosulYaz();
+  deney = { tip: 'iyilesme', hafta: 0, sure: 40, hiz: 3, birikim: 0 };
+  Oyun.ipucu('Koşullar normale döndü. Canlılar yavaş yavaş geri geliyor…', 'serin');
+  arayuzYaz();
+}
+let sonRapor = null;
+function deneyBitti() {
+  const d = deney; deney = null;
+  if (d.tip === 'iyilesme') { sonRapor = null; Oyun.ses.dogru(); Oyun.ipucu('Canlılar iyileşti ve güvenle eski yerlerine döndü. 🌱', 'serin', 3600); arayuzYaz(); return; }
+  const sonuc = ortam.turler.filter((t) => S[t.id].N0 > 0).map((t) => {
+    const k = d.kayit[t.id], durum = k.minH >= 0.6 ? 'rahat' : k.minH >= 0.3 ? 'zor' : 'cokzor';
+    return { id: t.id, e: t.emoji, ad: t.ad, durum, neden: k.neden, kalan: S[t.id].N / S[t.id].N0 };
+  }).sort((a, b) => ['cokzor', 'zor', 'rahat'].indexOf(a.durum) - ['cokzor', 'zor', 'rahat'].indexOf(b.durum));
+  const tarih = new Date().toLocaleDateString('tr-TR');
+  kayit.defter.unshift({ tarih, ortam: ortam.id, kosul: d.kosul, sonuc: sonuc.map(({ e, ad, durum, neden }) => ({ e, ad, durum, neden })) });
+  kayit.defter = kayit.defter.slice(0, 40);
+  const ilk = !kayit.test[ortam.id]; kayit.test[ortam.id] = true; kaydet(); rozetYaz();
+  const zorlanan = sonuc.filter((s) => s.durum !== 'rahat').length;
+  sonRapor = { sonuc, zorlanan };
+  if (ilk && ORTAMLAR.every((o) => kayit.test[o.id])) { Oyun.ses.rozet(); Oyun.ipucu('🏅 Beş ortamı da test ettin: Laboratuvar Uzmanı rozetini kazandın!', 'serin', 4500); }
+  else Oyun.ipucu(zorlanan ? `${zorlanan} canlı zorlandı. Raporu oku, sonra koşulları normale döndür.` : 'Bu koşullarda ekosistem dengede kaldı!', zorlanan ? 'sicak' : 'serin', 3600);
+  defterYaz(); arayuzYaz();
+}
+
+/* =====================================================================
+   ARAYÜZ
+   ===================================================================== */
+const DURUM = { rahat: ['Rahat', 'e-rahat'], zor: ['Zorlandı', 'e-zor'], cokzor: ['Çok zorlandı', 'e-cokzor'] };
+function arayuzYaz() {
+  // Kur
+  ortam.turler.forEach((t) => { const s = S[t.id]; if (!s.satir) return; const [eksi, sy, arti] = s.satir.querySelector('.sayac').children; sy.textContent = s.N0; eksi.disabled = !s.N0 || !!deney; arti.disabled = s.N0 >= t.max || !!deney; });
+  const dn = denge();
+  $('denge').innerHTML = `<b>Ekosistem dengesi</b> <span class="yildiz">${[1, 2, 3].map((i) => `<span class="${i <= dn.yildiz ? '' : 'bos'}">★</span>`).join('')}</span><ul>${dn.satir.map(([ok, y]) => `<li class="${ok ? 'ok' : ''}">${y}</li>`).join('')}</ul>`;
+  $('hazir').disabled = $('temizle').disabled = !!deney;
+  // Deney kutusu
+  const dk = $('deney-kutu');
+  if (deney) {
+    dk.innerHTML = `<div style="display:flex;gap:8px;align-items:center;font-weight:800">${deney.tip === 'test' ? '🔬 Deney sürüyor' : '🌱 İyileşme'} <span id="dk-hafta" style="margin-left:auto"></span></div><div class="ilerle"><i id="dk-ilerle"></i></div>
+      <div class="dugme-satir"><button class="kd" id="hizli" aria-pressed="${deney.hiz > 2}">⏩ Hızlı</button>${deney.tip === 'test' ? '<button class="kd" id="durdur">⏹ Durdur</button>' : ''}</div>`;
+    $('hizli').onclick = () => { deney.hiz = deney.hiz > 2 ? (deney.tip === 'test' ? 1.5 : 3) : 6; $('hizli').setAttribute('aria-pressed', deney.hiz > 2); };
+    if ($('durdur')) $('durdur').onclick = () => { deney.sure = deney.hafta; };
+  } else if (sonRapor) {
+    const m = MT[ortam.id] || {};
+    dk.innerHTML = `<div class="rapor"><h4>📋 Deney raporu</h4><div class="not">${kosulMetni()}</div>${sonRapor.sonuc.map((s) => `<div class="satir"><span>${s.e}</span><span style="flex:1">${s.ad}${s.neden && s.durum !== 'rahat' ? ` <small style="color:var(--soluk)">(${s.neden})</small>` : ''}</span><span class="etiket ${DURUM[s.durum][1]}">${DURUM[s.durum][0]}</span></div>`).join('')}
+      <div class="metin" id="rapor-sonuc"></div></div>
+      <div class="dugme-satir"><button class="kd yesil" id="iyilestir">🌱 Koşulları normale döndür</button><button class="kd" id="yeniden">▶ Yeni deney</button></div>`;
+    metinKoy($('rapor-sonuc'), m.sonuc, `Bu ortamda iklim değişince ne olabilir? Deneyden ne öğrendin? (lab-metinleri.js, ${ortam.id}.sonuc)`);
+    $('iyilestir').onclick = iyilestir; $('yeniden').onclick = () => { sonRapor = null; deneyBaslat(); };
+  } else {
+    dk.innerHTML = `<button class="kd ana" id="baslat" style="font-size:17px">▶ Deneyi başlat (30 hafta)</button>`;
+    $('baslat').onclick = deneyBaslat;
+  }
+  document.querySelectorAll('[data-sekme="kur"]').forEach((b) => (b.disabled = !!deney));
+}
+function canliYaz() {
+  // Ölçerler
+  const ol = []; const dnm = mod === 'test' || deney;
+  if (ozelDeger.o2 !== undefined) { const o2 = ozelDeger.o2; ol.push(`<div>🫧 Suda oksijen: ${sayi(o2)} mg/L<small>${o2 < 3 ? 'Çok az: birçok canlı zorlanır' : o2 < 5 ? 'Az: birçok balık için zorlayıcı' : 'Yeterli'} · sıcak su daha az oksijen tutar</small></div>`); }
+  if (ozelDeger.hava !== undefined) ol.push(`<div>🌬️ Kavanozdaki hava: ${ozelDeger.hava >= 0.95 ? 'dengeli' : ozelDeger.hava > 0.6 ? 'oksijen azalıyor' : 'oksijen az'}<small>Bitkiler ışıkta oksijen üretir</small></div>`);
+  if (dnm && besin < 0.98) ol.push(`<div>🪨 Besin: %${Math.round(besin * 100)}<small>Ayrıştırıcılar besini geri döndürür</small></div>`);
+  $('olcer').innerHTML = ol.join('');
+  // Hafta
+  $('hafta').hidden = !deney; if (deney) $('hafta').textContent = `${deney.tip === 'test' ? '🔬' : '🌱'} Hafta ${deney.hafta} / ${deney.sure}`;
+  if ($('dk-hafta')) { $('dk-hafta').textContent = `Hafta ${deney.hafta} / ${deney.sure}`; $('dk-ilerle').style.width = `${deney.hafta / deney.sure * 100}%`; }
+  // Canlı durumları
+  const varlar = ortam.turler.filter((t) => S[t.id].N0 > 0);
+  $('durumlar').innerHTML = varlar.length ? varlar.map((t) => {
+    const s = S[t.id], gor = Math.max(1, Math.round(s.N)), saklı = s.N0 - gor;
+    const ne = s.h >= 0.6 ? 'Rahat' : `Zorlanıyor: ${s.neden}`;
+    return `<div class="durum"><span class="em">${t.emoji}</span><span>${t.ad} <small>${ne}${saklı > 0 ? ` · ${saklı} tanesi ${t.tip === 'uretici' ? 'tohum olarak bekliyor' : 'saklandı ya da göç etti'}` : ''}</small></span><span class="cub"><i style="width:${s.h * 100}%;background:${s.h >= 0.6 ? '#2FB36F' : s.h >= 0.3 ? '#FFC93C' : '#FF6B3D'}"></i></span></div>`;
+  }).join('') : '<div class="not">Henüz canlı yok. "Kur" bölümünden ekle.</div>';
+  grafikCiz();
+}
+function grafikCiz() {
+  const c = $('grafik'), g = c.getContext('2d'), W = c.width, H = c.height, P = { l: 52, r: 12, t: 16, b: 34 };
+  g.clearRect(0, 0, W, H);
+  g.font = '700 18px Nunito, sans-serif'; g.fillStyle = '#565D80'; g.strokeStyle = '#E3E6EE'; g.lineWidth = 2;
+  [0, 50, 100].forEach((v) => { const y = P.t + (1 - v / 100) * (H - P.t - P.b); g.beginPath(); g.moveTo(P.l, y); g.lineTo(W - P.r, y); g.stroke(); g.textAlign = 'right'; g.fillText(`%${v}`, P.l - 8, y + 6); });
+  const sure = deney && deney.tip === 'test' ? deney.sure : Math.max(30, ...Object.values(S).map((s) => s.gecmis.length - 1));
+  g.textAlign = 'center'; [0, 10, 20, 30].filter((h) => h <= sure).forEach((h) => g.fillText(`${h}. hafta`, P.l + h / sure * (W - P.l - P.r), H - 8));
+  let ciz = false;
+  ortam.turler.forEach((t) => {
+    const s = S[t.id]; if (s.gecmis.length < 2) return; ciz = true;
+    g.strokeStyle = s.renk; g.lineWidth = 4; g.beginPath();
+    s.gecmis.forEach((v, i) => { const x = P.l + i / sure * (W - P.l - P.r), y = P.t + (1 - v) * (H - P.t - P.b); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+    const v = s.gecmis[s.gecmis.length - 1], x = P.l + (s.gecmis.length - 1) / sure * (W - P.l - P.r), y = P.t + (1 - v) * (H - P.t - P.b);
+    g.font = '24px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif'; g.fillText(t.emoji, Math.min(W - 18, x + 4), y - 6); g.font = '700 18px Nunito, sans-serif';
+  });
+  if (!ciz) { g.fillStyle = '#565D80'; g.textAlign = 'center'; g.fillText('Deney başlayınca canlıların sayısı burada çizilecek', W / 2, H / 2); }
+}
+function turKart(id) {
+  const t = ortam.turler.find((x) => x.id === id), s = S[id], m = ((MT[ortam.id] || {}).turler || {})[id];
+  const besinYaz = t.tip === 'uretici' ? 'Güneş ışığıyla kendi besinini yapar (fotosentez).' : t.tip === 'ayristirici' ? 'Ölü yaprakları ve atıkları parçalar, besini toprağa geri verir.' : t.filtre ? 'Sudaki minik canlıları süzerek beslenir.' : 'Yer: ' + t.yer.map((y) => ortam.turler.find((x) => x.id === y).ad.toLocaleLowerCase('tr')).join(', ') + '.';
+  const rahat = ortam.kosullar.filter((c) => t.rahat[c.id]).map((c) => `${c.ikon} ${t.rahat[c.id][0]}–${t.rahat[c.id][1]}${c.birim}`).join(' · ');
+  const k = $('tur-kart');
+  k.innerHTML = `<div class="bas"><span class="em">${t.emoji}</span><div><h3>${t.ad}</h3><span class="tip tip-${t.tip}">${TIP[t.tip][1]}</span></div><button class="kapat" aria-label="Kapat">✕</button></div>
+    <div>${besinYaz}</div>${rahat ? `<div><span class="not">Rahat olduğu aralık (yaklaşık):</span><br>${rahat}</div>` : ''}
+    <div><b>Şu an:</b> ${s.h >= 0.6 ? 'Rahat 🙂' : `Zorlanıyor ${s.ikon || ''} ${s.neden}`}</div><div class="metin" id="tk-metin"></div>`;
+  metinKoy($('tk-metin'), m, `Bu canlı hakkında tek cümlelik ilginç bir bilgi (lab-metinleri.js).`);
+  k.querySelector('.kapat').onclick = () => (k.hidden = true);
+  k.hidden = false;
+}
+function defterYaz() {
+  const d = $('defter');
+  d.innerHTML = kayit.defter.length ? kayit.defter.map((k) => { const o = ORTAMLAR.find((x) => x.id === k.ortam); return `<div class="kayit"><b>${o ? o.emoji + ' ' + o.ad : k.ortam}</b> <span class="not">${k.tarih}</span><div class="k">${k.kosul}</div>${k.sonuc.map((s) => `<div>${s.e} ${s.ad}: <span class="etiket ${DURUM[s.durum][1]}">${DURUM[s.durum][0]}</span>${s.neden && s.durum !== 'rahat' ? ` <span class="not">(${s.neden})</span>` : ''}</div>`).join('')}</div>`; }).join('') : '<div class="not">Henüz deney yok. "Test et" bölümünde bir deney yap.</div>';
+}
+$('defter-sil').onclick = () => { kayit.defter = []; kaydet(); defterYaz(); };
+function sekme(ad) {
+  mod = ad;
+  document.querySelectorAll('[data-sekme]').forEach((b) => b.setAttribute('aria-selected', b.dataset.sekme === ad));
+  document.querySelectorAll('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== ad));
+  if (ad === 'defter') defterYaz();
+  if (ad === 'kur' && !deney) { ortam.kosullar.forEach((c) => (K[c.id] = c.normal)); kosulYaz(); ortam.turler.forEach((t) => { S[t.id].N = S[t.id].N0; }); besin = 1; sonRapor = null; hesapla(); arayuzYaz(); }
+  if (ad === 'test') { hesapla(); arayuzYaz(); }
+}
+document.querySelectorAll('[data-sekme]').forEach((b) => (b.onclick = () => sekme(b.dataset.sekme)));
+
+/* ---------- Ortam seçici ---------- */
+function seciciAc() {
+  const d = document.createElement('div'); d.className = 'secici';
+  d.innerHTML = `<div class="secici-kart"><div class="secici-bas"><span class="termo">${termoSVG('serin')}</span><div><h2>Laboratuvar</h2><div class="metin" id="genel-giris"></div></div></div>
+    <div class="guvenli">🧪 Bu bir sanal laboratuvar: gerçek canlılara dokunmuyoruz. Benzetimdeki canlılar da zarar görmez. Koşullar kötüleşince saklanır ya da güvenli bir yere göç eder, koşullar düzelince geri gelir.</div>
+    <div class="ortamlar">${ORTAMLAR.map((o) => `<button class="ortam" data-o="${o.id}" style="background:${o.renk}">${kayit.test[o.id] ? '<span class="tik">✓ test edildi</span>' : ''}<span class="em">${o.emoji}</span><b>${o.ad}</b><small>${o.kisa}</small></button>`).join('')}</div>
+    <div class="not">1) Ortam seç · 2) Canlıları ekleyip dengeli bir ekosistem kur · 3) Sıcaklık, su ve ışığı değiştirip ne olduğunu izle · 4) Sonucu deney defterine kaydet</div></div>`;
+  document.body.appendChild(d);
+  metinKoy(d.querySelector('#genel-giris'), (MT.genel || {}).giris, 'Laboratuvara hoş geldin yazısı: burada ne yapılıyor? (lab-metinleri.js, genel.giris)');
+  d.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => { Oyun.ses.tik(); d.remove(); ortamYukle(ORTAMLAR.find((o) => o.id === b.dataset.o)); history.replaceState(null, '', '#' + b.dataset.o); }));
+  if (ortam) d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
+}
+$('ortam-dugme').onclick = () => { if (deney) { Oyun.ipucu('Deney bitince ortam değiştirebilirsin.', 'mutlu'); return; } seciciAc(); };
+
+/* =====================================================================
+   ANİMASYON
+   ===================================================================== */
+const normalGok = new T.Color('#CFEFFF'), sicakGok = new T.Color('#FFD2A8'), sogukGok = new T.Color('#C4D6EA'), gokRenk = new T.Color();
+const kenarNokta = () => { const a = Math.random() * Math.PI * 2; return { x: Math.cos(a) * 10.4, y: 0, z: Math.sin(a) * 10.4 }; };
+const bolgeY = (b, x, z) => (b === 'kiyi' || b === 'kumsal' ? Math.max(sahneApi.yer(x, z), sahneApi.yuzeyY ?? -99) : sahneApi.yer(x, z));
+let canliZaman = 0;
+O3.dongu((dt, t) => {
+  if (!ortam) { renderer.render(scene, camera); return; }
+  // Kamera
+  if (!kam.oto && performance.now() - kam.sonDokunma > 6000) kam.oto = true;
+  if (kam.oto) kam.teta += dt * 0.06;
+  kameraYaz();
+  // Ortamın görünüşü: sıcaklık, ışık
+  const sc = ortam.kosullar[0], dT = K.sicaklik - sc.normal;
+  gokRenk.copy(normalGok).lerp(dT > 0 ? sicakGok : sogukGok, sinir(Math.abs(dT) / 12));
+  scene.background.copy(gokRenk); scene.fog.color.copy(gokRenk);
+  const isik = K.isik !== undefined ? K.isik / 100 : 0.7;
+  gunes.intensity = 0.5 + 2.3 * isik; hemi.intensity = 1.0 + 1.3 * isik;
+  sahneApi.guncelle(K, dt);
+  // Benzetim
+  if (deney) {
+    deney.birikim += dt * deney.hiz;
+    while (deney && deney.birikim >= 1) {
+      deney.birikim -= 1; deney.hafta++; haftaIlerle();
+      if (deney.tip === 'iyilesme' && ortam.turler.every((x) => S[x.id].N0 === 0 || (S[x.id].N >= S[x.id].N0 - 0.05 && S[x.id].h >= 0.6))) deney.sure = deney.hafta;
+      if (deney.hafta >= deney.sure) deneyBitti();
+    }
+  } else hesapla();
+  if ((canliZaman += dt) > 0.4) { canliZaman = 0; canliYaz(); }
+  // Canlılar
+  ortam.turler.forEach((tur) => {
+    const s = S[tur.id];
+    s.hGor += (s.h - s.hGor) * Math.min(1, dt * 2);
+    const hG = s.hGor;
+    // Renk solması
+    if (Math.abs((s.sonH ?? -1) - hG) > 0.01) { s.sonH = hG; const hedef = tur.tip === 'uretici' ? KAHVE : GRI, mik = (1 - hG) * (tur.tip === 'uretici' ? 0.7 : 0.45); s.malzemeler.forEach(({ m, r0 }) => m.color.copy(r0).lerp(hedef, mik)); }
+    const gorHedef = s.N0 > 0 ? Math.max(1, Math.round(mod === 'kur' && !deney ? s.N0 : s.N)) : 0;
+    const hareketli = !['sabit', 'sabitHayvan', 'kazi'].includes(tur.hareket);
+    // Karadaki ve havadaki canlılar kenara göç eder; sudakiler ve kavanozdakiler olduğu yerde saklanır
+    const kacar = hareketli && ortam.id !== 'kavanoz' && !['su', 'dip', 'yuzey'].includes(tur.bolge);
+    s.ornekler.forEach((o, i) => {
+      const ist = i < gorHedef;
+      if (ist && (!o.aktif || o.cikis)) {
+        if (!o.aktif) { const p = sahneApi.nokta(tur.bolge); o.obj.position.set(p.x, p.y, p.z); o.taban = p.y; o.olcek = 0; o.hedef = null; o.obj.rotation.y = Math.random() * Math.PI * 2; }
+        o.aktif = true; o.cikis = false; o.obj.visible = true;
+      } else if (!ist && o.aktif && !o.cikis) { o.cikis = true; o.cikisZaman = 0; if (kacar) o.hedef = kenarNokta(); }
+      if (!o.aktif) return;
+      const ob = o.obj;
+      if (o.cikis) { o.cikisZaman += dt; if (!kacar || o.cikisZaman > 1.2) o.olcek -= dt * 1.1; if (o.olcek <= 0) { o.aktif = false; ob.visible = false; if (o.sprite) o.sprite.visible = false; return; } }
+      else o.olcek = Math.min(1, o.olcek + dt * 1.6);
+      // Hareket
+      const hiz = (tur.hiz || 0.5) * (0.35 + 0.65 * hG) * (o.cikis ? 2.2 : 1);
+      if (hareketli) {
+        if (!o.hedef) { o.hedef = sahneApi.nokta(tur.bolge); o.bas = { x: ob.position.x, y: ob.position.y, z: ob.position.z }; }
+        const dx = o.hedef.x - ob.position.x, dz = o.hedef.z - ob.position.z, dy = o.hedef.y - ob.position.y, d = Math.hypot(dx, dz, tur.hareket === 'yuru' || tur.hareket === 'zipla' ? 0 : dy);
+        if (d < 0.08 || (o.cikis && !kacar)) { if (!o.cikis) o.hedef = null; }
+        else {
+          const adim = Math.min(d, hiz * dt);
+          ob.position.x += dx / d * adim; ob.position.z += dz / d * adim;
+          const hedefAci = Math.atan2(dx, dz); ob.rotation.y += O3.ac(hedefAci - ob.rotation.y) * Math.min(1, dt * 6);
+          const disarida = o.cikis && Math.hypot(ob.position.x, ob.position.z) > 9.6;
+          if (tur.hareket === 'yuru') ob.position.y = disarida ? 0 : bolgeY(tur.bolge, ob.position.x, ob.position.z);
+          else if (tur.hareket === 'zipla') { o.z = (o.z || 0) + adim; ob.position.y = (disarida ? 0 : bolgeY(tur.bolge, ob.position.x, ob.position.z)) + Math.abs(Math.sin(o.z * 2.6)) * 0.45 * hG; }
+          else { ob.position.y += dy / d * adim; }
+        }
+        if (tur.hareket === 'uc') { ob.position.y += Math.sin(t * 3 + o.faz) * 0.004; }
+        if (ob.userData.kanatlar) { const a = Math.sin(t * (tur.id === 'baykus' || tur.id === 'marti' ? 8 : ob.userData.cirp ? 14 : 40) + o.faz) * (ob.userData.cirp ? 0.9 : 0.6); ob.userData.kanatlar[0].rotation.z = a; ob.userData.kanatlar[1].rotation.z = -a; }
+        if (tur.hareket === 'yuz') ob.rotation.z = Math.sin(t * 6 + o.faz) * 0.08;
+      } else if (tur.hareket === 'kazi') { ob.position.y = o.taban - 0.06 + Math.sin(t * 1.8 + o.faz) * 0.06; ob.rotation.y += dt * 0.3; }
+      else if (tur.hareket === 'sabit') {
+        ob.rotation.z = Math.sin(t * 1.3 + o.faz) * 0.035;
+        if (tur.bolge === 'yuzey' && sahneApi.yuzeyY !== undefined) ob.position.y = Math.max(sahneApi.yer(ob.position.x, ob.position.z), sahneApi.yuzeyY + 0.02);
+      }
+      const boy = o.olcek;
+      ob.scale.set(boy, boy * (tur.tip === 'uretici' ? 0.72 + 0.28 * hG : 1), boy);
+      // Durum simgesi
+      const goster = hG < 0.6 && !o.cikis && s.ikon && i < 3;
+      if (goster) {
+        if (!o.sprite) { o.sprite = new T.Sprite(simge(s.ikon)); o.sprite.renderOrder = 10; kok.add(o.sprite); }
+        if (o.sprite.material !== simge(s.ikon)) o.sprite.material = simge(s.ikon);
+        const yuks = tur.ust || (tur.tip === 'uretici' ? 1.4 : 0.9);
+        o.sprite.position.set(ob.position.x, ob.position.y + yuks + Math.sin(t * 2 + o.faz) * 0.05, ob.position.z);
+        const sc2 = 0.55 + kam.uzak * 0.02; o.sprite.scale.set(sc2, sc2, 1); o.sprite.visible = true;
+      } else if (o.sprite) o.sprite.visible = false;
+    });
+  });
+  renderer.render(scene, camera);
+});
+
+/* ---------- Başlangıç ---------- */
+const ilkOrtam = ORTAMLAR.find((o) => '#' + o.id === location.hash);
+if (ilkOrtam) ortamYukle(ilkOrtam);
+else { ortamYukle(ORTAMLAR[0]); seciciAc(); }
+</script>
+</body>
+</html>
