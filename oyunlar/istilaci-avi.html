@@ -191,11 +191,11 @@ const YUKSELTME = [
   { id: 'tarayici', ad: '📡 Tarayıcı', alt: 'Türleri uzaktan tanır, istilacıları işaretler', fiyat: [60, 100, 160] },
 ];
 const deger = {
-  menzil: () => 2.8 + kayit.sev.ag * 1.1,
+  menzil: () => (2.8 + kayit.sev.ag * 1.1) * 5, // Uraz'ın isteği (24 Aralık 2026): yakalama mesafesi 5 kat
   hiz: () => 1 + kayit.sev.hiz * 0.2,
   canta: () => [3, 5, 7, 10][kayit.sev.canta],
   tuketim: () => [1, 0.75, 0.58, 0.45][kayit.sev.depo],
-  tarama: () => [9, 15, 22, 30][kayit.sev.tarayici],
+  tarama: () => Math.max([9, 15, 22, 30][kayit.sev.tarayici], deger.menzil() + 2), // yakalanabilecek canlının adı her zaman görünsün
 };
 async function atolye() {
   Oyun.ses.tik();
@@ -518,7 +518,7 @@ function sahaGuncelle(dt, t) {
   const tarMenzil = deger.tarama();
   if (en && ed < tarMenzil) {
     const tr = TURLER[en.tur]; taramaEl.hidden = false;
-    taramaEl.className = 'tarama ' + (kayit.sev.tarayici >= 1 || ed < 9 ? tr.durum : '');
+    taramaEl.className = 'tarama ' + (kayit.sev.tarayici >= 1 || ed < Math.max(9, deger.menzil() + 1) ? tr.durum : '');
     taramaEl.innerHTML = `${tr.ad}<small>${tr.durum === 'ist' ? 'İSTİLACI' : tr.durum === 'teh' ? 'İSTİLACI · ZEHİRLİ, BİLDİR' : 'YERLİ: DOKUNMA'}</small>`;
     _v.copy(en.m.position); _v.y += 1.2; _v.project(camera);
     const yw = taramaEl.offsetWidth / 2 + 6; taramaEl.style.left = Math.max(yw, Math.min(sahneEl.clientWidth - yw, (_v.x + 1) / 2 * sahneEl.clientWidth)) + 'px'; taramaEl.style.top = ((1 - _v.y) / 2 * sahneEl.clientHeight) + 'px';
