@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Mini Bilim Atölyesi · iklimsitesi (taslak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<script src="atolye-deneyler.js"></script>
+<style>
+  :root {
+    --yaprak: #2FB36F; --yaprak-koyu: #1E8A52; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D;
+    --murekkep: #23264A; --soluk: #565D80; --camgobegi: #17998F; --kagit: #FDF3DC;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: var(--kagit);
+    background-image: linear-gradient(rgba(35,38,74,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(35,38,74,.05) 1px, transparent 1px); background-size: 28px 28px; }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .taslak-not { background: var(--murekkep); color: #fff; text-align: center; font-size: 13px; padding: 6px; }
+
+  /* Menü (diğer sayfalarla aynı) */
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+
+  .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; position: relative; }
+  .bas { background: linear-gradient(160deg, #1FB3A6, var(--camgobegi) 60%, #11796F); color: #fff; padding: 96px 0 30px; position: relative; overflow: hidden; }
+  .bas::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--kagit); clip-path: polygon(0 100%, 0 40%, 4% 70%, 8% 35%, 12% 75%, 16% 40%, 20% 70%, 24% 30%, 28% 70%, 32% 45%, 36% 75%, 40% 35%, 44% 70%, 48% 40%, 52% 75%, 56% 35%, 60% 70%, 64% 40%, 68% 75%, 72% 35%, 76% 70%, 80% 45%, 84% 75%, 88% 35%, 92% 70%, 96% 40%, 100% 70%, 100% 100%); }
+  .bas-satir { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .yol-izi { font-weight: 800; font-size: 14px; opacity: .9; margin-bottom: 4px; }
+  .yol-izi a { text-decoration: underline; }
+  .bas h1 { font-size: clamp(34px, 5vw, 54px); text-shadow: 0 3px 0 rgba(35,38,74,.3); }
+  .bas p.alt { margin: 4px 0 0; font-weight: 800; font-size: 18px; color: #FFF1B8; }
+  .termo-kose { display: flex; align-items: center; gap: 10px; }
+  .termo-kose .termo { width: 96px; height: 100px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-8px); } }
+  .balon { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 300px; box-shadow: 0 4px 0 var(--murekkep); }
+
+  .giris { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 18px; margin: 22px 0 22px; }
+  .giris-kutu { background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; padding: 14px 18px; font-weight: 700; line-height: 1.5; box-shadow: 0 4px 0 var(--murekkep); }
+  .giris-kutu ol { margin: 6px 0 0; padding-left: 22px; }
+  .giris-kutu b { color: var(--camgobegi); }
+  .kural { background: #FFF1B8; border: 3px solid var(--murekkep); border-radius: 6px 18px 18px 18px; padding: 14px 18px; font-weight: 700; line-height: 1.45; box-shadow: 0 4px 0 var(--murekkep); transform: rotate(-.6deg); }
+  .kural h2, .giris-kutu h2 { font-size: 22px; margin-bottom: 4px; }
+  .kural ul { margin: 4px 0 0; padding-left: 20px; }
+
+  .deneyler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .deney { display: flex; flex-direction: column; text-align: left; background: #fff; border: 3px solid var(--murekkep); border-radius: 20px; overflow: hidden; padding: 0; box-shadow: 0 6px 0 var(--murekkep); transition: transform .12s; }
+  .deney:hover { transform: translateY(-4px); }
+  .deney:focus-visible { outline: 4px solid var(--gunes); outline-offset: 3px; }
+  .deney .resim { position: relative; aspect-ratio: 16 / 10; border-bottom: 3px solid var(--murekkep); }
+  .deney .resim svg { display: block; width: 100%; height: 100%; }
+  .rozet-satir { display: flex; flex-wrap: wrap; gap: 6px; }
+  .deney .no { background: var(--murekkep); color: #fff; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
+  .deney .uraz { background: var(--gunes); border: 2px solid var(--murekkep); border-radius: 999px; padding: 0 10px; font-weight: 800; font-size: 13px; }
+  .deney .bitti { background: var(--yaprak); color: #fff; border: 2px solid var(--murekkep); border-radius: 999px; padding: 0 10px; font-weight: 800; font-size: 13px; }
+  .deney .yazi { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .deney h3 { font-size: 22px; }
+  .deney .s { font-weight: 800; color: var(--camgobegi); }
+  .deney p { margin: 0; font-weight: 700; color: var(--soluk); font-size: 14.5px; line-height: 1.4; }
+  .cipler { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .cip { background: #F1F3F9; border-radius: 999px; padding: 2px 10px; font-weight: 800; font-size: 13px; }
+  .cip.yet { background: #FFE1D6; }
+  .rozetler { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 22px 0 40px; }
+  .rozet { display: inline-flex; align-items: center; gap: 6px; border: 3px dashed var(--soluk); border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: 15px; color: var(--soluk); background: #fff; }
+  .rozet.var { background: var(--gunes); color: var(--murekkep); border: 3px solid var(--murekkep); box-shadow: 0 3px 0 var(--murekkep); }
+
+  /* Deney penceresi */
+  .perde { position: fixed; inset: 0; z-index: 20; background: rgba(23,26,56,.6); display: flex; align-items: flex-start; justify-content: center; padding: 18px 12px; overflow-y: auto; }
+  .pencere { width: min(1040px, 100%); background: var(--kagit); border: 3px solid var(--murekkep); border-radius: 22px; box-shadow: 0 8px 0 var(--murekkep); overflow: hidden; }
+  .p-bas { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--camgobegi); color: #fff; }
+  .p-bas h2 { font-size: 26px; }
+  .p-bas .s { font-weight: 800; color: #FFF1B8; }
+  .p-bas > div { flex: 1; }
+  .kapat { width: 42px; height: 42px; border-radius: 50%; border: 3px solid #fff; background: transparent; color: #fff; font-weight: 800; font-size: 18px; flex: none; }
+  .adimlar-cubuk { display: flex; gap: 6px; padding: 12px 18px 0; flex-wrap: wrap; }
+  .adim-isaret { display: flex; align-items: center; gap: 6px; border: 2px solid var(--soluk); color: var(--soluk); border-radius: 999px; padding: 3px 12px 3px 4px; font-weight: 800; font-size: 14px; background: #fff; }
+  .adim-isaret b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #E4E7F0; font-size: 13px; }
+  .adim-isaret.simdi { border-color: var(--murekkep); color: var(--murekkep); background: var(--gunes); }
+  .adim-isaret.simdi b, .adim-isaret.gecti b { background: var(--murekkep); color: #fff; }
+  .adim-isaret.gecti { border-color: var(--yaprak-koyu); color: var(--yaprak-koyu); }
+  .p-govde { padding: 16px 18px 20px; }
+  .soru-buyuk { font-family: 'Baloo 2', sans-serif; font-size: clamp(22px, 3vw, 30px); margin: 4px 0 12px; }
+  .secenek-liste { display: grid; gap: 10px; max-width: 640px; }
+  .secenek { display: flex; align-items: center; gap: 10px; text-align: left; border: 3px solid var(--murekkep); background: #fff; border-radius: 16px; padding: 12px 16px; font-weight: 800; font-size: 18px; box-shadow: 0 4px 0 var(--murekkep); }
+  .secenek b { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--murekkep); font-size: 15px; }
+  .secenek:hover, .secenek:focus-visible { background: #FFF1B8; outline: none; }
+  .secenek.secili { background: var(--gunes); }
+  .not-kutu { margin-top: 14px; border-radius: 16px; padding: 12px 16px; font-weight: 700; line-height: 1.5; border: 3px solid var(--murekkep); background: #fff; max-width: 760px; }
+  .not-kutu.iyi { background: #DDF5E7; }
+  .not-kutu.tamir { background: #FFE9C7; }
+  .not-kutu h3 { font-size: 20px; margin-bottom: 2px; }
+  .ileri-satir { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; align-items: center; }
+  .dugme { border: 3px solid var(--murekkep); background: var(--gunes); border-radius: 999px; padding: 10px 22px; font-weight: 800; font-size: 17px; box-shadow: 0 4px 0 var(--murekkep); }
+  .dugme:disabled { opacity: .45; cursor: default; }
+  .dugme.ikinci { background: #fff; }
+  .dugme.dikkat { animation: dikkat 1.4s ease-in-out infinite; }
+  @keyframes dikkat { 50% { transform: scale(1.06); } }
+  .iki-sutun { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .panel { background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; padding: 14px 16px; }
+  .panel h3 { font-size: 22px; margin-bottom: 6px; }
+  .panel h4 { margin: 10px 0 4px; font-size: 16px; }
+  .malzeme { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  .malzeme li { background: #F1F3F9; border-radius: 10px; padding: 3px 10px; font-weight: 700; font-size: 14.5px; }
+  .tarif { margin: 0; padding-left: 0; list-style: none; counter-reset: a; }
+  .tarif li { counter-increment: a; position: relative; padding: 6px 0 6px 38px; font-weight: 700; line-height: 1.45; border-bottom: 1px dashed #D6DAE8; }
+  .tarif li::before { content: counter(a); position: absolute; left: 0; top: 6px; width: 28px; height: 28px; border-radius: 50%; background: var(--camgobegi); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+  .guv { margin-top: 10px; background: #FFF1B8; border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 14.5px; line-height: 1.45; }
+  .guv ul { margin: 2px 0 0; padding-left: 18px; }
+  .yetiskin { display: inline-block; margin-top: 8px; background: #FFE1D6; border-radius: 999px; padding: 3px 12px; font-weight: 800; font-size: 14px; }
+  .sim-kutu { border: 3px solid var(--murekkep); border-radius: 14px; overflow: hidden; background: #fff; touch-action: manipulation; }
+  .sim-kutu svg { display: block; width: 100%; height: auto; }
+  .sim-dugmeler { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .sim-dugmeler button { border: 3px solid var(--murekkep); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 16px; box-shadow: 0 3px 0 var(--murekkep); user-select: none; -webkit-user-select: none; touch-action: none; }
+  .sim-dugmeler button.ana { background: var(--gunes); }
+  .sim-dugmeler button.basili { transform: translateY(2px); box-shadow: 0 1px 0 var(--murekkep); background: #FFE066; }
+  .sim-etiket { font-weight: 800; color: var(--camgobegi); margin-left: auto; }
+  .sim-not { font-size: 13px; color: var(--soluk); font-weight: 700; margin-top: 6px; }
+  .neden p { font-weight: 700; line-height: 1.55; margin: 0 0 8px; font-size: 17px; }
+  .iklim-kutu { margin-top: 10px; background: #DDF3FF; border: 3px solid var(--murekkep); border-radius: 16px; padding: 12px 16px; font-weight: 700; line-height: 1.55; }
+  .iklim-kutu h3 { font-size: 20px; margin-bottom: 2px; }
+  .bag { display: inline-block; margin-top: 10px; font-weight: 800; color: #1F6FB2; text-decoration: underline; }
+  .kaynak { margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--soluk); }
+  .kaynak a { text-decoration: underline; color: #1F6FB2; word-break: break-word; }
+
+  footer { background: var(--murekkep); color: #C9CCE8; text-align: center; font-weight: 700; padding: 12px 20px 34px; font-size: 14px; }
+  footer a { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) { .termo-kose .termo, .dugme.dikkat { animation: none !important; } }
+  @media (max-width: 1000px) {
+    .deneyler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .iki-sutun, .giris { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 600px) {
+    header { position: static; background: #11796F; }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    nav { margin-left: 0; }
+    .bas { padding-top: 22px; }
+    .ic { padding: 0 12px; }
+    .deneyler { grid-template-columns: minmax(0, 1fr); }
+    .termo-kose .termo { width: 70px; height: 73px; }
+    .balon { font-size: 14.5px; }
+    .perde { padding: 6px; }
+    .p-bas { padding: 10px 12px; }
+    .p-bas h2 { font-size: 21px; }
+    .p-govde { padding: 12px; }
+    .adimlar-cubuk { padding: 10px 12px 0; }
+    .adim-isaret { font-size: 12.5px; padding-right: 8px; }
+    .secenek { font-size: 16px; padding: 10px 12px; }
+    .sim-etiket { flex-basis: 100%; margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK · Mini Bilim Atölyesi. Kara lahana deneyi Uraz'ın fikri; deneyler, metinler ve canlandırmalar hazır.</div>
+<header>
+  <div class="ust">
+    <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a><a href="baslamadan-once.html">Başlamadan Önce</a><a href="temel-kavramlar.html">Temel Kavramlar</a><a href="guncel-veriler.html">Güncel Veriler</a><a href="zaman-makinesi.html">Zaman Makinesi</a>
+      <a href="challengelar.html">Challengelar</a><a href="videolar.html">Videolar</a><a href="laboratuvar.html">Lab</a><a href="oyunlar/">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="bas">
+  <div class="ic">
+    <div class="bas-satir">
+      <div>
+        <div class="yol-izi"><a href="index.html">Ana Sayfa</a> › Mini Bilim Atölyesi</div>
+        <h1>Mini Bilim Atölyesi</h1>
+        <p class="alt">Evde dene, tahmin et, nedenini keşfet</p>
+      </div>
+      <div class="termo-kose"><div class="balon" id="balon">Önce tahmin et, sonra dene! Yanılmak da bilimin bir parçası.</div><span class="termo" data-termo="mutlu"></span></div>
+    </div>
+  </div>
+</section>
+
+<main class="ic">
+  <div class="giris">
+    <div class="giris-kutu">
+      <h2>🔬 Nasıl çalışır?</h2>
+      Bu deneyler evdeki basit malzemelerle yapılır ve her biri iklimle ilgili bir şeyi gösterir.
+      <ol>
+        <li><b>Tahmin et:</b> Sence ne olacak?</li>
+        <li><b>Dene:</b> Evde yap ya da malzemen yoksa ekranda canlandırmasını izle.</li>
+        <li><b>Ne oldu?</b> Gördüğünü işaretle.</li>
+        <li><b>Neden?</b> Bilimsel açıklamayı ve iklimle bağlantısını oku.</li>
+      </ol>
+    </div>
+    <div class="kural">
+      <h2>🦺 Atölye kuralları</h2>
+      <ul>
+        <li>Sıcak su, ocak ya da bıçak gereken işleri <b>bir yetişkin</b> yapar.</li>
+        <li>Deney malzemelerini yeme, içme. Pipetle yalnızca üfle.</li>
+        <li>Deneyden sonra ellerini yıka, ortalığı topla.</li>
+        <li>Fotoğraf çekersen kendine sakla; bu sitede hiçbir şey paylaşılmaz.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="deneyler" id="deneyler"></div>
+  <div class="rozetler" id="rozetler"></div>
+</main>
+<footer>iklimsitesi · Uraz'ın TÜBİTAK 2204-B projesi · <a href="kaynaklar.html">Kaynaklar</a></footer>
+
+<div class="perde" id="perde" hidden>
+  <div class="pencere" role="dialog" aria-modal="true" aria-labelledby="p-ad">
+    <div class="p-bas"><div><h2 id="p-ad"></h2><div class="s" id="p-soru"></div></div><button class="kapat" id="kapat" aria-label="Kapat">✕</button></div>
+    <div class="adimlar-cubuk" id="adimlar-cubuk"></div>
+    <div class="p-govde" id="govde"></div>
+  </div>
+</div>
+
+<script>
+/* Mini Bilim Atölyesi
+   - Kara lahana deneyi Uraz'ın fikri. Diğer deneylerin seçimi, metinler, canlandırmalar ve kod Claude Code'un (beyan edilecek).
+   - Tahminler ve sonuçlar yalnızca bu cihazda (localStorage) tutulur; hiçbir yere gönderilmez. */
+const $ = (id) => document.getElementById(id);
+const DS = window.DENEYLER;
+const KAYIT = 'iklimsitesi_atolye';
+const kayit = Object.assign({ yapilan: {} }, JSON.parse(localStorage.getItem(KAYIT) || '{}'));
+const kaydet = () => localStorage.setItem(KAYIT, JSON.stringify(kayit));
+const HARF = ['A', 'B', 'C'];
+const ADIM_AD = ['Tahmin et', 'Dene', 'Ne oldu?', 'Neden?'];
+const svg = (ic) => `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ic}</svg>`;
+
+/* ---------- Kartlar ---------- */
+function kartlariCiz() {
+  $('deneyler').innerHTML = '';
+  DS.forEach((d, n) => {
+    const b = document.createElement('button');
+    b.className = 'deney';
+    b.setAttribute('aria-label', `Deney ${n + 1}: ${d.ad}`);
+    const bitti = kayit.yapilan[d.id]?.bitti;
+    b.innerHTML = `<div class="resim" style="background:${d.renk}">${svg(d.sim.ciz(0, { t: 0 }))}</div>
+      <div class="yazi"><div class="rozet-satir"><span class="no">Deney ${n + 1}</span>${d.uraz ? '<span class="uraz">💡 Uraz\'ın fikri</span>' : ''}${bitti ? '<span class="bitti">✓ Yapıldı</span>' : ''}</div><h3>${d.ad}</h3><div class="s">${d.soru}</div><p>${d.kisa}</p>
+      <div class="cipler"><span class="cip">⏱ ${d.sure}</span>${d.yetiskin ? '<span class="cip yet">🧑 Yetişkinle</span>' : '<span class="cip">🙂 Tek başına</span>'}</div></div>`;
+    b.onclick = () => { location.hash = d.id; };
+    $('deneyler').appendChild(b);
+  });
+  const say = DS.filter((d) => kayit.yapilan[d.id]?.bitti).length;
+  $('rozetler').innerHTML = `<span class="rozet${say === DS.length ? ' var' : ''}">🔬 Genç Bilim İnsanı · ${say}/${DS.length}</span>`;
+  if (say === DS.length) $('balon').textContent = 'Altı deneyin hepsini bitirdin. Sen gerçek bir bilim insanısın!';
+}
+
+/* ---------- Deney penceresi ---------- */
+let D = null, adim = 0, kay = null, sim = null, dongu = null;
+
+function adimCubuk() {
+  $('adimlar-cubuk').innerHTML = ADIM_AD.map((a, n) => `<span class="adim-isaret${n === adim ? ' simdi' : n < adim ? ' gecti' : ''}"><b>${n < adim ? '✓' : n + 1}</b>${a}</span>`).join('');
+}
+function secenekler(liste, secili, tikla) {
+  return `<div class="secenek-liste">${liste.map((s, n) => `<button class="secenek${secili === s.d ? ' secili' : ''}" data-d="${s.d}"><b>${HARF[n]}</b>${s.y}</button>`).join('')}</div>`;
+}
+function bagla(tikla) { $('govde').querySelectorAll('.secenek').forEach((b) => { b.onclick = () => tikla(b.dataset.d); }); }
+
+function goster() {
+  simDur();
+  adimCubuk();
+  const g = $('govde');
+  if (adim === 0) {
+    g.innerHTML = `<div class="soru-buyuk">🤔 ${D.tahmin.soru}</div>${secenekler(D.tahmin.sec, kay.tahmin)}
+      <div class="ileri-satir"><button class="dugme" id="ileri" ${kay.tahmin ? '' : 'disabled'}>Dene →</button><span style="font-weight:700;color:var(--soluk)">Önce bir tahmin seç. Doğru ya da yanlış diye bir şey yok!</span></div>`;
+    bagla((d) => { kay.tahmin = d; kaydet(); goster(); $('ileri').focus(); });
+  } else if (adim === 1) {
+    g.innerHTML = `<div class="iki-sutun">
+      <div class="panel"><h3>🏠 Evde dene</h3>
+        <h4>Malzemeler</h4><ul class="malzeme">${D.malzeme.map((m) => `<li>${m}</li>`).join('')}</ul>
+        <h4>Adımlar</h4><ol class="tarif">${D.adimlar.map((a) => `<li>${a}</li>`).join('')}</ol>
+        ${D.yetiskin ? `<span class="yetiskin">🧑 ${D.yetiskin}</span>` : ''}
+        <div class="guv"><b>🦺 Güvenlik</b><ul>${D.guvenlik.map((x) => `<li>${x}</li>`).join('')}</ul></div>
+      </div>
+      <div class="panel"><h3>🖥️ Ekranda dene</h3>
+        <div style="font-weight:700;color:var(--soluk);margin-bottom:8px">Malzemen yoksa ya da önce görmek istersen canlandırmayı izle.</div>
+        <div class="sim-kutu" id="sim-kutu" style="background:${D.renk}"></div>
+        <div class="sim-dugmeler" id="sim-dugmeler"></div>
+        <div class="sim-not">Canlandırma temsilîdir; gerçek deneyde renkler ve süreler biraz farklı olabilir.</div>
+      </div></div>
+      <div class="ileri-satir"><button class="dugme ikinci" id="geri">← Tahmin</button><button class="dugme" id="ileri">Deneyi yaptım / izledim: Ne oldu? →</button></div>`;
+    $('geri').onclick = () => { adim = 0; goster(); };
+    simKur();
+  } else if (adim === 2) {
+    const t = D.tahmin.sec.find((s) => s.d === kay.tahmin);
+    let geri = '';
+    if (kay.gozlem) {
+      const o = D.gozlem.sec.find((s) => s.d === kay.gozlem);
+      const bek = D.gozlem.sec.find((s) => s.beklenen);
+      if (o.beklenen) {
+        geri = t?.dogru
+          ? `<div class="not-kutu iyi"><h3>🎯 Tahminin doğru çıktı!</h3>Tahmin ettin, denedin ve doğruladın. Bilim insanları da tam böyle çalışır.</div>`
+          : `<div class="not-kutu iyi"><h3>🔎 Tahminin farklıydı, ama sorun değil!</h3>Bilim insanları da sık sık yanılır. Önemli olan denemek ve gözlemlemek. Şimdi nedenine bakalım.</div>`;
+      } else {
+        geri = `<div class="not-kutu tamir"><h3>🔧 Beklenen sonuç: ${bek.y}</h3>${D.olmadiysa}<br>İstersen ekrandaki canlandırmaya da bakabilirsin.</div>`;
+      }
+    }
+    g.innerHTML = `<div class="soru-buyuk">👀 ${D.gozlem.soru}</div>${secenekler(D.gozlem.sec, kay.gozlem)}${geri}
+      <div class="ileri-satir"><button class="dugme ikinci" id="geri">← Dene</button><button class="dugme" id="ileri" ${kay.gozlem ? '' : 'disabled'}>Neden? →</button></div>`;
+    bagla((d) => { kay.gozlem = d; kaydet(); goster(); $('ileri').focus({ preventScroll: true }); });
+    $('geri').onclick = () => { adim = 1; goster(); };
+  } else {
+    const sira = DS.indexOf(D), sonraki = DS[(sira + 1) % DS.length];
+    const say = DS.filter((d) => kayit.yapilan[d.id]?.bitti || d === D).length;
+    g.innerHTML = `<div class="neden"><div class="soru-buyuk">💡 Neden böyle oldu?</div>${D.neden.map((p) => `<p>${p}</p>`).join('')}</div>
+      <div class="iklim-kutu"><h3>🌍 İklimle bağlantısı</h3>${D.iklim}</div>
+      <a class="bag" href="${D.bag.href}">→ ${D.bag.ad}</a>
+      <div class="kaynak"><b>Kaynaklar:</b> ${D.kaynaklar.map(([a, u]) => `${a} <a href="${u}" target="_blank" rel="noopener">${u}</a>`).join(' · ')}</div>
+      <div class="ileri-satir"><button class="dugme ikinci" id="geri">← Ne oldu?</button><button class="dugme" id="ileri">✓ Deneyi bitir</button><button class="dugme ikinci" id="sonraki">Sonraki deney: ${sonraki.ad} →</button></div>
+      ${say === DS.length && !kay.bitti ? '<div class="not-kutu iyi"><h3>🏅 Son deney!</h3>Bitirince <b>Genç Bilim İnsanı</b> rozetini kazanacaksın.</div>' : ''}`;
+    $('geri').onclick = () => { adim = 2; goster(); };
+    const bitir = () => { kay.bitti = true; kaydet(); kartlariCiz(); };
+    $('ileri').onclick = () => { bitir(); kapat(); };
+    $('sonraki').onclick = () => { bitir(); location.hash = sonraki.id; };
+    $('ileri').focus({ preventScroll: true });
+  }
+  if (adim === 1) $('ileri').onclick = () => { adim = 2; goster(); };
+  else if (adim === 0) $('ileri').onclick = () => { adim = 1; goster(); };
+  else if (adim === 2) $('ileri').onclick = () => { adim = 3; goster(); };
+}
+
+/* ---------- Ekrandaki canlandırma ---------- */
+function simKur() {
+  const s = D.sim;
+  sim = { v: 0, enCok: 0, enAz: 0, hedef: null, basili: null, tamam: false, son: 0, ciz: 0 };
+  $('sim-dugmeler').innerHTML = s.dugmeler.map((b, n) => `<button class="${n === 0 ? 'ana' : ''}" data-n="${n}">${b.y}</button>`).join('') + '<button data-bastan="1">↺ Baştan</button><span class="sim-etiket" id="sim-etiket"></span>';
+  $('sim-dugmeler').querySelectorAll('button').forEach((el) => {
+    if (el.dataset.bastan) { el.onclick = () => { Object.assign(sim, { v: 0, enCok: 0, enAz: 0, hedef: null, basili: null, tamam: false }); }; return; }
+    const b = s.dugmeler[+el.dataset.n];
+    if (b.tut) {
+      const bas = (e) => { e.preventDefault(); if (e.pointerId !== undefined) { try { el.setPointerCapture(e.pointerId); } catch (_) {} } sim.basili = b; el.classList.add('basili'); };
+      const birak = () => { sim.basili = null; el.classList.remove('basili'); };
+      el.addEventListener('pointerdown', bas);
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => el.addEventListener(t, birak));
+      el.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) bas(e); });
+      el.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') birak(); });
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    } else {
+      el.onclick = () => { sim.hedef = b.hedef; };
+    }
+  });
+  sim.son = performance.now();
+  const kare = (simdi) => {
+    const dt = Math.min(100, simdi - sim.son); sim.son = simdi;
+    const h = sim.basili ? sim.basili.hedef : sim.hedef;
+    if (h !== null && h !== undefined) {
+      const adimB = dt / s.sure;
+      sim.v = h > sim.v ? Math.min(h, sim.v + adimB) : Math.max(h, sim.v - adimB);
+      if (!sim.basili && sim.v === h) sim.hedef = null;
+    }
+    sim.enCok = Math.max(sim.enCok, sim.v); sim.enAz = Math.min(sim.enAz, sim.v);
+    if (simdi - sim.ciz > 33) {
+      sim.ciz = simdi;
+      $('sim-kutu').innerHTML = svg(s.ciz(sim.v, { t: simdi, aktif: !!sim.basili }));
+      $('sim-etiket').textContent = s.etiket(sim.v);
+    }
+    if (!sim.tamam && s.bitti(sim)) {
+      sim.tamam = true;
+      $('sim-etiket').textContent = '✓ Tamam!';
+      $('ileri').classList.add('dikkat');
+    }
+    dongu = requestAnimationFrame(kare);
+  };
+  dongu = requestAnimationFrame(kare);
+}
+function simDur() { if (dongu) cancelAnimationFrame(dongu); dongu = null; }
+
+function ac(id) {
+  D = DS.find((d) => d.id === id);
+  if (!D) return;
+  kay = kayit.yapilan[D.id] = kayit.yapilan[D.id] || {};
+  adim = kay.bitti ? 3 : kay.gozlem ? 2 : kay.tahmin ? 1 : 0;
+  if (kay.bitti) adim = 0; // bitmiş deney baştan açılır, önceki seçimler görünür
+  $('p-ad').textContent = D.ad;
+  $('p-soru').textContent = D.soru;
+  $('perde').hidden = false;
+  document.body.style.overflow = 'hidden';
+  goster();
+  $('perde').scrollTop = 0;
+  $('kapat').focus({ preventScroll: true });
+}
+function kapat() {
+  simDur();
+  $('perde').hidden = true;
+  document.body.style.overflow = '';
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  kartlariCiz();
+}
+$('kapat').onclick = kapat;
+$('perde').addEventListener('click', (e) => { if (e.target === $('perde')) kapat(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('perde').hidden) kapat(); });
+function hashAc() { const id = location.hash.slice(1); if (DS.some((d) => d.id === id)) ac(id); else if (!$('perde').hidden) kapat(); }
+window.addEventListener('hashchange', hashAc);
+kartlariCiz();
+hashAc();
+</script>
+</body>
+</html>
