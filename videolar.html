@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Etkileşimli Videolar · iklimsitesi (taslak)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<script src="veriler.js"></script>
+<script src="video-hikayeler.js"></script>
+<style>
+  :root {
+    --yaprak: #2FB36F; --yaprak-koyu: #1E8A52; --gok: #4FB6E8; --gunes: #FFC93C; --ates: #FF6B3D;
+    --murekkep: #23264A; --soluk: #565D80; --gece: #1B1F45;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: var(--gece); }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .taslak-not { background: var(--murekkep); color: #fff; text-align: center; font-size: 13px; padding: 6px; }
+
+  /* Menü (diğer sayfalarla aynı) */
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
+  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  nav a.aktif { background: var(--yaprak); color: #fff; }
+
+  /* Sinema salonu */
+  .salon { position: relative; padding: 96px 0 40px; color: #fff; background: radial-gradient(ellipse at 50% -10%, #3A3F8F 0%, var(--gece) 60%); overflow: hidden; }
+  .salon::before { content: ''; position: absolute; left: 0; right: 0; top: 74px; height: 14px; background: repeating-linear-gradient(90deg, #FFC93C 0 18px, transparent 18px 34px); opacity: .5; }
+  .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; position: relative; }
+  .bas-satir { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin: 18px 0 16px; }
+  .yol-izi { font-weight: 800; font-size: 14px; opacity: .85; margin-bottom: 4px; }
+  .yol-izi a { text-decoration: underline; }
+  .bas-satir h1 { font-size: clamp(34px, 5vw, 54px); text-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .bas-satir p.alt { margin: 4px 0 0; font-weight: 800; font-size: 18px; color: #FFE066; }
+  .termo-kose { display: flex; align-items: center; gap: 10px; }
+  .termo-kose .termo { width: 96px; height: 100px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-8px); } }
+  .balon { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 300px; box-shadow: 0 4px 0 #000; }
+  .giris-kutu { background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25); border-radius: 18px; padding: 12px 16px; margin-bottom: 20px; font-weight: 700; line-height: 1.5; }
+  .giris-kutu b { color: #FFE066; }
+
+  .afisler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .afis { display: flex; flex-direction: column; text-align: left; background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 20px; overflow: hidden; padding: 0; box-shadow: 0 6px 0 #000; transition: transform .12s; }
+  .afis:hover { transform: translateY(-4px); }
+  .afis:focus-visible { outline: 4px solid var(--gunes); outline-offset: 3px; }
+  .afis .onizleme { position: relative; aspect-ratio: 16 / 9; border-bottom: 3px solid var(--murekkep); overflow: hidden; }
+  .afis .onizleme svg { display: block; width: 100%; height: 100%; }
+  .afis .onizleme * { animation: none !important; }
+  .afis .oynat { position: absolute; inset: 0; margin: auto; width: 62px; height: 62px; border-radius: 50%; background: rgba(255,255,255,.92); border: 3px solid var(--murekkep); display: grid; place-items: center; font-size: 26px; padding-left: 4px; box-shadow: 0 3px 0 var(--murekkep); }
+  .afis .sure { position: absolute; right: 8px; bottom: 8px; background: var(--murekkep); color: #fff; border-radius: 8px; padding: 1px 8px; font-weight: 800; font-size: 13px; }
+  .afis .izlendi { position: absolute; left: 8px; top: 8px; background: var(--yaprak); color: #fff; border: 2px solid var(--murekkep); border-radius: 999px; padding: 1px 10px; font-weight: 800; font-size: 13px; }
+  .afis .yazi { padding: 10px 14px 14px; }
+  .afis h3 { font-size: 21px; }
+  .afis p { margin: 4px 0 0; font-weight: 700; color: var(--soluk); font-size: 14.5px; }
+  .afis .kac { margin-top: 8px; font-weight: 800; font-size: 13px; color: var(--soluk); }
+  .rozetler { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+  .rozet { display: inline-flex; align-items: center; gap: 6px; border: 3px solid rgba(255,255,255,.4); border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: 14.5px; color: rgba(255,255,255,.7); }
+  .rozet.var { background: var(--gunes); color: var(--murekkep); border-color: var(--murekkep); box-shadow: 0 3px 0 #000; }
+
+  /* Oynatıcı */
+  .oynatici { position: fixed; inset: 0; z-index: 20; background: rgba(10,12,32,.94); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .ekran { width: min(1000px, 100%, calc((100vh - 230px) * 16 / 9 + 0px)); min-width: min(100%, 320px); color: #fff; }
+  .ek-bas { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .ek-bas h2 { font-size: 22px; flex: 1; }
+  .ek-bas .adim-say { font-weight: 800; font-size: 13px; opacity: .75; }
+  .kapat { width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; background: transparent; color: #fff; font-weight: 800; font-size: 18px; flex: none; }
+  .sahne { position: relative; aspect-ratio: 16 / 9; border: 3px solid #fff; border-radius: 16px; overflow: hidden; background: #000; }
+  .sahne > svg { display: block; width: 100%; height: 100%; }
+  .katman-svg { position: absolute; inset: 0; transition: opacity .45s; }
+  .katman-svg svg { display: block; width: 100%; height: 100%; }
+  .karar { position: absolute; inset: 0; background: rgba(27,31,69,.78); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; text-align: center; }
+  .karar .etiket { background: var(--gunes); color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 999px; padding: 2px 14px; font-weight: 800; font-size: 14px; letter-spacing: .05em; }
+  .karar h3 { font-size: clamp(20px, 3vw, 30px); max-width: 720px; }
+  .karar .secenekler { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 860px; }
+  .karar button { border: 3px solid var(--murekkep); background: #fff; color: var(--murekkep); border-radius: 18px; padding: 10px 18px; font-weight: 800; font-size: clamp(15px, 2vw, 19px); box-shadow: 0 4px 0 #000; max-width: 380px; }
+  .karar button:hover, .karar button:focus-visible { background: var(--gunes); outline: none; }
+  .karar button b { display: inline-block; width: 28px; height: 28px; line-height: 24px; border-radius: 50%; border: 2px solid var(--murekkep); margin-right: 8px; font-size: 15px; }
+  .altyazi { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; min-height: 76px; background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 16px; padding: 8px 14px 8px 8px; }
+  .altyazi .termo { width: 56px; height: 58px; flex: none; }
+  .altyazi p { margin: 0; font-weight: 800; font-size: clamp(16px, 2vw, 20px); line-height: 1.4; align-self: center; }
+  .kontrol { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .kontrol button { border: 3px solid #fff; background: transparent; color: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; }
+  .kontrol button:disabled { opacity: .35; cursor: default; }
+  .kontrol button[aria-pressed="true"] { background: var(--gunes); color: var(--murekkep); border-color: var(--gunes); }
+  .ilerleme { flex: 1; min-width: 160px; height: 12px; background: rgba(255,255,255,.2); border-radius: 999px; position: relative; }
+  .ilerleme .dolu { position: absolute; left: 0; top: 0; bottom: 0; background: var(--gunes); border-radius: 999px; transition: width .4s; }
+  .ilerleme .isaret { position: absolute; top: -4px; width: 20px; height: 20px; margin-left: -10px; background: #fff; border: 3px solid var(--murekkep); transform: rotate(45deg); border-radius: 4px; }
+  .ilerleme .isaret.gecti { background: var(--gunes); }
+  .son { position: absolute; inset: 0; background: #fff; color: var(--murekkep); overflow-y: auto; padding: 18px 22px; }
+  .son h3 { font-size: 26px; margin-bottom: 6px; }
+  .son ul { margin: 6px 0 12px; padding-left: 22px; font-weight: 700; line-height: 1.45; }
+  .son .secimlerim li { color: var(--soluk); }
+  .son .secimlerim .dogru { color: var(--yaprak-koyu); }
+  .son .secimlerim .not { color: #C2410C; font-weight: 800; }
+  .son .kaynak { font-size: 13px; font-weight: 700; color: var(--soluk); }
+  .son .kaynak a { text-decoration: underline; color: #1F6FB2; word-break: break-word; }
+  .son .dugmeler { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .son .dugmeler button { border: 3px solid var(--murekkep); border-radius: 999px; padding: 8px 18px; font-weight: 800; background: var(--gunes); box-shadow: 0 3px 0 var(--murekkep); }
+  .son .dugmeler button.ikinci { background: #fff; }
+
+  /* Sahne hareketleri */
+  .v-kar { animation: kar linear infinite; }
+  @keyframes kar { to { transform: translateY(580px); } }
+  .v-bulut { animation: vb 14s ease-in-out infinite alternate; }
+  @keyframes vb { to { transform: translateX(40px); } }
+  .v-yuruyus { animation: yuru 12s linear infinite; }
+  @keyframes yuru { from { transform: translate(80px, 460px); } to { transform: translate(820px, 275px); } }
+  .v-kopek { animation: kopek 1.6s ease-in-out infinite alternate; }
+  @keyframes kopek { 0% { transform: translate(-40px, 6px); } 50% { transform: translate(55px, -20px); } 100% { transform: translate(5px, 10px); } }
+  .v-gidis { animation: gidis 7s linear infinite; }
+  .v-gidis.yavas { animation-duration: 11s; }
+  @keyframes gidis { from { transform: translateX(170px); } to { transform: translateX(750px); } }
+  .v-duman circle { animation: duman 2.2s ease-out infinite; }
+  .v-duman circle:nth-child(2) { animation-delay: -.7s; } .v-duman circle:nth-child(3) { animation-delay: -1.4s; }
+  @keyframes duman { from { transform: translate(0, 0); opacity: .9; } to { transform: translate(-18px, -30px); opacity: 0; } }
+  .v-pervane { animation: don 1.8s linear infinite; }
+  @keyframes don { to { transform: rotate(360deg); } }
+  .v-posi { transform-box: fill-box; transform-origin: 50% 100%; animation: posi 3s ease-in-out infinite alternate; }
+  @keyframes posi { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+  .v-dalga { animation: dalga 2.5s ease-in-out infinite alternate; }
+  @keyframes dalga { to { transform: translateX(-16px); } }
+  .v-cubuk { animation: belir .4s ease-out both; }
+  @keyframes belir { from { opacity: 0; } }
+  .v-cubuk-yatay { transform-box: fill-box; transform-origin: 0 50%; animation: uza .8s ease-out both; }
+  @keyframes uza { from { transform: scaleX(0); } }
+  .v-isik { animation: isik 4s linear infinite; }
+  @keyframes isik { from { transform: translate(-400px, -200px); opacity: 0; } 10%, 85% { opacity: 1; } to { transform: translate(-60px, -36px); opacity: 0; } }
+  .v-isi { animation: isi 4s linear infinite; }
+  @keyframes isi { from { transform: rotate(var(--a)) translateX(70px); opacity: 0; } 15% { opacity: 1; } to { transform: rotate(var(--a)) translateX(360px); opacity: 0; } }
+  .v-isi-geri { animation: isigeri 4s ease-in-out infinite; }
+  @keyframes isigeri { from { transform: rotate(var(--a)) translateX(70px); opacity: 0; } 15% { opacity: 1; } 50% { transform: rotate(var(--a)) translateX(175px); } 85% { opacity: 1; } to { transform: rotate(var(--a)) translateX(70px); opacity: 0; } }
+  .v-kacak { animation: kacak 1.5s ease-out infinite; }
+  @keyframes kacak { from { transform: translateX(0); opacity: 1; } to { transform: translateX(34px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sahne *, .termo-kose .termo { animation: none !important; }
+  }
+
+  footer { background: #0E1030; color: #C9CCE8; text-align: center; font-weight: 700; padding: 12px 20px 34px; font-size: 14px; }
+  footer a { text-decoration: underline; }
+
+  @media (max-width: 1000px) { .afisler { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) {
+    header { position: static; background: var(--gece); }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    nav { margin-left: 0; }
+    .salon { padding-top: 24px; }
+    .salon::before { top: 0; }
+    .ic { padding: 0 12px; }
+    .afisler { grid-template-columns: 1fr; }
+    .termo-kose .termo { width: 70px; height: 73px; }
+    .balon { font-size: 14.5px; }
+    .oynatici { padding: 6px; align-items: flex-start; overflow-y: auto; }
+    .ekran { width: 100%; }
+    .ek-bas h2 { font-size: 18px; }
+    .altyazi .termo { width: 44px; height: 46px; }
+    .karar { padding: 8px; gap: 6px; }
+    .karar h3 { font-size: 17px; }
+    .karar button { padding: 6px 10px; font-size: 14px; border-radius: 12px; }
+    .karar button b { width: 22px; height: 22px; line-height: 18px; font-size: 12px; margin-right: 4px; }
+    .karar .etiket { font-size: 11px; }
+    .son { padding: 12px 14px; }
+    .son h3 { font-size: 20px; }
+    .ekran.bitti .sahne, .ekran.secim .sahne { aspect-ratio: auto; }
+    .ekran.bitti .katman-svg, .ekran.secim .katman-svg { display: none; }
+    .ekran.bitti .son, .ekran.secim .karar { position: static; padding: 16px 10px; background: var(--gece); }
+    .ekran.bitti .son { background: #fff; }
+    .ekran.secim .karar button { width: 100%; max-width: none; padding: 10px 12px; font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="taslak-not">TASLAK · Etkileşimli Videolar. Konular Uraz'ın; hikâyeler ve çizimler hazır.</div>
+<header>
+  <div class="ust">
+    <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a><a href="baslamadan-once.html">Başlamadan Önce</a><a href="temel-kavramlar.html">Temel Kavramlar</a><a href="guncel-veriler.html">Güncel Veriler</a><a href="zaman-makinesi.html">Zaman Makinesi</a>
+      <a href="challengelar.html">Challengelar</a><a class="aktif" href="videolar.html">Videolar</a><a href="laboratuvar.html">Lab</a><a href="oyunlar/">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<main class="salon">
+  <div class="ic">
+    <div class="bas-satir">
+      <div>
+        <div class="yol-izi"><a href="index.html">Ana Sayfa</a> › Videolar</div>
+        <h1>Etkileşimli Videolar</h1>
+        <p class="alt">İzle, karar ver, sonucu gör</p>
+      </div>
+      <div class="termo-kose"><div class="balon" id="balon">Bir video seç! Bazı yerlerde kararı sen vereceksin.</div><span class="termo" id="termo" data-termo="mutlu"></span></div>
+    </div>
+    <div class="giris-kutu">Her video yaklaşık <b>2 dakika</b>. Termo anlatır, sen karar verirsin; hikâye senin seçimine göre değişir. İstersen <b>🔊 Sesli anlatım</b> düğmesiyle Termo'yu dinleyebilirsin. Durdurmak için boşluk tuşu, ilerlemek için sağ ok tuşu.</div>
+    <div class="afisler" id="afisler"></div>
+    <div class="rozetler" id="rozetler"></div>
+  </div>
+</main>
+<footer>iklimsitesi · Uraz'ın TÜBİTAK 2204-B projesi · <a href="kaynaklar.html">Kaynaklar</a></footer>
+
+<div class="oynatici" id="oynatici" hidden>
+  <div class="ekran" role="dialog" aria-modal="true" aria-labelledby="ek-baslik">
+    <div class="ek-bas"><h2 id="ek-baslik"></h2><span class="adim-say" id="adim-say"></span><button class="kapat" id="kapat" aria-label="Videoyu kapat">✕</button></div>
+    <div class="sahne" id="sahne">
+      <div class="katman-svg" id="katman-a"></div>
+      <div class="katman-svg" id="katman-b" style="opacity:0"></div>
+      <div class="karar" id="karar" hidden><span class="etiket">KARAR SENİN</span><h3 id="karar-soru"></h3><div class="secenekler" id="karar-sec"></div></div>
+      <div class="son" id="son" hidden></div>
+    </div>
+    <div class="altyazi" aria-live="polite"><span class="termo" id="altyazi-termo"></span><p id="altyazi"></p></div>
+    <div class="kontrol">
+      <button id="d-bastan" aria-label="Baştan başlat">⏮ Baştan</button>
+      <button id="d-oynat" aria-label="Duraklat">⏸ Duraklat</button>
+      <button id="d-ileri" aria-label="Sonraki">⏭ İleri</button>
+      <div class="ilerleme" id="ilerleme"><div class="dolu" id="dolu"></div></div>
+      <button id="d-ses" aria-pressed="false">🔊 Sesli anlatım</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Etkileşimli Videolar
+   - Konular Uraz'ın. Hikâyeler, kararlar, çizimler ve kod Claude Code'un (raporda beyan edilecek).
+   - Gerçek video dosyası yok: her "video", Termo'nun anlattığı, kararlarla dallanan canlandırılmış bir hikâye.
+   - İlerleme yalnızca bu cihazda (localStorage); çocuklardan hiçbir bilgi toplanmaz. */
+const $ = (id) => document.getElementById(id);
+const VS = window.VIDEOLAR;
+const KAYIT = 'iklimsitesi_videolar';
+const kayit = Object.assign({ izlenen: [] }, JSON.parse(localStorage.getItem(KAYIT) || '{}'));
+const kaydet = () => localStorage.setItem(KAYIT, JSON.stringify(kayit));
+const HARF = ['A', 'B', 'C'];
+
+/* ---------- Afişler ---------- */
+function svgSar(ic) { return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${ic}</svg>`; }
+function afisleriCiz() {
+  $('afisler').innerHTML = '';
+  VS.forEach((v) => {
+    const ilk = v.adimlar.find((a) => a.s);
+    const b = document.createElement('button');
+    b.className = 'afis';
+    b.setAttribute('aria-label', `${v.ad}: videoyu başlat`);
+    const kararSay = v.adimlar.filter((a) => a.soru).length;
+    b.innerHTML = `<div class="onizleme">${svgSar(v.sahneler[ilk.s](typeof ilk.p === 'function' ? {} : ilk.p || {}))}<span class="oynat">▶</span><span class="sure">~2 dk</span>${kayit.izlenen.includes(v.id) ? '<span class="izlendi">✓ İzlendi</span>' : ''}</div>
+      <div class="yazi"><h3>${v.ad}</h3><p>${v.kisa}</p><div class="kac">🔀 ${kararSay} karar</div></div>`;
+    b.onclick = () => { location.hash = v.id; };
+    $('afisler').appendChild(b);
+  });
+  const hepsi = VS.every((v) => kayit.izlenen.includes(v.id));
+  $('rozetler').innerHTML = `<span class="rozet${hepsi ? ' var' : ''}">🎬 Karar Ustası · ${kayit.izlenen.filter((id) => VS.some((v) => v.id === id)).length}/${VS.length}</span>`;
+}
+
+/* ---------- Oynatıcı ---------- */
+let V = null, S = {}, i = 0, zaman = null, oynuyor = false, sonSahne = '', aktifKatman = 'a', sesli = localStorage.getItem('iklimsitesi_sesli') === '1';
+const sesVar = 'speechSynthesis' in window;
+$('d-ses').hidden = !sesVar;
+$('d-ses').setAttribute('aria-pressed', String(sesli));
+$('altyazi-termo').innerHTML = termoSVG('mutlu');
+
+const deger = (x) => (typeof x === 'function' ? x(S) : x);
+const uygun = (a) => !a.ko || a.ko(S);
+
+function sahneCiz(a) {
+  const p = deger(a.p) || {};
+  const anahtar = a.s + JSON.stringify(p);
+  if (anahtar === sonSahne) return;
+  sonSahne = anahtar;
+  const yeni = aktifKatman === 'a' ? 'b' : 'a';
+  $(`katman-${yeni}`).innerHTML = svgSar(V.sahneler[a.s](p));
+  $(`katman-${yeni}`).style.opacity = 1;
+  $(`katman-${aktifKatman}`).style.opacity = 0;
+  aktifKatman = yeni;
+}
+function konus(yazi, bitince) {
+  clearTimeout(zaman);
+  if (sesli && sesVar) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(yazi.replace(/[🐕🚶❄☀⚠🔌⛽]/gu, ''));
+    u.lang = 'tr-TR';
+    const ses = speechSynthesis.getVoices().find((s) => s.lang && s.lang.toLowerCase().startsWith('tr'));
+    if (ses) u.voice = ses;
+    u.rate = 0.95;
+    let bitti = false;
+    const son = () => { if (bitti) return; bitti = true; if (bitince) zaman = setTimeout(bitince, 500); };
+    u.onend = son; u.onerror = son;
+    speechSynthesis.speak(u);
+    // Ses hiç başlamazsa takılmasın
+    zaman = setTimeout(() => { if (!speechSynthesis.speaking) son(); }, 1800 + yazi.length * 90);
+  } else if (bitince) {
+    zaman = setTimeout(bitince, Math.max(3600, 1400 + yazi.length * 58));
+  }
+}
+function ilerlemeYaz() {
+  const top = V.adimlar.length;
+  $('dolu').style.width = `${(Math.min(i, top) / top) * 100}%`;
+  $('ilerleme').querySelectorAll('.isaret').forEach((e) => e.classList.toggle('gecti', +e.dataset.i < i));
+  $('adim-say').textContent = i < top ? `${V.adimlar.slice(0, i + 1).filter(uygun).length}. sahne` : 'Bitti';
+}
+function goster() {
+  clearTimeout(zaman);
+  while (i < V.adimlar.length && !uygun(V.adimlar[i])) i++;
+  ilerlemeYaz();
+  if (i >= V.adimlar.length) return bitir();
+  const a = V.adimlar[i];
+  $('karar').hidden = true; $('son').hidden = true; dugmeYaz();
+  document.querySelector('.ekran').classList.remove('bitti', 'secim');
+  if (a.soru) {
+    oynuyor = false; dugmeYaz();
+    $('karar-soru').textContent = a.soru;
+    $('karar-sec').innerHTML = '';
+    a.sec.forEach((s, n) => {
+      const b = document.createElement('button');
+      b.innerHTML = `<b>${HARF[n]}</b>${s.y}`;
+      b.onclick = () => { S[a.k] = s.d; i++; oynuyor = true; dugmeYaz(); goster(); };
+      $('karar-sec').appendChild(b);
+    });
+    $('karar').hidden = false; dugmeYaz();
+    document.querySelector('.ekran').classList.add('secim');
+    $('altyazi').textContent = a.soru;
+    $('altyazi-termo').innerHTML = termoSVG('mutlu');
+    konus(a.soru, null);
+    setTimeout(() => $('karar-sec').querySelector('button')?.focus({ preventScroll: true }), 50);
+    return;
+  }
+  sahneCiz(a);
+  const yazi = deger(a.y);
+  $('altyazi').textContent = yazi;
+  if (oynuyor) konus(yazi, () => { i++; goster(); });
+}
+function bitir() {
+  oynuyor = false; dugmeYaz(); clearTimeout(zaman);
+  if (sesVar) speechSynthesis.cancel();
+  if (!kayit.izlenen.includes(V.id)) { kayit.izlenen.push(V.id); kaydet(); }
+  const secimler = V.adimlar.filter((a) => a.soru && S[a.k]).map((a) => { const s = a.sec.find((x) => x.d === S[a.k]); const dogrusu = a.sec.find((x) => x.dogru);
+    const isaret = !dogrusu ? '' : s.dogru ? ' <span class="dogru">✓</span>' : ` <span class="not">· Daha iyisi: ${dogrusu.y}</span>`;
+    return `<li>${a.soru} → <b>${s.y}</b>${isaret}</li>`; }).join('');
+  const sira = VS.indexOf(V), sonraki = VS[(sira + 1) % VS.length];
+  const hepsi = VS.every((v) => kayit.izlenen.includes(v.id));
+  $('son').innerHTML = `<h3>🎬 Neler öğrendik?</h3><ul>${V.ogrendik.map((x) => `<li>${x}</li>`).join('')}</ul>
+    <h3 style="font-size:19px">Senin seçimlerin</h3><ul class="secimlerim">${secimler}</ul>
+    ${hepsi ? '<p style="font-weight:800">🏅 Dört videoyu da izledin: <b>Karar Ustası</b> rozetini kazandın!</p>' : ''}
+    <div class="kaynak"><b>Kaynaklar:</b> ${V.kaynaklar.map(([ad, url]) => `${ad} <a href="${url}" target="_blank" rel="noopener">${url}</a>`).join(' · ')}</div>
+    <div class="dugmeler"><button id="s-tekrar">🔀 Başka seçimlerle yeniden izle</button><button class="ikinci" id="s-sonraki">▶ Sonraki: ${sonraki.ad}</button></div>`;
+  $('son').hidden = false; $('karar').hidden = true; dugmeYaz();
+  document.querySelector('.ekran').classList.remove('secim'); document.querySelector('.ekran').classList.add('bitti');
+  $('altyazi').textContent = hepsi ? 'Harika! Dört videoyu da bitirdin.' : 'Video bitti! Başka seçimler yaparsan hikâye değişir.';
+  $('altyazi-termo').innerHTML = termoSVG('serin');
+  $('s-tekrar').onclick = () => baslat(V.id);
+  $('s-sonraki').onclick = () => { location.hash = sonraki.id; };
+  $('s-tekrar').focus({ preventScroll: true });
+  afisleriCiz();
+}
+function dugmeYaz() {
+  const kilit = !$('karar').hidden || !$('son').hidden;
+  $('d-oynat').disabled = kilit; $('d-ileri').disabled = kilit;
+  $('d-oynat').textContent = oynuyor ? '⏸ Duraklat' : '▶ Devam';
+  $('d-oynat').setAttribute('aria-label', oynuyor ? 'Duraklat' : 'Devam et');
+}
+function baslat(id) {
+  V = VS.find((v) => v.id === id);
+  if (!V) return;
+  S = {}; i = 0; sonSahne = ''; oynuyor = true;
+  $('ek-baslik').textContent = V.ad;
+  $('ilerleme').querySelectorAll('.isaret').forEach((e) => e.remove());
+  V.adimlar.forEach((a, n) => { if (a.soru) { const d = document.createElement('span'); d.className = 'isaret'; d.dataset.i = n; d.style.left = `${(n / V.adimlar.length) * 100}%`; d.title = 'Karar'; $('ilerleme').appendChild(d); } });
+  $('oynatici').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('altyazi-termo').innerHTML = termoSVG('mutlu');
+  dugmeYaz();
+  goster();
+  $('kapat').focus({ preventScroll: true });
+}
+function kapat() {
+  clearTimeout(zaman); oynuyor = false;
+  if (sesVar) speechSynthesis.cancel();
+  $('oynatici').hidden = true;
+  document.body.style.overflow = '';
+  if (location.hash) history.replaceState(null, '', location.pathname);
+  afisleriCiz();
+}
+$('kapat').onclick = kapat;
+$('d-bastan').onclick = () => baslat(V.id);
+$('d-oynat').onclick = () => {
+  if (!$('karar').hidden || !$('son').hidden) return;
+  oynuyor = !oynuyor; dugmeYaz();
+  if (oynuyor) goster(); else { clearTimeout(zaman); if (sesVar) speechSynthesis.cancel(); }
+};
+$('d-ileri').onclick = () => {
+  if (!$('karar').hidden || !$('son').hidden) return;
+  if (sesVar) speechSynthesis.cancel();
+  i++; goster();
+};
+$('d-ses').onclick = () => {
+  sesli = !sesli; localStorage.setItem('iklimsitesi_sesli', sesli ? '1' : '0');
+  $('d-ses').setAttribute('aria-pressed', String(sesli));
+  if (!sesli && sesVar) speechSynthesis.cancel();
+  if (V && !$('oynatici').hidden && $('karar').hidden && $('son').hidden && oynuyor) goster();
+};
+document.addEventListener('keydown', (e) => {
+  if ($('oynatici').hidden) return;
+  if (e.key === 'Escape') kapat();
+  else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('d-oynat').click(); }
+  else if (e.key === 'ArrowRight') $('d-ileri').click();
+});
+function hashAc() { const id = location.hash.slice(1); if (VS.some((v) => v.id === id)) baslat(id); else if (!$('oynatici').hidden) kapat(); }
+window.addEventListener('hashchange', hashAc);
+afisleriCiz();
+hashAc();
+</script>
+</body>
+</html>
