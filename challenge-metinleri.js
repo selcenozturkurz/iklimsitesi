@@ -2,17 +2,17 @@
    CHALLENGELAR METİNLERİ
    ---------------------------------------------------------------------
    Bu dosyadaki metinlerin kimin yazdığı (rapor ve Hakkında sayfası için):
-   - URAZ yazacak: giris (karşılama), bitis (12 görev bitince tebrik).
+   - URAZ yazdı: giris (karşılama; "Sen de" düzeltildi), bitis (12 görev bitince tebrik).
    - CLAUDE yazdı (kaynaklı): gorevler.*.metin ve gorevler.*.kaynak.
    - Boş: gorevler.*.baslik (boşsa sitedeki başlık kullanılır).
    - Boş bırakılan alanlar sitede "Uraz yazacak" kutusu olarak görünür.
-   - Metinler 27 Aralık 2026'da Uraz-yazilacak-metinler.docx'ten ve Claude'un
+   - Metinler 27–28 Aralık 2026'da Uraz'ın Word dosyalarından ve Claude'un
      kaynaklı taslaklarından üretildi. Bundan sonra bu dosya elle de
      düzenlenebilir (kesme işareti için tırnakları değiştirmeye dikkat).
    ===================================================================== */
 window.CHALLENGE_METIN = {
-  "giris": "",
-  "bitis": "",
+  "giris": "Sen de evinde, okulunda veya mahallende küçük değişiklikler yaparak daha sürdürülebilir bir dünya yaratabilirsin.",
+  "bitis": "Gelecek nesiller için harika bir adım attın. Tebrikler.",
   "gorevler": {
     "dus": {
       "baslik": "",

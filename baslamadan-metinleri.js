@@ -5,9 +5,9 @@
    - URAZ yazdı: giris, dallar (kimya, biyoloji, coğrafya: kisa, ornek), tarihGiris
      (tarihGiris'teki yıl, sayfadaki zaman yoluyla uyuşsun diye 1895 → 1824 yapıldı).
    - CLAUDE yazdı (kaynaklı): olaylar.*.metin ve olaylar.*.kaynak.
-   - Boş: dallar.*.kaynak, olaylar.*.baslik (boşsa sitedeki başlık kullanılır).
+   - URAZ (28 Aralık): dallar.*.kaynak = kendi cümleleri. Boş: olaylar.*.baslik (boşsa sitedeki başlık).
    - Boş bırakılan alanlar sitede "Uraz yazacak" kutusu olarak görünür.
-   - Metinler 27 Aralık 2026'da Uraz-yazilacak-metinler.docx'ten ve Claude'un
+   - Metinler 27–28 Aralık 2026'da Uraz'ın Word dosyalarından ve Claude'un
      kaynaklı taslaklarından üretildi. Bundan sonra bu dosya elle de
      düzenlenebilir (kesme işareti için tırnakları değiştirmeye dikkat).
    ===================================================================== */
@@ -17,17 +17,17 @@ window.BASLAMADAN_METIN = {
     "kimya": {
       "kisa": "Kimya bilimi molekülleri detaylı şekilde inceler.",
       "ornek": "Örneğin dünyada bulunan oksijen, azot gibi gazları kimya bilimi ile inceleriz. Bu gazların da iklim değişikliği ile yakından ilişkisi vardır.",
-      "kaynak": ""
+      "kaynak": "Uraz'ın kendi bilgisi ve cümleleri"
     },
     "biyoloji": {
       "kisa": "Biyoloji canlıların anatomisini inceleyen bir bilim dalıdır.",
       "ornek": "Örneğin iklim değişikliği açısından önemli bir konu olan çiçeklerde tozlanma süreci biyolojinin temel konularından biridir.",
-      "kaynak": ""
+      "kaynak": "Uraz'ın kendi bilgisi ve cümleleri"
     },
     "cografya": {
       "kisa": "Coğrafya dünyanın fiziksel özelliklerini inceleyen bilim dalıdır.",
       "ornek": "Örneğin istilacı türlerin geliş noktaları ve o konumlarda çıkardığı sorunlar coğrafyanın alanına girer.",
-      "kaynak": ""
+      "kaynak": "Uraz'ın kendi bilgisi ve cümleleri"
     }
   },
   "tarihGiris": "İklim değişikliği 1824 yılından itibaren bilim insanları tarafından incelenmeye başlanmıştır. İklim değişikliği zaman içinde giderek daha büyük bir sorun haline gelmiştir.",

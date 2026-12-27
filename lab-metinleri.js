@@ -2,16 +2,16 @@
    LABORATUVAR METİNLERİ
    ---------------------------------------------------------------------
    Bu dosyadaki metinlerin kimin yazdığı (rapor ve Hakkında sayfası için):
-   - URAZ yazacak: genel.giris (laboratuvarın karşılama yazısı).
+   - URAZ yazdı: genel.giris (laboratuvarın karşılama yazısı).
    - CLAUDE yazdı (kaynaklı): her ortamın giris, sonuc, turler ve kaynak alanları.
    - Boş bırakılan alanlar sitede "Uraz yazacak" kutusu olarak görünür.
-   - Metinler 27 Aralık 2026'da Uraz-yazilacak-metinler.docx'ten ve Claude'un
+   - Metinler 27–28 Aralık 2026'da Uraz'ın Word dosyalarından ve Claude'un
      kaynaklı taslaklarından üretildi. Bundan sonra bu dosya elle de
      düzenlenebilir (kesme işareti için tırnakları değiştirmeye dikkat).
    ===================================================================== */
 window.LAB_METIN = {
   "genel": {
-    "giris": ""
+    "giris": "Laboratuvara hoş geldin. Hata yapmaktan korkma."
   },
   "kavanoz": {
     "giris": "Kapağı kapalı bir kavanozun içinde küçük bir dünya: Bitkiler ışıkla besin ve oksijen üretir; küçük hayvanlar ve ayrıştırıcılar da kalıntıları yeniden toprağa kazandırır. Su buharlaşır, camda damlacık olur ve yeniden toprağa döner.",
