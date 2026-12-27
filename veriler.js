@@ -1,6 +1,6 @@
 // Bu dosya araclar/veri_guncelle.py ile otomatik üretilir. Elle değiştirmeyin.
 window.VERILER = {
- "guncelleme": "6 Aralık 2026",
+ "guncelleme": "27 Aralık 2026",
  "kaynak_adresleri": {
   "sicaklik": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
   "co2_yillik": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt",
@@ -402,7 +402,7 @@ window.VERILER = {
    332.03,
    333.84,
    335.41,
-   336.84,
+   336.83,
    338.76,
    340.12,
    341.48,
@@ -450,14 +450,14 @@ window.VERILER = {
    424.61,
    427.35
   ],
-  "son_ay": "Ekim 2026",
-  "son": 426.69
+  "son_ay": "Kasım 2026",
+  "son": 429.18
  },
  "gunluk": {
-  "tarih": "3 Aralık 2026",
-  "sicaklik": 13.962,
-  "normal": 12.872,
-  "fark": 1.091
+  "tarih": "24 Aralık 2026",
+  "sicaklik": 13.413,
+  "normal": 12.553,
+  "fark": 0.86
  },
  "buz": {
   "yillar": [
@@ -562,16 +562,16 @@ window.VERILER = {
   ]
  },
  "deniz": {
-  "son": 115.1,
+  "son": 114.7,
   "hata": 4.0,
-  "tarih": "Kasım 2026"
+  "tarih": "Aralık 2026"
  },
  "indirme_tarihleri": {
   "sicaklik": "6 Aralık 2026",
-  "co2_yillik": "6 Aralık 2026",
-  "co2_aylik": "6 Aralık 2026",
-  "gunluk": "6 Aralık 2026",
-  "buz": "6 Aralık 2026",
-  "deniz": "6 Aralık 2026"
+  "co2_yillik": "27 Aralık 2026",
+  "co2_aylik": "27 Aralık 2026",
+  "gunluk": "27 Aralık 2026",
+  "buz": "27 Aralık 2026",
+  "deniz": "27 Aralık 2026"
  }
 };

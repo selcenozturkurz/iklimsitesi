@@ -88,7 +88,15 @@
   .karar button b { display: inline-block; width: 28px; height: 28px; line-height: 24px; border-radius: 50%; border: 2px solid var(--murekkep); margin-right: 8px; font-size: 15px; }
   .altyazi { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; min-height: 76px; background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 16px; padding: 8px 14px 8px 8px; }
   .altyazi .termo { width: 56px; height: 58px; flex: none; }
-  .altyazi p { margin: 0; font-weight: 800; font-size: clamp(16px, 2vw, 20px); line-height: 1.4; align-self: center; }
+  .altyazi p { margin: 0; flex: 1; font-weight: 800; font-size: clamp(16px, 2vw, 20px); line-height: 1.4; align-self: center; }
+  .altyazi p.yeni { animation: yaziGel .35s ease-out; }
+  @keyframes yaziGel { from { opacity: 0; transform: translateY(6px); } }
+  .devam { flex: none; align-self: center; border: 3px solid var(--murekkep); background: var(--gunes); color: var(--murekkep); border-radius: 999px; padding: 10px 22px; font-weight: 800; font-size: 19px; box-shadow: 0 4px 0 var(--murekkep); }
+  .devam:hover, .devam:focus-visible { background: #FFE066; outline: none; }
+  .devam:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--murekkep); }
+  .devam.dikkat { animation: dikkat 1.4s ease-in-out infinite; }
+  @keyframes dikkat { 50% { transform: scale(1.08); } }
+  .sahne.tikla { cursor: pointer; }
   .kontrol { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   .kontrol button { border: 3px solid #fff; background: transparent; color: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 15px; }
   .kontrol button:disabled { opacity: .35; cursor: default; }
@@ -164,6 +172,8 @@
     .ekran { width: 100%; }
     .ek-bas h2 { font-size: 18px; }
     .altyazi .termo { width: 44px; height: 46px; }
+    .altyazi { flex-wrap: wrap; }
+    .devam { width: 100%; padding: 10px; }
     .karar { padding: 8px; gap: 6px; }
     .karar h3 { font-size: 17px; }
     .karar button { padding: 6px 10px; font-size: 14px; border-radius: 12px; }
@@ -201,7 +211,7 @@
       </div>
       <div class="termo-kose"><div class="balon" id="balon">Bir video seç! Bazı yerlerde kararı sen vereceksin.</div><span class="termo" id="termo" data-termo="mutlu"></span></div>
     </div>
-    <div class="giris-kutu">Her video yaklaşık <b>2 dakika</b>. Termo anlatır, sen karar verirsin; hikâye senin seçimine göre değişir. İstersen <b>🔊 Sesli anlatım</b> düğmesiyle Termo'yu dinleyebilirsin. Durdurmak için boşluk tuşu, ilerlemek için sağ ok tuşu.</div>
+    <div class="giris-kutu">Her video yaklaşık <b>2 dakika</b>. Termo'nun yazdıklarını oku, hazır olunca <b>Devam ▶</b> düğmesine bas. Bazı yerlerde kararı sen verirsin; hikâye senin seçimine göre değişir. Acele yok, kendi hızında ilerle.</div>
     <div class="afisler" id="afisler"></div>
     <div class="rozetler" id="rozetler"></div>
   </div>
@@ -217,13 +227,11 @@
       <div class="karar" id="karar" hidden><span class="etiket">KARAR SENİN</span><h3 id="karar-soru"></h3><div class="secenekler" id="karar-sec"></div></div>
       <div class="son" id="son" hidden></div>
     </div>
-    <div class="altyazi" aria-live="polite"><span class="termo" id="altyazi-termo"></span><p id="altyazi"></p></div>
+    <div class="altyazi"><span class="termo" id="altyazi-termo"></span><p id="altyazi" aria-live="polite"></p><button class="devam" id="d-devam">Devam ▶</button></div>
     <div class="kontrol">
+      <button id="d-geri" aria-label="Önceki sahne">◀ Geri</button>
       <button id="d-bastan" aria-label="Baştan başlat">⏮ Baştan</button>
-      <button id="d-oynat" aria-label="Duraklat">⏸ Duraklat</button>
-      <button id="d-ileri" aria-label="Sonraki">⏭ İleri</button>
       <div class="ilerleme" id="ilerleme"><div class="dolu" id="dolu"></div></div>
-      <button id="d-ses" aria-pressed="false">🔊 Sesli anlatım</button>
     </div>
   </div>
 </div>
@@ -259,11 +267,10 @@ function afisleriCiz() {
   $('rozetler').innerHTML = `<span class="rozet${hepsi ? ' var' : ''}">🎬 Karar Ustası · ${kayit.izlenen.filter((id) => VS.some((v) => v.id === id)).length}/${VS.length}</span>`;
 }
 
-/* ---------- Oynatıcı ---------- */
-let V = null, S = {}, i = 0, zaman = null, oynuyor = false, sonSahne = '', aktifKatman = 'a', sesli = localStorage.getItem('iklimsitesi_sesli') === '1';
-const sesVar = 'speechSynthesis' in window;
-$('d-ses').hidden = !sesVar;
-$('d-ses').setAttribute('aria-pressed', String(sesli));
+/* ---------- Oynatıcı ----------
+   Otomatik ilerleme ve sesli anlatım yok: çocuk yazıyı okur, hazır olunca Devam'a basar. */
+let V = null, S = {}, i = 0, gecmis = [], sonSahne = '', aktifKatman = 'a', ipucu = null;
+const ekran = document.querySelector('.ekran');
 $('altyazi-termo').innerHTML = termoSVG('mutlu');
 
 const deger = (x) => (typeof x === 'function' ? x(S) : x);
@@ -280,24 +287,10 @@ function sahneCiz(a) {
   $(`katman-${aktifKatman}`).style.opacity = 0;
   aktifKatman = yeni;
 }
-function konus(yazi, bitince) {
-  clearTimeout(zaman);
-  if (sesli && sesVar) {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(yazi.replace(/[🐕🚶❄☀⚠🔌⛽]/gu, ''));
-    u.lang = 'tr-TR';
-    const ses = speechSynthesis.getVoices().find((s) => s.lang && s.lang.toLowerCase().startsWith('tr'));
-    if (ses) u.voice = ses;
-    u.rate = 0.95;
-    let bitti = false;
-    const son = () => { if (bitti) return; bitti = true; if (bitince) zaman = setTimeout(bitince, 500); };
-    u.onend = son; u.onerror = son;
-    speechSynthesis.speak(u);
-    // Ses hiç başlamazsa takılmasın
-    zaman = setTimeout(() => { if (!speechSynthesis.speaking) son(); }, 1800 + yazi.length * 90);
-  } else if (bitince) {
-    zaman = setTimeout(bitince, Math.max(3600, 1400 + yazi.length * 58));
-  }
+function yaziYaz(yazi) {
+  const el = $('altyazi');
+  el.textContent = yazi;
+  el.classList.remove('yeni'); void el.offsetWidth; el.classList.add('yeni');
 }
 function ilerlemeYaz() {
   const top = V.adimlar.length;
@@ -305,40 +298,56 @@ function ilerlemeYaz() {
   $('ilerleme').querySelectorAll('.isaret').forEach((e) => e.classList.toggle('gecti', +e.dataset.i < i));
   $('adim-say').textContent = i < top ? `${V.adimlar.slice(0, i + 1).filter(uygun).length}. sahne` : 'Bitti';
 }
+function dugmeYaz() {
+  const sahnede = $('karar').hidden && $('son').hidden;
+  $('d-devam').hidden = !sahnede;
+  $('sahne').classList.toggle('tikla', sahnede);
+  $('d-geri').disabled = gecmis.length === 0;
+  $('d-devam').classList.remove('dikkat');
+  clearTimeout(ipucu);
+  // İlk sahnelerde çocuk düğmeyi fark etmezse hafifçe zıplasın
+  if (sahnede && i < 3) ipucu = setTimeout(() => $('d-devam').classList.add('dikkat'), 6000);
+}
 function goster() {
-  clearTimeout(zaman);
   while (i < V.adimlar.length && !uygun(V.adimlar[i])) i++;
   ilerlemeYaz();
   if (i >= V.adimlar.length) return bitir();
   const a = V.adimlar[i];
-  $('karar').hidden = true; $('son').hidden = true; dugmeYaz();
-  document.querySelector('.ekran').classList.remove('bitti', 'secim');
+  $('karar').hidden = true; $('son').hidden = true;
+  ekran.classList.remove('bitti', 'secim');
   if (a.soru) {
-    oynuyor = false; dugmeYaz();
     $('karar-soru').textContent = a.soru;
     $('karar-sec').innerHTML = '';
     a.sec.forEach((s, n) => {
       const b = document.createElement('button');
       b.innerHTML = `<b>${HARF[n]}</b>${s.y}`;
-      b.onclick = () => { S[a.k] = s.d; i++; oynuyor = true; dugmeYaz(); goster(); };
+      b.onclick = () => { gecmis.push({ i, S: { ...S } }); S[a.k] = s.d; i++; goster(); };
       $('karar-sec').appendChild(b);
     });
-    $('karar').hidden = false; dugmeYaz();
-    document.querySelector('.ekran').classList.add('secim');
-    $('altyazi').textContent = a.soru;
+    $('karar').hidden = false;
+    ekran.classList.add('secim');
+    yaziYaz('Karar senin! Bir seçeneğe bas.');
     $('altyazi-termo').innerHTML = termoSVG('mutlu');
-    konus(a.soru, null);
+    dugmeYaz();
     setTimeout(() => $('karar-sec').querySelector('button')?.focus({ preventScroll: true }), 50);
     return;
   }
   sahneCiz(a);
-  const yazi = deger(a.y);
-  $('altyazi').textContent = yazi;
-  if (oynuyor) konus(yazi, () => { i++; goster(); });
+  yaziYaz(deger(a.y));
+  dugmeYaz();
+}
+function ileri() {
+  if (!V || !$('karar').hidden || !$('son').hidden) return;
+  gecmis.push({ i, S: { ...S } });
+  i++; goster();
+  $('d-devam').focus({ preventScroll: true });
+}
+function geri() {
+  if (!gecmis.length) return;
+  const g = gecmis.pop();
+  i = g.i; S = g.S; goster();
 }
 function bitir() {
-  oynuyor = false; dugmeYaz(); clearTimeout(zaman);
-  if (sesVar) speechSynthesis.cancel();
   if (!kayit.izlenen.includes(V.id)) { kayit.izlenen.push(V.id); kaydet(); }
   const secimler = V.adimlar.filter((a) => a.soru && S[a.k]).map((a) => { const s = a.sec.find((x) => x.d === S[a.k]); const dogrusu = a.sec.find((x) => x.dogru);
     const isaret = !dogrusu ? '' : s.dogru ? ' <span class="dogru">✓</span>' : ` <span class="not">· Daha iyisi: ${dogrusu.y}</span>`;
@@ -350,38 +359,31 @@ function bitir() {
     ${hepsi ? '<p style="font-weight:800">🏅 Dört videoyu da izledin: <b>Karar Ustası</b> rozetini kazandın!</p>' : ''}
     <div class="kaynak"><b>Kaynaklar:</b> ${V.kaynaklar.map(([ad, url]) => `${ad} <a href="${url}" target="_blank" rel="noopener">${url}</a>`).join(' · ')}</div>
     <div class="dugmeler"><button id="s-tekrar">🔀 Başka seçimlerle yeniden izle</button><button class="ikinci" id="s-sonraki">▶ Sonraki: ${sonraki.ad}</button></div>`;
-  $('son').hidden = false; $('karar').hidden = true; dugmeYaz();
-  document.querySelector('.ekran').classList.remove('secim'); document.querySelector('.ekran').classList.add('bitti');
-  $('altyazi').textContent = hepsi ? 'Harika! Dört videoyu da bitirdin.' : 'Video bitti! Başka seçimler yaparsan hikâye değişir.';
+  $('son').hidden = false; $('karar').hidden = true;
+  ekran.classList.remove('secim'); ekran.classList.add('bitti');
+  yaziYaz(hepsi ? 'Harika! Dört videoyu da bitirdin.' : 'Video bitti! Başka seçimler yaparsan hikâye değişir.');
   $('altyazi-termo').innerHTML = termoSVG('serin');
+  dugmeYaz();
   $('s-tekrar').onclick = () => baslat(V.id);
   $('s-sonraki').onclick = () => { location.hash = sonraki.id; };
   $('s-tekrar').focus({ preventScroll: true });
   afisleriCiz();
 }
-function dugmeYaz() {
-  const kilit = !$('karar').hidden || !$('son').hidden;
-  $('d-oynat').disabled = kilit; $('d-ileri').disabled = kilit;
-  $('d-oynat').textContent = oynuyor ? '⏸ Duraklat' : '▶ Devam';
-  $('d-oynat').setAttribute('aria-label', oynuyor ? 'Duraklat' : 'Devam et');
-}
 function baslat(id) {
   V = VS.find((v) => v.id === id);
   if (!V) return;
-  S = {}; i = 0; sonSahne = ''; oynuyor = true;
+  S = {}; i = 0; gecmis = []; sonSahne = '';
   $('ek-baslik').textContent = V.ad;
   $('ilerleme').querySelectorAll('.isaret').forEach((e) => e.remove());
   V.adimlar.forEach((a, n) => { if (a.soru) { const d = document.createElement('span'); d.className = 'isaret'; d.dataset.i = n; d.style.left = `${(n / V.adimlar.length) * 100}%`; d.title = 'Karar'; $('ilerleme').appendChild(d); } });
   $('oynatici').hidden = false;
   document.body.style.overflow = 'hidden';
   $('altyazi-termo').innerHTML = termoSVG('mutlu');
-  dugmeYaz();
   goster();
-  $('kapat').focus({ preventScroll: true });
+  $('d-devam').focus({ preventScroll: true });
 }
 function kapat() {
-  clearTimeout(zaman); oynuyor = false;
-  if (sesVar) speechSynthesis.cancel();
+  clearTimeout(ipucu);
   $('oynatici').hidden = true;
   document.body.style.overflow = '';
   if (location.hash) history.replaceState(null, '', location.pathname);
@@ -389,27 +391,14 @@ function kapat() {
 }
 $('kapat').onclick = kapat;
 $('d-bastan').onclick = () => baslat(V.id);
-$('d-oynat').onclick = () => {
-  if (!$('karar').hidden || !$('son').hidden) return;
-  oynuyor = !oynuyor; dugmeYaz();
-  if (oynuyor) goster(); else { clearTimeout(zaman); if (sesVar) speechSynthesis.cancel(); }
-};
-$('d-ileri').onclick = () => {
-  if (!$('karar').hidden || !$('son').hidden) return;
-  if (sesVar) speechSynthesis.cancel();
-  i++; goster();
-};
-$('d-ses').onclick = () => {
-  sesli = !sesli; localStorage.setItem('iklimsitesi_sesli', sesli ? '1' : '0');
-  $('d-ses').setAttribute('aria-pressed', String(sesli));
-  if (!sesli && sesVar) speechSynthesis.cancel();
-  if (V && !$('oynatici').hidden && $('karar').hidden && $('son').hidden && oynuyor) goster();
-};
+$('d-devam').onclick = ileri;
+$('d-geri').onclick = geri;
+$('sahne').addEventListener('click', (e) => { if (!e.target.closest('button, a')) ileri(); });
 document.addEventListener('keydown', (e) => {
   if ($('oynatici').hidden) return;
   if (e.key === 'Escape') kapat();
-  else if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); $('d-oynat').click(); }
-  else if (e.key === 'ArrowRight') $('d-ileri').click();
+  else if (e.key === 'ArrowRight' || (e.key === ' ' && e.target.tagName !== 'BUTTON')) { e.preventDefault(); ileri(); }
+  else if (e.key === 'ArrowLeft') geri();
 });
 function hashAc() { const id = location.hash.slice(1); if (VS.some((v) => v.id === id)) baslat(id); else if (!$('oynatici').hidden) kapat(); }
 window.addEventListener('hashchange', hashAc);
