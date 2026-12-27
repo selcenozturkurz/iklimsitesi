@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<title>Kaynaklar · iklimsitesi</title>
+<title>Kaynaklar ve hakkında · iklimsitesi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -39,6 +39,23 @@
   .not { background: #FFF1B8; border: 3px solid var(--murekkep); border-radius: 16px; padding: 12px 16px; font-weight: 700; margin-top: 26px; }
   .yer { font-weight: 700; color: var(--soluk); background: repeating-linear-gradient(-45deg, transparent 0 8px, rgba(35,38,74,.05) 8px 16px); border-radius: 10px; padding: 8px 10px; }
   .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
+  .hakkinda { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+  .kutu { background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; padding: 14px 18px; box-shadow: 0 4px 0 rgba(35,38,74,.15); }
+  .kutu h3 { font-size: 21px; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .kutu h3 .ikon { width: 28px; height: 28px; }
+  .kutu p { margin: 6px 0; font-weight: 600; line-height: 1.5; }
+  .kutu ul { margin: 6px 0; padding-left: 20px; font-weight: 600; line-height: 1.5; }
+  .kutu.genis { grid-column: 1 / -1; }
+  .kutu ul li { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 2px 0; }
+  #hakkinda { scroll-margin-top: 16px; }
+  .sifirla { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+  .sifirla button { font: inherit; font-weight: 800; font-size: 15px; border: 3px solid var(--murekkep); border-radius: 999px; padding: 7px 16px; cursor: pointer; background: #FFE0D6; color: var(--murekkep); box-shadow: 0 3px 0 var(--murekkep); }
+  .sifirla button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--murekkep); }
+  .sifirla button.evet { background: #FF8A65; }
+  .sifirla button.vazgec { background: #fff; }
+  .sifirla button[hidden] { display: none; }
+  .sifirla .durum { font-weight: 800; color: var(--soluk); }
+  @media (max-width: 760px) { .hakkinda { grid-template-columns: 1fr; } }
   footer { text-align: center; color: var(--soluk); font-weight: 700; padding: 10px 20px 34px; font-size: 14px; }
   @media (max-width: 600px) { .ust { flex-direction: column; align-items: stretch; gap: 8px; } nav { margin-left: 0; } nav a { padding: 6px 8px; font-size: 13.5px; } .bas h1 { font-size: 34px; } .bas .termo { width: 64px; height: 66px; } }
 </style>
@@ -57,8 +74,42 @@
   <div class="bas">
     <span class="termo" data-termo="serin"></span>
     <div>
-      <h1>Kaynaklar</h1>
-      <p>Bu sitedeki bilgiler ve sayılar bu resmî kaynaklardan alındı. Sen de bakabilirsin!</p>
+      <h1>Kaynaklar ve hakkında</h1>
+      <p>Bu site nasıl hazırlandı, bilgiler nereden geldi? Hepsi bu sayfada.</p>
+    </div>
+  </div>
+
+  <h2 id="hakkinda"><span class="ikon" data-ikon="dunya"></span>Bu site hakkında</h2>
+  <div class="hakkinda">
+    <div class="kutu">
+      <h3><span class="ikon" data-ikon="hedef"></span>Amaç</h3>
+      <p>Bu site 7–13 yaş arası çocuklara iklim değişikliğini oyunlar, deneyler, kısa hikâyeler ve gerçek verilerle anlatmak için hazırlandı. Sayfaları istediğin sırayla gezebilirsin.</p>
+      <p>iklimsitesi, Uraz Öztürk tarafından TÜBİTAK 2204-B projesi olarak tasarlanmıştır.</p>
+    </div>
+    <div class="kutu">
+      <h3><span class="ikon" data-ikon="lab"></span>Nasıl hazırlandı?</h3>
+      <p>Sitenin fikri, sayfaların konuları ve tasarım kararları projeyi hazırlayan öğrenciye aittir. Şu kısımlar yapay zekâ (Claude Code) desteğiyle hazırlandı:</p>
+      <ul>
+        <li>Sitenin kodu, sayfalardaki çizimler ve canlandırmalar</li>
+        <li>Oyunların ilk sürümleri (Termo: Mahalle Macerası hariç), Zaman Makinesi ve Laboratuvar</li>
+        <li>Bilgi içeren metinler: tarih olayları, kavram açıklamaları, veri yorumları, görev ve deney metinleri, video hikâyeleri</li>
+      </ul>
+      <p>Bu metinlerdeki her bilgi aşağıdaki kaynaklara dayanır.</p>
+    </div>
+    <div class="kutu">
+      <h3><span class="ikon" data-ikon="rozet"></span>Gizlilik</h3>
+      <p>Bu site ad, e-posta, fotoğraf ya da konum gibi hiçbir kişisel bilgi istemez ve toplamaz. Üye olmak gerekmez.</p>
+      <p>Rozetlerin, tahminlerin ve oyun ilerlemen yalnızca bu cihazdaki tarayıcıda saklanır; başka bir yere gönderilmez.</p>
+    </div>
+    <div class="kutu">
+      <h3><span class="ikon" data-ikon="dongu"></span>İlerlemeyi sıfırla</h3>
+      <p>Aynı bilgisayarı başka biri kullanacaksa ya da baştan başlamak istersen rozetleri, tahminleri ve oyun kayıtlarını bu cihazdan silebilirsin.</p>
+      <div class="sifirla">
+        <button type="button" id="sifirla-bas">Bu cihazdaki ilerlemeyi sil</button>
+        <button type="button" class="evet" id="sifirla-evet" hidden>Evet, hepsini sil</button>
+        <button type="button" class="vazgec" id="sifirla-vazgec" hidden>Vazgeç</button>
+        <span class="durum" id="sifirla-durum" aria-live="polite"></span>
+      </div>
     </div>
   </div>
 
@@ -324,5 +375,28 @@
 </main>
 <footer>iklimsitesi · Uraz Öztürk tarafından TÜBİTAK 2204-B projesi olarak tasarlanmıştır</footer>
 <script>document.getElementById('guncelleme').textContent = window.VERILER ? window.VERILER.guncelleme : '';</script>
+<script>
+/* İlerlemeyi sıfırla: yalnızca bu sitenin "iklimsitesi_" ile başlayan kayıtlarını siler
+   (aynı github.io adresindeki başka sitelere dokunmaz). */
+(() => {
+  const ONEK = 'iklimsitesi_';
+  const $ = (id) => document.getElementById(id);
+  const anahtarlar = () => { const a = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(ONEK)) a.push(k); } } catch (_) {} return a; };
+  const durum = (t) => { $('sifirla-durum').textContent = t; };
+  const soruyu = (goster) => { $('sifirla-bas').hidden = goster; $('sifirla-evet').hidden = !goster; $('sifirla-vazgec').hidden = !goster; };
+  const ilk = () => { const n = anahtarlar().length; durum(n ? '' : 'Bu cihazda kayıtlı ilerleme yok.'); };
+  $('sifirla-bas').addEventListener('click', () => {
+    if (!anahtarlar().length) { durum('Bu cihazda kayıtlı ilerleme yok.'); return; }
+    soruyu(true); durum('Emin misin? Bütün rozetler ve kayıtlar silinecek.'); $('sifirla-vazgec').focus();
+  });
+  $('sifirla-vazgec').addEventListener('click', () => { soruyu(false); durum(''); $('sifirla-bas').focus(); });
+  $('sifirla-evet').addEventListener('click', () => {
+    anahtarlar().forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+    soruyu(false); $('sifirla-bas').focus();
+    durum(anahtarlar().length ? 'Bazı kayıtlar silinemedi.' : 'Silindi ✓ Artık her şey baştan başlıyor.');
+  });
+  ilk();
+})();
+</script>
 </body>
 </html>
