@@ -17,17 +17,17 @@ window.BASLAMADAN_METIN = {
     "kimya": {
       "kisa": "Kimya bilimi molekülleri detaylı şekilde inceler.",
       "ornek": "Örneğin dünyada bulunan oksijen, azot gibi gazları kimya bilimi ile inceleriz. Bu gazların da iklim değişikliği ile yakından ilişkisi vardır.",
-      "kaynak": "Uraz'ın kendi bilgisi ve cümleleri"
+      "kaynak": "Bu sitenin kendi metni"
     },
     "biyoloji": {
       "kisa": "Biyoloji canlıların anatomisini inceleyen bir bilim dalıdır.",
       "ornek": "Örneğin iklim değişikliği açısından önemli bir konu olan çiçeklerde tozlanma süreci biyolojinin temel konularından biridir.",
-      "kaynak": "Uraz'ın kendi bilgisi ve cümleleri"
+      "kaynak": "Bu sitenin kendi metni"
     },
     "cografya": {
       "kisa": "Coğrafya dünyanın fiziksel özelliklerini inceleyen bilim dalıdır.",
       "ornek": "Örneğin istilacı türlerin geliş noktaları ve o konumlarda çıkardığı sorunlar coğrafyanın alanına girer.",
-      "kaynak": "Uraz'ın kendi bilgisi ve cümleleri"
+      "kaynak": "Bu sitenin kendi metni"
     }
   },
   "tarihGiris": "İklim değişikliği 1824 yılından itibaren bilim insanları tarafından incelenmeye başlanmıştır. İklim değişikliği zaman içinde giderek daha büyük bir sorun haline gelmiştir.",
