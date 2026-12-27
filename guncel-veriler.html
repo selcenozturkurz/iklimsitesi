@@ -61,6 +61,9 @@
   .yer b { display: inline-block; background: var(--murekkep); color: #fff; border-radius: 6px; padding: 0 6px; font-size: 12px; margin-right: 4px; }
   .kaynak { margin-top: auto; border-top: 2px dashed #D5DCE4; padding-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--soluk); }
   .kaynak a { font-weight: 800; color: #1F6FB2; }
+  .metin p { margin: 10px 0 0; font-weight: 600; line-height: 1.55; }
+  .metin .mk { font-size: 13px; color: var(--soluk); font-weight: 700; }
+  .metin .mk a { color: #1F6FB2; font-weight: 800; }
 
   /* Bugün kartı */
   .bugun { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; }
@@ -102,7 +105,7 @@
 </style>
 </head>
 <body>
-<div class="taslak-not">TASLAK · Güncel Veriler. Sayılar gerçek ve kaynaklı; "Uraz yazacak" alanları sonra doldurulacak.</div>
+<div class="taslak-not">TASLAK · Güncel Veriler. Sayılar ve açıklamalar kaynaklı.</div>
 <header>
   <div class="ust">
     <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
@@ -148,7 +151,7 @@
             <div class="kutu k-normal"><div class="etiket">Bu gün için normal<br><small>(1991–2020 ortalaması)</small></div><div class="deger" id="g-normal">–</div></div>
             <div class="kutu k-fark"><div class="etiket">Fark</div><div class="deger" id="g-fark">–</div></div>
           </div>
-          <p class="yer" style="margin-top:12px"><b>Uraz yazacak</b> Bu ne demek? 1 derece az gibi görünüyor ama bütün Dünya için neden çok? (Termo'nun ateşi benzetmesi kullanılabilir.)</p>
+          <div class="metin"><p>Bir insanın ateşi 37 °C'den 38 °C'ye çıkınca sadece 1 derece artmıştır, ama kendimizi hasta hissederiz. Dünya için de böyle: Bütün gezegenin ortalamasını 1 derece yükseltmek için okyanuslara, karalara ve havaya çok büyük miktarda ısı eklenmesi gerekir.</p><p>Küçük görünen bu fark; daha sık sıcak hava dalgaları, kuraklıklar ve şiddetli yağışlar demektir. Termo'nun ateşi bu yüzden önemli!</p></div>
         </div>
         <span class="termo" data-termo="sicak"></span>
       </div>
@@ -180,7 +183,7 @@
         <p class="aciklama" id="s-aciklama"></p>
         <div class="grafik" id="s-grafik"></div><div class="eksen" id="s-eksen"></div>
         <div class="karsilastir">Isınma çizgileri: her çizgi bir yıl. <b style="color:#2B6CB0">Mavi</b> serin yıllar, <b style="color:#C0392B">kırmızı</b> sıcak yıllar.</div>
-        <p class="yer"><b>Uraz yazacak</b> Çizgiler neden sağa doğru kızarıyor? 1–2 cümle.</p>
+        <div class="metin"><p>Her çizgi bir yıl. Eski yıllar çoğunlukla mavi, son yıllar kırmızı; çünkü havadaki sera gazları arttıkça Dünya'nın ortalama sıcaklığı her on yılda biraz daha yükseldi.</p></div>
         <div class="kaynak">Kaynak: <a href="https://science.nasa.gov/earth/explore/earth-indicators/global-temperature/" target="_blank" rel="noopener">NASA, Global Temperature</a> · veri: <a href="https://data.giss.nasa.gov/gistemp/" target="_blank" rel="noopener">NASA GISS GISTEMP v4</a> · İndirme: <span class="indirme" data-ad="sicaklik"></span></div>
       </div>
 
@@ -190,7 +193,7 @@
         <p class="aciklama" id="c-aciklama"></p>
         <div class="grafik" id="c-grafik"></div><div class="eksen" id="c-eksen"></div>
         <div class="karsilastir" id="c-karsilastir"></div>
-        <p class="yer"><b>Uraz yazacak</b> ppm ne demek? CO₂ arttıkça Dünya neden ısınır? 1–2 cümle.</p>
+        <div class="metin"><p>ppm "milyonda bir" demektir: 420 ppm, havadaki her 1 milyon molekülden yaklaşık 420'sinin CO₂ olduğunu gösterir. Çok az gibi görünse de CO₂ ısıyı tutan bir gazdır; arttıkça Dünya'nın ısı battaniyesi kalınlaşır ve gezegen ısınır.</p></div>
         <div class="kaynak">Kaynak: <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener">NOAA Global Monitoring Laboratory</a> ve Scripps Oşinografi Enstitüsü, Mauna Loa Gözlemevi (Hawaii) · İndirme: <span class="indirme" data-ad="co2_aylik"></span></div>
       </div>
 
@@ -200,7 +203,7 @@
         <p class="aciklama">Her yıl buzun en az olduğu ay olan Eylül'de ölçülen alan</p>
         <div class="grafik" id="b-grafik"></div><div class="eksen" id="b-eksen"></div>
         <div class="karsilastir" id="b-karsilastir"></div>
-        <p class="yer"><b>Uraz yazacak</b> Buz eriyince ne olur? (Buzul Dedektifi oyununa bağlantı verilebilir.)</p>
+        <div class="metin"><p>Beyaz buz Güneş ışığını geri yansıtır. Buz eriyince altındaki koyu deniz ışığı emer ve ısınma hızlanır; kutup ayıları ve foklar da yaşam alanlarını kaybeder. <a href="oyunlar/buzul-dedektifi.html">Buzul Dedektifi</a> oyununda buzların izini sürebilirsin.</p><p class="mk">Metin kaynağı: <a href="https://nsidc.org/learn/parts-cryosphere/sea-ice" target="_blank" rel="noopener">NSIDC, Sea ice</a></p></div>
         <div class="kaynak">Kaynak: <a href="https://nsidc.org/data/g02135" target="_blank" rel="noopener">NSIDC, Sea Ice Index (Sürüm 4)</a> · ayrıca <a href="https://science.nasa.gov/earth/explore/earth-indicators/arctic-sea-ice-minimum-extent/" target="_blank" rel="noopener">NASA</a> · İndirme: <span class="indirme" data-ad="buz"></span></div>
       </div>
 
@@ -213,7 +216,7 @@
             <p class="aciklama" id="d-aciklama"></p>
           </div>
         </div>
-        <p class="yer"><b>Uraz yazacak</b> Deniz neden yükseliyor? (İki sebep: eriyen buzullar ve ısınınca genleşen su.) Kıyıdaki şehirler için ne demek?</p>
+        <div class="metin"><p>Deniz iki sebeple yükseliyor: Karadaki buzullar eriyip denize su ekliyor ve ısınan su genleşip daha çok yer kaplıyor. Kıyı şehirlerinde bu; daralan kumsallar, fırtınalarda daha kolay su baskınları ve tatlı suya tuzlu su karışması demek.</p><p class="mk">Metin kaynağı: <a href="https://www.ipcc.ch/srocc/" target="_blank" rel="noopener">IPCC (2019), Okyanus ve Kriyosfer Özel Raporu</a></p></div>
         <div class="kaynak">Kaynak: <a href="https://science.nasa.gov/earth/explore/earth-indicators/sea-leve/" target="_blank" rel="noopener">NASA, Sea Level</a> (uydu ölçümleri) · İndirme: <span class="indirme" data-ad="deniz"></span></div>
       </div>
     </div>
@@ -229,20 +232,20 @@
       <div class="kart haber">
         <span class="rozet-cop">TÜRKİYE</span>
         <h3>Türkiye'de geçen yıl</h3>
-        <p class="yer"><b>Uraz yazacak</b> MGM'nin yıllık iklim değerlendirmesinden: Türkiye'nin 2025 ortalama sıcaklığı, normalden farkı, yağış durumu.</p>
-        <div class="kaynak">Kaynak: <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü</a></div>
+        <div class="metin"><p>Meteoroloji Genel Müdürlüğü'ne göre 2025'te Türkiye'nin ortalama sıcaklığı <b>15,1 °C</b> oldu. Bu, 1991–2020 ortalamasından (13,9 °C) <b>1,2 °C</b> fazla; 2025, son 55 yılın en sıcak beşinci yılıydı.</p><p>25 Temmuz'da Silopi'de (Şırnak) <b>50,5 °C</b> ölçüldü ve Türkiye sıcaklık rekoru kırıldı.</p><p>Yağış ise normalden <b>%27,6 az</b> oldu (414,9 mm). 2025, 1964'ten beri en kurak yıl olarak kayıtlara geçti.</p></div>
+        <div class="kaynak">Kaynak: <a href="https://www.mgm.gov.tr/FILES/iklim/yillikiklim/2025-iklim-raporu.pdf" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü, 2025 Yılı Türkiye İklim Değerlendirmesi (Şubat 2026)</a></div>
       </div>
       <div class="kart haber">
         <span class="rozet-cop">COP31 · ANTALYA</span>
         <h3>İklim zirvesi Türkiye'de</h3>
-        <p class="yer"><b>Uraz yazacak</b> COP nedir? COP31'de neler konuşuldu, hangi kararlar alındı? (Resmî sitelerden kontrol edilerek.)</p>
-        <div class="kaynak">Kaynak: <a href="https://unfccc.int/" target="_blank" rel="noopener">UNFCCC</a> · <a href="https://iklim.gov.tr/" target="_blank" rel="noopener">T.C. İklim Değişikliği Başkanlığı</a></div>
+        <div class="metin"><p>COP, "Taraflar Konferansı" demektir: BM İklim Sözleşmesi'ni imzalayan ülkeler her yıl toplanıp iklim değişikliğiyle nasıl mücadele edeceklerini konuşur.</p><p>COP31, 9–22 Kasım 2026'da Antalya'da yapıldı. Ev sahibi Türkiye'ydi, müzakereleri Avustralya yönetti. Ülkeler adil geçiş, iklimin etkilerine uyum ve iklim finansmanı gibi konularda kararlar aldı.</p><p>Ancak hepsini bir araya getiren "Antalya Paktı" metni, fosil yakıtlardan (kömür, petrol, doğal gaz) uzaklaşmaktan söz etmediği için birçok ülkenin itirazıyla kabul edilmedi. Sonraki toplantı COP32, Kasım 2027'de Etiyopya'nın başkenti Addis Ababa'da yapılacak.</p></div>
+        <div class="kaynak">Kaynak: <a href="https://www.carbonbrief.org/cop31-key-outcomes-agreed-at-the-un-climate-talks-in-antalya" target="_blank" rel="noopener">Carbon Brief, COP31: Key outcomes (23 Kasım 2026)</a> · <a href="https://unfccc.int/" target="_blank" rel="noopener">UNFCCC</a> · <a href="https://iklim.gov.tr/" target="_blank" rel="noopener">T.C. İklim Değişikliği Başkanlığı</a></div>
       </div>
       <div class="kart haber">
         <span class="rozet-cop">RAPOR</span>
         <h3>İklimin durumu raporu</h3>
-        <p class="yer"><b>Uraz yazacak</b> Dünya Meteoroloji Örgütü'nün COP31 için hazırladığı rapordan çocuklar için 2–3 önemli bilgi.</p>
-        <div class="kaynak">Kaynak: <a href="https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" target="_blank" rel="noopener">WMO, State of the Climate Update for COP31</a></div>
+        <div class="metin"><p>Dünya Meteoroloji Örgütü (WMO), COP31'in ilk günü yayımladığı raporda şunları söyledi:</p><p>🌡️ 2026'nın ilk dokuz ayında Dünya, sanayi öncesine göre yaklaşık <b>1,47 °C</b> daha sıcaktı. Son 12 yıl (2015–2026), ölçülen en sıcak 12 yıl.</p><p>🌊 Deniz seviyesi, uydu ölçümlerinin başladığı 1993'ten beri en yüksek düzeyde. Okyanusların ısısı üst üste 10. kez rekor kırdı.</p><p>🔥 Güçlenen El Niño yüzünden 2027'nin de çok sıcak geçmesi bekleniyor.</p></div>
+        <div class="kaynak">Kaynak: <a href="https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31" target="_blank" rel="noopener">WMO, State of the Climate Update for COP31</a> · <a href="https://wmo.int/secretariat/celeste-saulo/cop31-state-of-climate-update-2026-press-conference-statement" target="_blank" rel="noopener">WMO Genel Sekreteri Celeste Saulo'nun açıklaması (9 Kasım 2026)</a></div>
       </div>
     </div>
   </div>
