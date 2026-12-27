@@ -30,8 +30,8 @@
   .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
   .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; }
   .logo .termo { width: 42px; height: 42px; }
-  nav { display: flex; gap: 4px; background: rgba(255,255,255,.85); border-radius: 999px; padding: 5px; overflow-x: auto; scrollbar-width: none; margin-left: auto; }
-  nav a { padding: 7px 13px; border-radius: 999px; font-weight: 800; font-size: 14.5px; white-space: nowrap; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; background: rgba(255,255,255,.85); border-radius: 24px; padding: 5px; margin-left: auto; }
+  nav a { padding: 7px 10px; border-radius: 999px; font-weight: 800; font-size: 14px; white-space: nowrap; }
 
   .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; position: relative; }
   .bas { background: linear-gradient(160deg, #1FB3A6, var(--camgobegi) 60%, #11796F); color: #fff; padding: 96px 0 30px; position: relative; overflow: hidden; }
@@ -137,6 +137,7 @@
   footer a { text-decoration: underline; }
 
   @media (prefers-reduced-motion: reduce) { .termo-kose .termo, .dugme.dikkat { animation: none !important; } }
+  @media (min-width: 601px) and (max-width: 1250px) { .bas { padding-top: 124px; } }
   @media (max-width: 1000px) {
     .deneyler { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .iki-sutun, .giris { grid-template-columns: minmax(0, 1fr); }
@@ -144,7 +145,7 @@
   @media (max-width: 600px) {
     header { position: static; background: #11796F; }
     .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
-    nav { margin-left: 0; }
+    nav { margin-left: 0; } nav a { padding: 6px 8px; font-size: 13.5px; }
     .bas { padding-top: 22px; }
     .ic { padding: 0 12px; }
     .deneyler { grid-template-columns: minmax(0, 1fr); }
