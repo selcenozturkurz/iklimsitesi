@@ -52,7 +52,10 @@
   .kart { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 22px; box-shadow: 0 5px 0 rgba(0,0,0,.25); padding: 18px 20px; }
 
   /* Makine seçici */
-  .makineler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .makineler { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .makine.dedektif-kart { background: #FFE9DF; }
+  .makine.dedektif-kart.aktif { background: #FFF1B8; }
+  .makine .yeni { position: absolute; top: -10px; left: 10px; background: var(--ates); color: #fff; font-size: 12px; font-weight: 800; border-radius: 999px; padding: 1px 9px; }
   .makine { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 20px; padding: 12px; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; box-shadow: 0 5px 0 rgba(0,0,0,.25); position: relative; }
   .makine .ikon { width: 56px; height: 56px; }
   .makine b { font-family: 'Baloo 2', sans-serif; font-size: 18px; line-height: 1.1; }
@@ -136,6 +139,113 @@
   .metin .mk { font-size: 13px; color: var(--soluk); font-weight: 700; }
   .metin .mk a { color: #1F6FB2; font-weight: 800; }
 
+
+  /* İklim Dedektifi */
+  .rozetler { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 16px; }
+  .rozet { display: inline-flex; align-items: center; gap: 6px; border: 3px dashed rgba(255,255,255,.8); border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: 15px; color: #fff; }
+  .rozet.var { background: var(--gunes); color: var(--murekkep); border: 3px solid var(--murekkep); box-shadow: 0 3px 0 var(--murekkep); }
+  .rozet-yazi { font-weight: 800; }
+  .kart.adim { margin-top: 18px; }
+  .adim-bas { display: flex; gap: 14px; align-items: flex-start; }
+  .adim-bas h3 { font-size: 26px; }
+  .adim-bas p { margin: 4px 0 0; font-weight: 700; color: var(--soluk); line-height: 1.45; }
+  .adim-bas.soluk { opacity: .75; }
+  .adim-no { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--ates); color: #fff; border: 3px solid var(--murekkep); display: grid; place-items: center; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; }
+  .soru { margin-top: 18px; padding-top: 14px; border-top: 2px dashed #D5DCE4; font-weight: 700; }
+  .soru > b { font-size: 17px; }
+  .secimler { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .secim { border: 3px solid var(--murekkep); border-radius: 16px; background: #fff; font-weight: 800; padding: 10px; min-height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 3px 0 var(--murekkep); }
+  .secim .emo { font-size: 24px; display: inline-flex; }
+  .secim .emo svg { width: 30px; height: 30px; }
+  .secim.secili { background: var(--gunes); }
+  .secim:disabled { cursor: default; opacity: .65; } .secim.secili:disabled { opacity: 1; }
+  .kaydir { display: flex; align-items: center; gap: 12px; margin-top: 8px; flex: 1; }
+  .kaydir input { flex: 1; accent-color: var(--ates); height: 30px; }
+  .kaydir output { font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 28px; min-width: 70px; }
+  .buz-satir { display: flex; gap: 16px; align-items: center; }
+  .buz-satir .kaydir { min-width: 0; }
+  .buz-kare { width: 140px; margin: 0; }
+  .buz-kare svg { width: 100%; height: auto; display: block; }
+  .buz-kare figcaption { text-align: center; font-size: 13px; font-weight: 800; line-height: 1.25; margin-top: 4px; }
+  .buz-ikili { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+  .buz-ikili .buz-kare { width: 50%; max-width: 160px; }
+  #dd-t-neden { width: 100%; max-width: 560px; margin-top: 8px; border: 3px solid var(--murekkep); border-radius: 12px; padding: 8px 12px; font: inherit; font-weight: 700; min-height: 44px; }
+  .kucuk { font-size: 13.5px; font-weight: 700; color: var(--soluk); }
+  .kilit { margin: 16px 0 0; background: #EAF7EF; border: 2px solid var(--yaprak); border-radius: 12px; padding: 10px 14px; font-weight: 800; }
+  #dd-t-kaydet { margin-top: 16px; }
+  .dugme:disabled { opacity: .5; cursor: default; }
+  .dosyalar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .dosya { border: 3px solid var(--murekkep); border-radius: 18px; background: #F4F8FC; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; box-shadow: 0 4px 0 var(--murekkep); }
+  .dosya .ikon { width: 46px; height: 46px; } .dosya .ikon svg { width: 100%; height: 100%; }
+  .dosya b { font-family: 'Baloo 2', sans-serif; font-size: 18px; line-height: 1.1; }
+  .dosya small { font-weight: 800; color: var(--soluk); }
+  .dosya.acik { background: #FFF1B8; outline: 4px solid var(--gunes); outline-offset: -1px; }
+  .dosya.bitti small { color: #1B7A47; }
+  .ilerleme { width: 100%; height: 10px; border: 2px solid var(--murekkep); border-radius: 999px; overflow: hidden; background: #fff; }
+  .ilerleme span { display: block; height: 100%; background: var(--yaprak); }
+  .dosya-ic { margin-top: 18px; border: 3px dashed var(--murekkep); border-radius: 18px; padding: 14px 16px; }
+  .dosya-ic h4, .hesap h4, .kars-kart h4 { font-family: 'Baloo 2', sans-serif; font-size: 21px; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .dosya-ic h4 .ikon { width: 34px; height: 34px; } .dosya-ic h4 .ikon svg { width: 100%; height: 100%; }
+  .nerede { font-weight: 700; line-height: 1.5; margin: 8px 0; }
+  .nerede .kucuk { display: block; }
+  .iki-tablo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+  .dd-tablo { width: 100%; border-collapse: collapse; font-weight: 700; }
+  .dd-tablo caption { text-align: left; font-weight: 800; font-family: 'Baloo 2', sans-serif; font-size: 17px; padding-bottom: 4px; }
+  .dd-tablo th, .dd-tablo td { padding: 5px 6px; border-bottom: 1px solid #E3E8EE; text-align: left; }
+  .dd-tablo thead th { background: #23264A; color: #fff; font-size: 13px; }
+  .dd-tablo th small { color: var(--soluk); }
+  .dd-girdi { width: 110px; border: 3px solid var(--murekkep); border-radius: 10px; padding: 6px 8px; font: inherit; font-weight: 800; min-height: 40px; }
+  .bulundu { color: #1B7A47; font-weight: 800; }
+  .kucuk-dugme { padding: 3px 12px; min-height: 38px; font-size: 14px; white-space: nowrap; }
+  .defter .kisa { display: none; }
+  .ipucu-satir td { background: #FFF6E0; font-size: 14px; font-weight: 700; border-radius: 8px; }
+  .hesap { margin-top: 16px; background: #F4F8FC; border-radius: 16px; padding: 14px 16px; }
+  .kendim { margin: 10px 0 12px; }
+  .kendim p { margin: 0 0 6px; font-weight: 700; }
+  .kendim-satir { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .kendim-satir label { display: flex; flex-direction: column; font-weight: 800; font-size: 13.5px; gap: 2px; }
+  .kendim-satir input { width: 120px; border: 3px solid var(--murekkep); border-radius: 10px; padding: 6px 8px; font: inherit; font-weight: 800; min-height: 40px; }
+  .hesap-adim p { margin: 10px 0 0; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+  .buyuk-sonuc { font-family: 'Baloo 2', sans-serif; font-size: 22px; }
+  .buyuk-sonuc.art { color: #C23B1A; } .buyuk-sonuc.azal { color: #1F6FB2; }
+  .sonraki { font-weight: 800; color: #1B7A47; }
+  .kars-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 16px; align-items: start; }
+  .kars-kart { border: 3px solid var(--murekkep); border-radius: 18px; padding: 14px; font-weight: 700; line-height: 1.5; }
+  .kars-kart p { margin: 8px 0 0; }
+  .kars-kart.kilitli { background: #F4F6FA; border-style: dashed; color: var(--soluk); display: grid; place-items: center; text-align: center; min-height: 140px; }
+  .dd-grafik { width: 100%; height: auto; display: block; margin-top: 8px; }
+  .tahmin-sonuc { border-radius: 12px; padding: 8px 12px; }
+  .tahmin-sonuc.tuttu { background: #EAF7EF; } .tahmin-sonuc.tutmadi { background: #FFF1E8; }
+  .yuzde-cubuk { margin: 34px 4px 4px; }
+  .yuzde-cubuk .iz { position: relative; height: 22px; border: 3px solid var(--murekkep); border-radius: 999px; background: #fff; }
+  .yuzde-cubuk .dolu { height: 100%; background: var(--ates); border-radius: 999px; }
+  .yuzde-cubuk .isaret { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 3px solid var(--murekkep); }
+  .yuzde-cubuk .isaret span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 12.5px; font-weight: 800; background: #fff; border: 2px solid var(--murekkep); border-radius: 8px; padding: 0 6px; }
+  .yuzde-cubuk .isaret.tahmin span { bottom: 100%; margin-bottom: 2px; }
+  .yuzde-cubuk .isaret.gercek span { top: 100%; margin-top: 2px; background: var(--gunes); }
+  .yuzde-cubuk .isaret.tahmin { border-left-style: dashed; }
+  .yuzde-cubuk .olcek { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--soluk); margin-top: 28px; }
+  .notlar-bas { font-family: 'Baloo 2', sans-serif; font-size: 22px; margin: 20px 0 0; }
+  .notlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 10px; }
+  .not-kart { background: #FFF8E1; border: 3px solid var(--murekkep); border-radius: 18px; padding: 12px 14px; font-weight: 700; line-height: 1.5; }
+  .not-kart h5 { font-family: 'Baloo 2', sans-serif; font-size: 18px; margin: 0; }
+  .not-kart p { margin: 8px 0 0; }
+  .not-kart a { color: #1F6FB2; font-weight: 800; }
+  .not-kart select { font: inherit; font-weight: 800; border: 2.5px solid var(--murekkep); border-radius: 8px; padding: 3px 6px; min-height: 36px; }
+  #dd-sifir { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-left: 4px; }
+  .defter { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(760px, calc(100% - 20px)); z-index: 20; background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 20px; box-shadow: 0 6px 0 rgba(0,0,0,.3), 0 10px 30px rgba(0,0,0,.25); padding: 10px 14px 12px; font-weight: 700; }
+  .defter p { margin: 6px 0 0; line-height: 1.4; }
+  .defter-ust { display: flex; align-items: center; gap: 10px; }
+  .defter-ust b { font-family: 'Baloo 2', sans-serif; font-size: 18px; }
+  .defter-ust span { color: var(--soluk); font-weight: 800; font-size: 14px; }
+  .defter-kapat { margin-left: auto; border: 0; background: none; font-size: 28px; line-height: 1; padding: 0 6px; min-width: 44px; min-height: 40px; }
+  .defter-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .defter-etiket { font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  #df-girdi { width: 110px; border: 3px solid var(--murekkep); border-radius: 10px; padding: 6px 8px; font: inherit; font-weight: 800; min-height: 44px; }
+  .defter .birim { font-weight: 800; color: var(--soluk); }
+  .defter-mesaj { min-height: 1.4em; font-size: 14.5px; }
+  .defter-mesaj.iyi { color: #1B7A47; font-weight: 800; }
+  body.defter-acik footer { padding-bottom: 210px; }
   footer { background: #3F2616; color: #F2DCC4; text-align: center; font-weight: 700; padding: 22px 20px 34px; font-size: 14px; }
   footer a { color: #fff; }
 
@@ -143,8 +253,24 @@
     .ozon, .ikili { grid-template-columns: minmax(0, 1fr); }
     .makineler { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
+  @media (max-width: 960px) {
+    .dosyalar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kars-izgara { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 600px) {
     header { position: static; background: #BFE6F5; }
+    .secimler, .iki-tablo { grid-template-columns: minmax(0, 1fr); }
+    .adim-bas h3 { font-size: 22px; } .adim-no { width: 38px; height: 38px; font-size: 21px; }
+    .defter { bottom: 0; width: 100%; border-radius: 18px 18px 0 0; padding: 6px 10px 8px; font-size: 14.5px; }
+    .defter .dugme { padding: 4px 12px; min-height: 42px; }
+    .defter .uzun { display: none; } .defter .kisa { display: inline; }
+    .defter-ust b { font-size: 16px; white-space: nowrap; } .defter-ust span { font-size: 12.5px; }
+    .defter-satir { gap: 6px; margin-top: 6px; }
+    #df-girdi { width: 92px; }
+    .defter-mesaj { font-size: 13.5px; }
+    .buz-satir { flex-direction: column; align-items: stretch; }
+    .buz-satir .buz-kare { width: 120px; } #dd-t-buz-k { align-self: center; }
+    body.defter-acik footer { padding-bottom: 260px; }
     .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
     .logo { color: var(--murekkep); text-shadow: none; }
     nav { margin-left: 0; } nav a { padding: 6px 8px; font-size: 13.5px; }
@@ -203,13 +329,14 @@
 <section class="katman k1">
   <div class="ic">
     <h2><span class="ikon" data-ikon="kumsaati"></span>Makineler</h2>
-    <p class="alt">Her makine başka bir gerçek veriyi zamanda oynatır.</p>
+    <p class="alt">Her makine başka bir gerçek veriyi zamanda oynatır. İklim Dedektifi'nde makineleri kullanarak kendi araştırmanı yaparsın.</p>
     <div class="makineler">
       <a class="makine aktif" href="#ozon"><span class="etiket">Açık</span><span class="ikon" data-ikon="gunes"></span><b>Ozon deliği</b><small>1979 → bugün</small></a>
       <a class="makine" href="#co2"><span class="etiket">Aç</span><span class="ikon" data-ikon="grafik"></span><b>Havadaki CO₂</b><small>1958 → bugün</small></a>
       <a class="makine" href="#sicaklik"><span class="etiket">Aç</span><span class="ikon" data-ikon="gunes"></span><b>Sıcaklık şeritleri</b><small>1850 → bugün</small></a>
       <a class="makine" href="#buz"><span class="etiket">Aç</span><span class="ikon" data-ikon="buz"></span><b>Kutup buzu</b><small>1979 → bugün</small></a>
       <a class="makine" href="#deniz"><span class="etiket">Aç</span><span class="ikon" data-ikon="damla"></span><b>Deniz seviyesi</b><small>1880 → bugün</small></a>
+      <a class="makine dedektif-kart" href="#dedektif"><span class="yeni">Etkinlik</span><span class="etiket">Aç</span><span class="ikon" data-ikon="buyutec"></span><b>İklim Dedektifi</b><small>40 yılda neler değişti?</small></a>
     </div>
   </div>
 </section>
@@ -550,8 +677,29 @@
   </div>
 </section>
 
+<!-- İklim Dedektifi -->
+<section class="katman k2" id="dedektif" hidden>
+  <div class="ic">
+    <h2><span class="ikon" data-ikon="buyutec"></span>İklim Dedektifi: 40 Yılda Neler Değişti?</h2>
+    <p class="alt">1981–1985 ile 2021–2025'i karşılaştır. Önce tahmin et, sonra sayıları Zaman Makinesi'nden kendin bul, en sonunda tahminlerini gerçek verilerle karşılaştır.</p>
+    <div class="rozetler" id="dd-rozet"></div>
+    <div class="kart adim" id="dd-tahmin"></div>
+    <div class="kart adim" id="dd-arastir"></div>
+    <div class="kart adim" id="dd-karsilastir"></div>
+    <div class="kart" style="margin-top:18px">
+      <div class="kaynak" style="border:0;margin:0;padding:0">
+        <b>Kaynaklar.</b> Bu etkinlik, Zaman Makinesi'ndeki verileri kullanır: Dünya sıcaklığı NOAAGlobalTemp Sürüm 6 (NOAA NCEI); Türkiye sıcaklığı ERA5 yeniden analizi (Copernicus, Open-Meteo üzerinden, 12 nokta); havadaki CO₂ NOAA Küresel İzleme Laboratuvarı, deniz seviyesi CO₂ referansı (Marine Boundary Layer), Eylül ayı dünya ortalaması; deniz buzu NSIDC Sea Ice Index Sürüm 4, Eylül ayı ortalama yayılımı. Sıcaklıklar her yerin kendi 1951–1980 ortalamasından farkıdır. Ayrıntılar her makinenin altındaki kaynak kutusunda.
+        Tahminlerin ve bulduğun sayılar yalnızca bu cihazda saklanır. <span id="dd-sifir"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="defter" id="defter" hidden role="region" aria-label="Dedektif defteri"></div>
+
 <footer>iklimsitesi · Uraz Öztürk tarafından TÜBİTAK 2204-B projesi olarak tasarlanmıştır · <a href="kaynaklar.html#hakkinda">Kaynaklar ve hakkında</a></footer>
 
+<script src="dedektif.js"></script>
 <script>
 const O = window.OZON, HG = O.harita, GL = O.gunluk;
 const TURKIYE = 0.783562;      // Türkiye'nin yüzölçümü, milyon km²
@@ -1765,7 +1913,7 @@ window.DENIZM = (() => {
 })();
 
 /* ==================== Makine sekmeleri ==================== */
-const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M, sicaklik: window.SICM, buz: window.BUZM, deniz: window.DENIZM };
+const MAKINELER = { ozon: { baslat: ozonBaslat, durdur: () => durdur(), boyut: hazirla }, co2: window.CO2M, sicaklik: window.SICM, buz: window.BUZM, deniz: window.DENIZM, dedektif: window.DEDM };
 let acikMakine = null; const baslatildi = {};
 function makineAc(id) {
   if (!MAKINELER[id] || acikMakine === id) return;
