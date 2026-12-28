@@ -116,6 +116,25 @@
     ],
   };
 
+  /* ---------- Karşılaştırma sahnesi: "Diğerini seçseydin ne olurdu?" ----------
+     satirlar: [{ d, ikon, ad, sonuc, deger, ton: 'iyi' | 'orta' | 'kotu' }]; p.sec = çocuğun seçimi */
+  const sar = (yazi, n) => { const out = []; let sat = ''; yazi.split(' ').forEach((k) => { if ((sat + ' ' + k).trim().length > n) { out.push(sat); sat = k; } else sat = (sat + ' ' + k).trim(); }); if (sat) out.push(sat); return out; };
+  const karsilastir = (soru, satirlar) => Object.assign((p) => {
+    const n = satirlar.length, ara = 14, ust = 112, h = (414 - ara * (n - 1)) / n;
+    const TON = { iyi: '#C9F0D6', orta: '#FFF1B8', kotu: '#FFE1D6' };
+    const kartlar = satirlar.map((r, k) => {
+      const y = ust + k * (h + ara), sen = p.sec === r.d, satir = sar(r.sonuc, 52), ortaY = y + h / 2;
+      return `<g><rect x="40" y="${y}" width="880" height="${h}" rx="18" fill="${sen ? '#FFF8D6' : '#fff'}" stroke="${sen ? '#E5A400' : '#23264A'}" stroke-width="${sen ? 6 : 3}"/>
+        <text x="92" y="${ortaY + 16}" text-anchor="middle" style="font-size:44px">${r.ikon}</text>
+        <text x="144" y="${y + 36}" style="${F};font-weight:800;font-size:22px" fill="#23264A">${r.ad}</text>
+        ${satir.map((t, j) => `<text x="144" y="${y + 64 + j * 23}" style="font-weight:700;font-size:17.5px" fill="#3A3F63">${t}</text>`).join('')}
+        ${sen ? `<rect x="724" y="${y + 10}" width="180" height="26" rx="13" fill="#FFC93C" stroke="#23264A" stroke-width="2"/><text x="814" y="${y + 28}" text-anchor="middle" style="font-weight:800;font-size:14px" fill="#23264A">👉 SENİN SEÇİMİN</text>` : ''}
+        <rect x="724" y="${ortaY - (sen ? 6 : 22)}" width="180" height="46" rx="12" fill="${TON[r.ton]}" stroke="#23264A" stroke-width="3"/><text x="814" y="${ortaY + (sen ? 24 : 8)}" text-anchor="middle" style="${F};font-weight:800;font-size:${r.deger.length > 12 ? 18 : 23}px" fill="#23264A">${r.deger}</text></g>`;
+    }).join('');
+    return `<rect width="960" height="540" fill="#F4F6FA"/><text x="480" y="52" text-anchor="middle" style="${F};font-weight:800;font-size:30px" fill="#23264A">${n > 2 ? 'Diğerlerini' : 'Diğerini'} seçseydin ne olurdu?</text>
+      <text x="480" y="84" text-anchor="middle" style="font-weight:700;font-size:18px" fill="#565D80">${soru}</text>${kartlar}`;
+  }, { kars: { soru, satirlar } });   // .kars: dar ekranlarda oynatıcı bunu yazı olarak gösterir
+
   /* ================= 2) SERA GAZI ================= */
   const S_sera = {
     dunya: (p) => {
@@ -147,6 +166,34 @@
         ${termo(kombi || pompa ? 'mutlu' : 'serin', 90, 300, 140)}
         ${pompa ? etiket(320, 500, 'Yalıtım: ısı içeride kalır', { boy: 20, zemin: '#FFF1B8' }) : kombi ? etiket(320, 500, 'Aralık pencereden ısı kaçıyor', { boy: 20, zemin: '#FFE1D6' }) : etiket(330, 500, 'Kış geldi, ev soğuk!', { boy: 22 })}`;
     },
+    pompa: (p) => {
+      if (p.mod === 'dolap') return `<rect width="960" height="540" fill="#F4F6FA"/><rect x="0" y="440" width="960" height="100" fill="#E3E7EF"/>
+        <g transform="translate(360 110)"><rect width="200" height="330" rx="14" fill="#fff" stroke="#23264A" stroke-width="5"/><path d="M0 110 H200" stroke="#23264A" stroke-width="4"/><rect x="168" y="40" width="10" height="44" rx="5" fill="#A5ABBF"/><rect x="168" y="140" width="10" height="70" rx="5" fill="#A5ABBF"/>
+          <rect x="22" y="130" width="140" height="180" rx="8" fill="#DDF3FF" stroke="#4FB6E8" stroke-width="3"/><text x="92" y="200" text-anchor="middle" style="${F};font-weight:800;font-size:26px" fill="#1F6FB2">İçi soğuk</text><text x="92" y="236" text-anchor="middle" style="${F};font-weight:800;font-size:24px" fill="#1F6FB2">4 °C</text></g>
+        <g fill="#FF6B3D" stroke="#23264A" stroke-width="2"><circle class="v-isi" cx="600" cy="200" r="9"/><circle cx="640" cy="250" r="9"/><circle cx="610" cy="300" r="9"/></g>
+        <path d="M570 250 H700" stroke="#FF6B3D" stroke-width="6" stroke-linecap="round"/><path d="M686 236 L706 250 L686 264" fill="none" stroke="#FF6B3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${etiket(600, 340, 'Isıyı dışarı atar', { boy: 20, zemin: '#FFE1D6' })}${termo('mutlu', 110, 250, 150)}${etiket(300, 60, 'Buzdolabı nasıl soğutur?', { boy: 24 })}`;
+      return `<rect width="960" height="540" fill="#CFE3F7"/>${bulut(60, 70, 0.9)}<rect x="0" y="430" width="960" height="110" fill="#fff"/>
+        ${[[60, 160], [150, 250], [250, 140], [90, 330], [300, 300], [200, 400]].map(([x, y]) => `<text x="${x}" y="${y}" style="font-size:22px" fill="#fff">❄</text>`).join('')}
+        ${etiket(40, 60 + 30, 'Dışarısı: 5 °C', { boy: 20, zemin: '#DDF3FF' })}
+        <g transform="translate(560 170)"><rect width="360" height="260" fill="#FFE1A8" stroke="#23264A" stroke-width="5"/><path d="M-16 4 L180 -90 L376 4Z" fill="#9E4A3A" stroke="#23264A" stroke-width="5" stroke-linejoin="round"/>
+          <g transform="translate(200 170)"><rect width="120" height="60" rx="6" fill="#fff" stroke="#23264A" stroke-width="3"/><path d="M20 6 V54 M40 6 V54 M60 6 V54 M80 6 V54 M100 6 V54" stroke="#FF9F68" stroke-width="6"/></g>
+          <text x="180" y="44" text-anchor="middle" style="${F};font-weight:800;font-size:22px" fill="#23264A">İçerisi: 21 °C</text></g>
+        ${termo('mutlu', 600, 250, 120)}
+        <path d="M150 380 Q260 330 380 375" fill="none" stroke="#FF6B3D" stroke-width="6" stroke-dasharray="4 12" stroke-linecap="round"/><path d="M368 362 L386 377 L366 388" fill="none" stroke="#FF6B3D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${etiket(130, 300, 'Havadaki ısı toplanır', { boy: 18, zemin: '#FFE1D6' })}
+        <g transform="translate(392 330)"><rect width="110" height="90" rx="8" fill="#EEF0F6" stroke="#23264A" stroke-width="4"/><circle cx="55" cy="45" r="32" fill="#fff" stroke="#23264A" stroke-width="3"/><g class="v-pervane" style="transform-origin:55px 45px"><path d="M55 45 L55 17 M55 45 L79 59 M55 45 L31 59" stroke="#23264A" stroke-width="6" stroke-linecap="round"/></g><text x="55" y="118" text-anchor="middle" style="font-weight:800;font-size:17px" fill="#23264A">Isı pompası</text></g>
+        <path d="M502 370 H760 V400" fill="none" stroke="#FF6B3D" stroke-width="8"/>
+        ${p.elektrik ? `<path d="M447 330 V300 H520" fill="none" stroke="#23264A" stroke-width="4"/><rect x="520" y="284" width="30" height="32" rx="5" fill="#23264A"/><text x="535" y="307" text-anchor="middle" style="font-size:18px">⚡</text>${etiket(300, 500, 'Elektrikle çalışır · yakıt yakmaz · bacası yok', { boy: 20, zemin: '#FFF1B8' })}` : etiket(360, 500, 'Isıyı dışarıdan içeri taşır', { boy: 20, zemin: '#FFF1B8' })}`;
+    },
+    kars2: karsilastir('Evi nasıl ısıtalım?', [
+      { d: 'a', ikon: '🔥', ad: 'Doğal gaz kombisi, pencereler aralık', sonuc: 'Gaz yandıkça bacadan CO₂ çıkar. Aralık pencereden ısı kaçar, kombi daha çok çalışır.', deger: 'Daha çok CO₂', ton: 'kotu' },
+      { d: 'b', ikon: '♨️', ad: 'Isı pompası ve iyi yalıtım', sonuc: 'Yakıt yakmaz. Doğal gaz kazanına göre en az %20 daha az sera gazı; yalıtım ısıyı içeride tutar.', deger: 'En az %20 az', ton: 'iyi' },
+    ]),
+    kars3: karsilastir('Okula nasıl gidelim? (gidiş-dönüş 4 km)', [
+      { d: 'a', ikon: '🚗', ad: 'Arabayla', sonuc: 'Benzinli araba, içinde tek kişiyle her kilometrede yaklaşık 170 g sera gazı salar.', deger: '≈ 680 g', ton: 'kotu' },
+      { d: 'b', ikon: '🚲', ad: 'Yürüyerek ya da bisikletle', sonuc: 'Hiç yakıt yakmaz. Üstelik sağlığına da iyi gelir.', deger: '0 g', ton: 'iyi' },
+    ]),
     yol: (p) => {
       const sec = p.sec;
       return `<rect width="960" height="540" fill="#CDEEFF"/>${bulut(380, 70, 1)}<rect x="0" y="380" width="960" height="160" fill="#8BE0AE"/><rect x="0" y="400" width="960" height="70" fill="#5B6178"/><path d="M0 435 H960" stroke="#fff" stroke-width="5" stroke-dasharray="30 24"/>
@@ -169,13 +216,18 @@
       { s: 'dunya', p: { kal: 2.6, yazi: 'Battaniye kalınlaşıyor' }, y: 'Sorun şu: Kömür, petrol ve doğal gaz yaktıkça battaniye kalınlaşıyor ve Dünya ısınıyor.' },
       { s: 'dunya', p: { kal: 2.6, yazi: 'CO₂: 1959 → bugün' }, y: () => { const c = window.VERILER && window.VERILER.co2; return c ? `1959'da havada ${c.degerler[0].toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ppm CO₂ vardı; ${c.son_ay} ölçümünde ${c.son.toLocaleString('tr-TR', { maximumFractionDigits: 0 })} ppm. Daha kalın battaniye, daha çok tutulan ısı demek.` : "1959'da havada yaklaşık 316 ppm CO₂ vardı; bugün 420 ppm'in üzerinde. Daha kalın battaniye, daha çok tutulan ısı demek."; } },
       { s: 'evim', p: {}, y: 'Evlerimiz de bu battaniyeye bir şeyler ekliyor. Kış geldi ve ev ısınmalı.' },
+      { s: 'pompa', p: { mod: 'dolap' }, y: 'Önce bir şey öğrenelim: Isı pompası nedir? Buzdolabını düşün. Buzdolabı içindeki ısıyı alıp dışarı atar; bu yüzden içi soğuk kalır.' },
+      { s: 'pompa', p: { mod: 'pompa' }, y: 'Isı pompası da ısıyı bir yerden alıp başka yere taşır: Dışarıdaki havadan ısıyı toplar ve evin içine verir. Soğuk havada bile biraz ısı vardır.' },
+      { s: 'pompa', p: { mod: 'pompa', elektrik: true }, y: 'Bu taşıma işini elektrikle yapar, hiçbir yakıt yakmaz. Bu yüzden bacası da yoktur.' },
       { soru: 'Evi nasıl ısıtalım?', k: 'k2', sec: [{ y: 'Doğal gaz kombisiyle, pencereler aralık', d: 'a' }, { y: 'Isı pompasıyla, evi de iyice yalıtarak', d: 'b', dogru: true }] },
       { s: 'evim', p: (S) => ({ sec: S.k2 }), ko: (S) => S.k2 === 'a', y: 'Doğal gaz yanınca bacadan CO₂ çıkar. Aralık pencereden de ısı kaçar; kombi daha çok çalışır.' },
       { s: 'evim', p: (S) => ({ sec: S.k2 }), ko: (S) => S.k2 === 'b', y: 'Güzel seçim! Isı pompası, elektriği tamamen temiz olmasa bile doğal gaz kazanına göre en az %20 daha az sera gazı yayar. Yalıtım da ısının kaçmasını önler.' },
+      { s: 'kars2', p: (S) => ({ sec: S.k2 }), y: 'Diğer seçeneği seçseydin ne olurdu? İşte ikisi yan yana.' },
       { s: 'yol', p: {}, y: 'Sabah oldu, okula gitme zamanı. Okul 2 km uzakta.' },
       { soru: 'Okula nasıl gidelim?', k: 'k3', sec: [{ y: 'Arabayla', d: 'a' }, { y: 'Yürüyerek ya da bisikletle', d: 'b', dogru: true }] },
       { s: 'yol', p: (S) => ({ sec: S.k3, yazi: S.k3 === 'a' ? 'Gidiş-dönüş ≈ 680 g sera gazı' : 'Gidiş-dönüş: 0 g sera gazı' }), ko: (S) => S.k3 === 'a', y: 'Benzinli bir araba, içinde tek kişiyle her kilometrede yaklaşık 170 g sera gazı salar. Gidiş-dönüş 4 km, yaklaşık 680 g eder.' },
       { s: 'yol', p: (S) => ({ sec: S.k3, yazi: 'Gidiş-dönüş: 0 g sera gazı' }), ko: (S) => S.k3 === 'b', y: 'Yürümek ve bisiklet hiç yakıt yakmaz: 0 g! Üstelik sağlığına da iyi gelir.' },
+      { s: 'kars3', p: (S) => ({ sec: S.k3 }), y: 'Diğer seçeneği seçseydin ne olurdu? İşte ikisi yan yana.' },
       { s: 'dunya', p: (S) => ({ kal: [2.8, 2.2, 1.6][iyiSayisi(S)] }), y: 'Senin seçimlerin battaniyeye ne yaptı, bakalım.' },
       { s: 'dunya', p: (S) => ({ kal: [2.8, 2.2, 1.6][iyiSayisi(S)] }), y: (S) => [
         'Bu sefer battaniye kalınlaştı. Yeniden izleyip başka seçimler yapmayı dene!',
@@ -186,12 +238,14 @@
     ogrendik: [
       "Sera gazları Dünya'nın battaniyesidir. Hiç olmasaydı Dünya yaklaşık –19 °C olurdu.",
       'Kömür, petrol ve doğal gaz yaktıkça battaniye kalınlaşır ve Dünya ısınır.',
+      'Isı pompası, buzdolabı gibi ısıyı bir yerden alıp başka yere taşır; yakıt yakmaz.',
       'Evi ısıtma ve yolculuk seçimlerimiz battaniyeye ne kadar gaz eklediğimizi değiştirir.',
     ],
     kaynaklar: [
       ['NASA Ulusal Uzay Bilimi Veri Merkezi (NSSDCA). (t.y.). Earth fact sheet.', 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html'],
       ['NOAA Küresel İzleme Laboratuvarı ve Scripps Oşinografi Enstitüsü. (2026). Trends in atmospheric carbon dioxide: Mauna Loa Observatory.', 'https://gml.noaa.gov/ccgg/trends/'],
       ['Uluslararası Enerji Ajansı (IEA). (2022). The future of heat pumps.', 'https://www.iea.org/reports/the-future-of-heat-pumps'],
+      ['Penn State Extension. (2025). Heat pump basics.', 'https://extension.psu.edu/heat-pump-basics'],
       ['Our World in Data. (2023). Carbon footprint of travel per kilometer.', 'https://ourworldindata.org/travel-carbon-footprint'],
     ],
   };
@@ -215,7 +269,7 @@
       const islak = xKenar > 650 && !duvarTutar && !tepeTutar;
       return `<rect width="960" height="540" fill="${p.firtina ? '#8FA3BF' : '#BFE6F5'}"/>${p.firtina ? bulut(120, 70, 1.6, '#6B7894') + bulut(560, 60, 1.8, '#6B7894') : bulut(140, 70, 1) + bulut(640, 50, 1.2)}
         <path d="${kara}" fill="#FFE2A8" stroke="#23264A" stroke-width="4"/><path d="M620 300 L960 230 L960 540 L620 540Z" fill="#8BE0AE"/><path d="M620 300 L960 230" stroke="#23264A" stroke-width="4"/>
-        ${p.kumtepe ? '<path d="M590 305 Q612 262 636 270 Q650 262 664 290 L664 300 L590 312Z" fill="#F4D58D" stroke="#23264A" stroke-width="3"/><path d="M606 286 l-4 -14 M622 278 l2 -14 M644 280 l4 -12" stroke="#2E8B57" stroke-width="3"/>' : ''}
+        ${p.kumtepe ? `<path d="M584 ${karaY(584) + 2} Q624 ${karaY(624) - 10} 668 ${karaY(668) + 2}Z" fill="#8FB07A" stroke="#23264A" stroke-width="3"/>${Array.from({ length: 9 }, (_, j) => { const x = 590 + j * 9, y = karaY(x), u = 40 + (j % 3) * 10; return `<path class="v-posi" style="animation-delay:-${(j * 0.25).toFixed(2)}s" d="M${x} ${y} q${j % 2 ? 4 : -4} -${u / 2} ${j % 2 ? 1 : -1} -${u}" stroke="#2E8B57" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="${x + (j % 2 ? 1 : -1)}" cy="${y - u + 2}" rx="3.5" ry="8" fill="#8A5A34"/>`; }).join('')}` : ''}
         ${p.duvar ? '<rect x="552" y="240" width="18" height="86" fill="#A5ABBF" stroke="#23264A" stroke-width="3"/>' : ''}
         ${posi}${yeni}${evler}
         <path class="v-deniz" d="M0 ${yw} L${xKenar} ${yw} L${xKenar} ${karaY(xKenar)}${[620, 380].filter((x) => x < xKenar).map((x) => ` L${x} ${karaY(x)}`).join('')} L0 ${karaY(0)}Z" fill="rgba(46,134,222,.72)"/>
@@ -226,39 +280,51 @@
     },
   };
   const cm2100 = (S) => (S.k1 === 'a' ? 40 : 80);
+  S_deniz.kars1 = karsilastir('Bütün dünya ne yapsın? (2100 yılına kadar)', [
+    { d: 'a', ikon: '🌱', ad: 'Sera gazı salımlarını hızla azaltsın', sonuc: "Deniz 2100'e kadar yaklaşık 30–55 cm daha yükselir.", deger: '30–55 cm', ton: 'orta' },
+    { d: 'b', ikon: '🏭', ad: 'Her şey böyle devam etsin', sonuc: "Salımlar çok artarsa deniz 2100'e kadar yaklaşık 60 cm ile 1 metre arasında yükselebilir.", deger: '60–100 cm', ton: 'kotu' },
+  ]);
+  S_deniz.kars2 = karsilastir('Martı Koyu kendini nasıl korusun?', [
+    { d: 'a', ikon: '🧱', ad: 'Beton duvar', sonuc: 'Evleri korur. Ama dalgalar duvara çarpıp geri döner; duvarın önündeki kumsal zamanla kaybolur.', deger: 'Kumsal gider', ton: 'orta' },
+    { d: 'b', ikon: '🌿', ad: 'Doğa kalkanı: deniz çayırları, sazlıklar', sonuc: 'Dalgaları yavaşlatır, kıyıyı korur, canlılara yuva olur. Deniz çok yükselirse tek başına yetmeyebilir.', deger: 'Doğa kalır', ton: 'iyi' },
+    { d: 'c', ikon: '🏡', ad: 'Yeni binaları geriye yapmak', sonuc: 'Yeni binalar güvende olur. Ama kıyıdaki eski evleri taşımak zor ve pahalıdır.', deger: 'Eskiler risk', ton: 'orta' },
+  ]);
   const DENIZ = {
     id: 'deniz', ad: 'Denizler yükseldiğinde', kisa: 'Bir kıyı kasabası 2100 yılına nasıl hazırlanır?', renk: '#DDF5E7', ikon: 'damla', sahneler: S_deniz,
     adimlar: [
       { s: 'koy', p: { kumtepe: true }, y: 'Burası Martı Koyu: Akdeniz kıyısında küçük bir kasaba.' },
-      { s: 'koy', p: { kumtepe: true }, y: "Kumsalı, kum tepeleri ve denizin dibinde Posidonia denen deniz çayırları var." },
+      { s: 'koy', p: { kumtepe: true }, y: "Kumsalı, kıyıda sazlıklı küçük bir sulak alanı ve denizin dibinde Posidonia denen deniz çayırları var." },
       { s: 'koy', p: { kumtepe: true }, y: 'Ama deniz yükseliyor. İki sebebi var: Karadaki buzullar eriyip denize su ekliyor, ısınan deniz suyu da genleşip daha çok yer kaplıyor.' },
       { s: 'koy', p: { kumtepe: true }, y: "1880'den bu yana dünyada deniz seviyesi yaklaşık 21–24 cm yükseldi." },
       { soru: 'Bütün dünya ne yapsın?', k: 'k1', sec: [{ y: 'Sera gazı salımlarını hızla azaltsın', d: 'a', dogru: true }, { y: 'Her şey böyle devam etsin', d: 'b' }] },
       { s: 'koy', p: { kumtepe: true }, ko: (S) => S.k1 === 'a', y: "Bilim insanlarına göre salımlar çok hızlı azalırsa deniz, 2100'e kadar yaklaşık 30–55 cm daha yükselir." },
       { s: 'koy', p: { kumtepe: true }, ko: (S) => S.k1 === 'b', y: "Salımlar çok artarsa deniz, 2100'e kadar yaklaşık 60 cm ile 1 metre arasında yükselebilir." },
+      { s: 'kars1', p: (S) => ({ sec: S.k1 }), y: 'Diğer seçeneği seçseydin ne olurdu? İşte ikisi yan yana.' },
       { s: 'koy', p: (S) => ({ cm: cm2100(S), firtina: true, yil: 2100 }), y: 'Kasaba hiçbir şey yapmazsa ne olur? Fırtına günlerinde dalgalar artık daha yüksek bir seviyeden başlar.' },
-      { soru: 'Martı Koyu kendini nasıl korusun?', k: 'k2', sec: [{ y: 'Kıyıya beton duvar örelim', d: 'a' }, { y: 'Kum tepelerini ve Posidonia çayırlarını koruyalım', d: 'b' }, { y: 'Yeni binaları kıyıdan geriye yapalım', d: 'c' }] },
+      { soru: 'Martı Koyu kendini nasıl korusun?', k: 'k2', sec: [{ y: 'Kıyıya beton duvar örelim', d: 'a' }, { y: 'Doğayı kalkan yapalım: deniz çayırlarını ve sazlıkları koruyup çoğaltalım', d: 'b' }, { y: 'Yeni binaları kıyıdan geriye yapalım', d: 'c' }] },
       { s: 'koy', p: { duvar: true }, ko: (S) => S.k2 === 'a', y: 'Duvar evleri korur. Ama dalgalar duvara çarpıp geri döner ve duvarın önündeki kumsal zamanla kaybolur.' },
-      { s: 'koy', p: { kumtepe: true }, ko: (S) => S.k2 === 'b', y: 'Kum tepeleri ve Posidonia çayırları dalgaların gücünü azaltır, kumsalı korur. Ama deniz çok yükselirse tek başlarına yetmeyebilir.' },
+      { s: 'koy', p: { kumtepe: true }, ko: (S) => S.k2 === 'b', y: 'Buna doğa temelli çözüm denir. Deniz çayırları dalgaları yavaşlatır ve kıyıyı aşınmaktan korur; sazlıklar da dalganın gücünü emer, taşkın suyunu tutar. Ama deniz çok yükselirse tek başlarına yetmeyebilir.' },
       { s: 'koy', p: { geri: true }, ko: (S) => S.k2 === 'c', y: 'Kıyıdan uzaktaki binalar sudan güvende olur. Ama kıyıdaki eski evleri taşımak zor ve pahalıdır.' },
       { s: 'koy', p: (S) => ({ cm: cm2100(S), firtina: true, yil: 2100, duvar: S.k2 === 'a', kumtepe: S.k2 === 'b', geri: S.k2 === 'c', posi: S.k2 !== 'a' }), y: 'Haydi 2100 yılına gidelim! Fırtınalı bir gün…' },
       { s: 'koy', p: (S) => ({ cm: cm2100(S), firtina: true, yil: 2100, duvar: S.k2 === 'a', kumtepe: S.k2 === 'b', geri: S.k2 === 'c', posi: S.k2 !== 'a' }), y: (S) => {
         const d = S.k1 === 'a' ? 'Dünya salımları azalttığı için deniz daha az yükseldi.' : 'Dünya salımları azaltmadığı için deniz çok yükseldi.';
-        const k = { a: 'Duvar suyu tuttu ama kumsal kayboldu.', b: S.k1 === 'a' ? 'Kum tepeleri ve deniz çayırları dalgaları durdurdu; kumsal hâlâ yerinde.' : 'Kum tepeleri dalgaları yavaşlattı ama deniz çok yükseldiği için yetmedi.', c: 'Yeni evler yüksekte güvende; ama kıyıdaki eski evleri fırtınada su bastı.' }[S.k2];
+        const k = { a: 'Duvar suyu tuttu ama kumsal kayboldu.', b: S.k1 === 'a' ? 'Deniz çayırları ve sazlıklar dalgaları yavaşlattı; kumsal hâlâ yerinde.' : 'Deniz çayırları ve sazlıklar dalgaları yavaşlattı ama deniz çok yükseldiği için yetmedi.', c: 'Yeni evler yüksekte güvende; ama kıyıdaki eski evleri fırtınada su bastı.' }[S.k2];
         return `${d} ${k}`;
       } },
+      { s: 'kars2', p: (S) => ({ sec: S.k2 }), y: 'Diğer seçenekleri seçseydin ne olurdu? İşte üçü yan yana.' },
       { s: 'koy', p: { kumtepe: true, yil: 2100, cm: 40 }, y: 'Bilim insanları en iyi sonucun, salımları azaltmakla kıyıyı akıllıca korumayı birlikte yapmaktan geldiğini söylüyor. Çoğu kıyıda bu yollar birlikte kullanılır.' },
     ],
     ogrendik: [
       'Deniz iki sebeple yükselir: karadaki buzulların erimesi ve ısınan suyun genleşmesi.',
       "2100'e kadar ne kadar yükseleceği, bugünden itibaren ne kadar sera gazı salacağımıza bağlı.",
-      'Kıyılar duvarlarla, kum tepeleri ve deniz çayırları gibi doğal kalkanlarla ya da binaları geri çekerek korunabilir. Her yolun artısı ve eksisi var.',
+      'Kıyılar duvarlarla, deniz çayırları ve sazlıklar gibi doğal kalkanlarla (doğa temelli çözümler) ya da binaları geri çekerek korunabilir. Her yolun artısı ve eksisi var.',
     ],
     kaynaklar: [
       ['NASA. (2026). Earth indicators: Sea level.', 'https://science.nasa.gov/earth/explore/earth-indicators/sea-leve/'],
       ['IPCC. (2021). Summary for policymakers. Climate Change 2021: The Physical Science Basis (B.5.3).', 'https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/'],
       ['IPCC. (2019). Special Report on the Ocean and Cryosphere in a Changing Climate.', 'https://www.ipcc.ch/srocc/'],
-      ['Coastal Wiki. (t.y.). Mediterranean seagrass ecosystem.', 'https://www.coastalwiki.org/wiki/Mediterranean_seagrass_ecosystem'],
+      ['Coastal Wiki. (2023). Mediterranean seagrass ecosystem.', 'https://www.coastalwiki.org/wiki/Mediterranean_seagrass_ecosystem'],
+      ['NOAA Fisheries. (t.y.). Understanding living shorelines.', 'https://www.fisheries.noaa.gov/insight/understanding-living-shorelines'],
     ],
   };
 
@@ -283,6 +349,25 @@
         ${veri.map(([ad, g, k], i) => `<g transform="translate(60 ${130 + i * 76})"><text x="0" y="30" style="font-weight:800;font-size:21px" fill="#23264A">${ad}</text><rect class="v-cubuk-yatay" x="270" y="8" width="${Math.max(6, g * 3.2)}" height="34" rx="8" fill="${g > 100 ? '#FF6B3D' : g > 40 ? '#FFB23C' : '#2FB36F'}" stroke="#23264A" stroke-width="3" style="animation-delay:${i * 0.15}s"/><text x="${270 + Math.max(6, g * 3.2) + 12}" y="34" style="${F};font-weight:800;font-size:24px" fill="#23264A">${g} g</text>${p.sec && p.sec === k ? '<text x="-34" y="34" style="font-size:26px">👉</text>' : ''}</g>`).join('')}`;
     },
     kisaYol: (p) => S_sera.yol(p),
+    yasam: (p) => {
+      const adim = [['🏭', 'Malzeme ve', 'parça yapımı', 'çelik, cam, silikon'], ['🚚', 'Taşıma', '', 'gemi, kamyon'], ['🏗️', 'Kurulum ve', 'bakım', 'vinç, beton'], ['🌬️☀️', 'Çalışırken', '', 'yakıt yakmaz']];
+      return `<rect width="960" height="540" fill="#CDEEFF"/><rect x="0" y="440" width="960" height="100" fill="#8BE0AE"/>
+        <text x="480" y="62" text-anchor="middle" style="${F};font-weight:800;font-size:30px" fill="#23264A">Rüzgâr ve güneş neden 0 g değil?</text>
+        ${adim.map(([ikon, a1, a2, alt], k) => { const x = 40 + k * 228, yanik = p.adim === 2 ? k < 3 : k === 3; return `<g transform="translate(${x} 120)" opacity="${p.adim ? (yanik ? 1 : 0.35) : 1}"><rect width="196" height="250" rx="18" fill="${k === 3 ? '#C9F0D6' : '#FFE1D6'}" stroke="#23264A" stroke-width="${yanik && p.adim ? 6 : 3}"/><text x="98" y="86" text-anchor="middle" style="font-size:54px">${ikon}</text><text x="98" y="140" text-anchor="middle" style="${F};font-weight:800;font-size:22px" fill="#23264A">${a1}</text><text x="98" y="166" text-anchor="middle" style="${F};font-weight:800;font-size:22px" fill="#23264A">${a2}</text><text x="98" y="210" text-anchor="middle" style="font-weight:700;font-size:16px" fill="#3A3F63">${alt}</text></g>${k < 3 ? `<path d="M${x + 200} 245 h22" stroke="#23264A" stroke-width="4"/><path d="M${x + 216} 237 l8 8 l-8 8" fill="none" stroke="#23264A" stroke-width="4"/>` : ''}`; }).join('')}
+        ${p.adim === 2 ? etiket(170, 420, 'Sera gazının çoğu yapımdan gelir · 1 kWh: rüzgâr ≈ 11 g, güneş ≈ 48 g', { boy: 19, zemin: '#FFF1B8' }) : etiket(300, 420, 'Türbin ve panel çalışırken yakıt yakmaz', { boy: 20, zemin: '#C9F0D6' })}`;
+    },
+    kars1: karsilastir('Hangi araba? (yolcu başına 1 km)', [
+      { d: 'a', ikon: '⛽', ad: 'Benzinli araba', sonuc: 'Yakıtını motorunda yakar, egzozundan CO₂ çıkar.', deger: '≈ 170 g', ton: 'kotu' },
+      { d: 'b', ikon: '🔌', ad: 'Elektrikli araba', sonuc: 'Egzozu yok; ne kadar temiz olduğu elektriğin nereden geldiğine bağlı (İngiltere elektriğiyle).', deger: '≈ 47 g', ton: 'orta' },
+    ]),
+    kars2: karsilastir('Elektrik nereden gelsin? (1 kWh elektrik)', [
+      { d: 'a', ikon: '🏭', ad: 'Kömür santrali', sonuc: 'Kömür yanınca bacadan çok CO₂ çıkar. Elektrik kirliyse elektrikli araba da o kadar temiz olmaz.', deger: '≈ 820 g', ton: 'kotu' },
+      { d: 'b', ikon: '🌬️', ad: 'Güneş ve rüzgâr', sonuc: 'Çalışırken yakıt yakmaz. Sera gazının çoğu türbin ve panellerin yapımından, taşınmasından ve kurulumundan gelir.', deger: '≈ 11–48 g', ton: 'iyi' },
+    ]),
+    kars3: karsilastir('Markete nasıl gidelim? (gidiş-dönüş 2 km)', [
+      { d: 'a', ikon: '🚗', ad: 'Yeni arabamızla', sonuc: 'Kısa yolda en temiz araba bile yürümekten kirlidir. Elektrikliyle ≈ 94 g, benzinliyle ≈ 340 g.', deger: '94–340 g', ton: 'kotu' },
+      { d: 'b', ikon: '🚶', ad: 'Yürüyerek ya da bisikletle', sonuc: 'Hiç yakıt yakmaz. En temiz yolculuk budur.', deger: '0 g', ton: 'iyi' },
+    ]),
   };
   const ARABA = {
     id: 'araba', ad: 'Elektrikli araçlar', kisa: 'Egzozu olmayan araba gerçekten temiz mi?', renk: '#FFF1B8', ikon: 'ruzgar', sahneler: S_araba,
@@ -295,22 +380,28 @@
       { soru: 'Elektrik nereden gelsin?', k: 'k2', sec: [{ y: 'Kömür santralinden', d: 'a' }, { y: 'Güneşten ve rüzgârdan', d: 'b', dogru: true }] },
       { s: 'santral', p: (S) => ({ sec: S.k2 }), ko: (S) => S.k2 === 'a', y: 'Kömürden 1 kWh elektrik üretmek yaklaşık 820 g sera gazı yayar. Elektrik kirliyse elektrikli araba da o kadar temiz olmaz.' },
       { s: 'santral', p: (S) => ({ sec: S.k2 }), ko: (S) => S.k2 === 'b', y: 'Rüzgârdan 1 kWh elektrik yaklaşık 11 g, güneşten yaklaşık 48 g sera gazı demek. Temiz elektrikle elektrikli araba çok daha temiz gider.' },
+      { s: 'kars2', p: (S) => ({ sec: S.k2 }), y: 'Diğer seçeneği seçseydin ne olurdu? İşte ikisi yan yana.' },
+      { s: 'yasam', p: { adim: 1 }, y: 'Peki rüzgâr ve güneş neden 0 g değil? Rüzgâr türbini ve güneş paneli çalışırken hiç yakıt yakmaz.' },
+      { s: 'yasam', p: { adim: 2 }, y: 'Ama onları yapmak için çelik, cam ve silikon üretilir; parçalar taşınır, kurulur ve bakım yapılır. Bu işler sera gazı yayar. En büyük pay malzeme ve parça yapımından gelir.' },
       { s: 'santral', p: { sec: 'b' }, y: "Türkiye'de 2025'te üretilen elektriğin yaklaşık %43'ü yenilenebilir kaynaklardan geldi. Bu pay arttıkça elektrikli araçlar da temizlenir." },
       { s: 'cubuk', p: (S) => ({ sec: S.k1 }), y: 'Bir yolcunun 1 km gitmesi ne kadar sera gazı demek? Benzinli araba 170 g, elektrikli araba 47 g, otobüs 97 g, tren 35 g, bisiklet ve yürüyüş 0 g.' },
+      { s: 'kars1', p: (S) => ({ sec: S.k1 }), y: (S) => `Diğer arabayı seçseydin ne olurdu? ${S.k1 === 'b' ? 'Benzinli' : 'Elektrikli'} araba yolcu başına her kilometrede ${S.k1 === 'b' ? 'yaklaşık 170 g' : 'yaklaşık 47 g'} sera gazı demek.` },
       { s: 'kisaYol', p: {}, y: 'Son bir soru. Market sadece 1 km uzakta.' },
       { soru: 'Markete nasıl gidelim?', k: 'k3', sec: [{ y: 'Yeni arabamızla', d: 'a' }, { y: 'Yürüyerek ya da bisikletle', d: 'b', dogru: true }] },
       { s: 'kisaYol', p: (S) => ({ sec: S.k3, yazi: S.k3 === 'a' ? (S.k1 === 'b' ? 'Gidiş-dönüş ≈ 94 g' : 'Gidiş-dönüş ≈ 340 g') : 'Gidiş-dönüş: 0 g' }), ko: (S) => S.k3 === 'a', y: (S) => `Kısa yollarda en temiz araba bile yürümekten kirlidir. Gidiş-dönüş 2 km, ${S.k1 === 'b' ? 'elektrikli arabayla yaklaşık 94 g' : 'benzinli arabayla yaklaşık 340 g'} eder.` },
       { s: 'kisaYol', p: (S) => ({ sec: S.k3, yazi: 'Gidiş-dönüş: 0 g' }), ko: (S) => S.k3 === 'b', y: 'En temiz yolculuk, hiç yakıt yakmayan yolculuktur! Araba gerektiğinde de elektrikli araba ve temiz elektrik iyi bir ikili.' },
+      { s: 'kars3', p: (S) => ({ sec: S.k3 }), y: 'Diğer seçeneği seçseydin ne olurdu? İşte ikisi yan yana.' },
     ],
     ogrendik: [
       'Elektrikli arabaların egzozu yoktur; ama ne kadar temiz oldukları elektriğin nereden geldiğine bağlıdır.',
-      'Kömürden üretilen elektrik çok, güneşten ve rüzgârdan üretilen elektrik çok az sera gazı yayar.',
+      'Kömürden üretilen elektrik çok, güneşten ve rüzgârdan üretilen elektrik çok az sera gazı yayar. Onlarınki de yapım, taşıma ve kurulumdan gelir.',
       'Kısa yollarda yürümek ve bisiklet her arabadan temizdir.',
     ],
     kaynaklar: [
       ['Our World in Data. (2023). Carbon footprint of travel per kilometer.', 'https://ourworldindata.org/travel-carbon-footprint'],
       ['Schlömer, S. ve diğ. (2014). Annex III: Technology-specific cost and performance parameters. IPCC, Climate Change 2014: Mitigation of Climate Change (Tablo A.III.2, yaşam döngüsü medyan değerleri).', 'https://www.ipcc.ch/site/assets/uploads/2018/02/ipcc_wg3_ar5_annex-iii.pdf'],
       ['Ember ve Energy Institute. (2026). Share of electricity generated by renewables. Our World in Data.', 'https://ourworldindata.org/grapher/share-electricity-renewables'],
+      ['Nugent, D. ve Sovacool, B. K. (2014). Assessing the lifecycle greenhouse gas emissions from solar PV and wind energy: A critical meta-survey. Energy Policy, 65, 229–244. (Özet: Journalist\'s Resource)', 'https://journalistsresource.org/studies/environment/energy/lifecycle-greenhouse-gas-emissions-solar-wind-energy/'],
     ],
   };
 

@@ -51,6 +51,7 @@ const IKON = {
   hedef: `<circle cx="30" cy="34" r="22" fill="#FF6B3D"/><circle cx="30" cy="34" r="14" fill="#fff"/><circle cx="30" cy="34" r="6" fill="#FF6B3D"/><path d="M30 34 L52 12 M44 9 l9 3 3 9" fill="none"/>`,
   yaprak: `<path d="M10 54 C10 26 28 10 55 9 C55 36 40 54 10 54z" fill="#2FB36F"/><path d="M10 54 L38 26 M24 40 h10 M31 33 v-9" fill="none"/>`,
   damla: `<path d="M32 6 C22 22 15 31 15 40 a17 17 0 0 0 34 0 c0 -9 -7 -18 -17 -34z" fill="#8FDBFF"/><path d="M24 40 a8 8 0 0 0 7 8" fill="none" stroke="#fff"/>`,
+  harita: `<path d="M6 16 L22 10 L42 16 L58 10 L58 48 L42 54 L22 48 L6 54 Z" fill="#DDF5E7"/><path d="M22 10 V48 M42 16 V54"/><path d="M32 18 c-6 0 -10 4 -10 9 c0 7 10 16 10 16 s10 -9 10 -16 c0 -5 -4 -9 -10 -9z" fill="#E5243B"/><circle cx="32" cy="27" r="3.5" fill="#fff"/>`,
   dunya: `<circle cx="32" cy="32" r="24" fill="#4FB6E8"/><path d="M14 24 c6 -6 14 -6 16 0 c2 6 -6 8 -10 12 c-3 3 -2 9 -6 8 M38 12 c8 0 14 6 15 12 c-5 2 -9 -2 -13 2 c-4 3 -8 -2 -6 -6 z M40 40 c5 -2 10 0 11 4 c-3 6 -8 9 -13 8 c-1 -5 -1 -9 2 -12z" fill="#2FB36F"/>`,
   gunes: `<circle cx="32" cy="32" r="12" fill="#FFC93C"/><path d="M32 6 v8 M32 50 v8 M6 32 h8 M50 32 h8 M13.6 13.6 l5.6 5.6 M44.8 44.8 l5.6 5.6 M13.6 50.4 l5.6 -5.6 M44.8 19.2 l5.6 -5.6" fill="none"/>`,
   ruzgar: `<path d="M32 30 v28 M26 58 h12" fill="none"/><path d="M32 30 L30 6 q2 -2 4 0 z" fill="#fff"/><path d="M32 30 L12 42 q-1 -3 1 -4 z" fill="#fff"/><path d="M32 30 L52 42 q1 -3 -1 -4 z" fill="#fff"/><circle cx="32" cy="30" r="3.5" fill="#FFC93C"/>`,

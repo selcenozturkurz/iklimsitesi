@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Türkiye'de İklim Değişikliği · iklimsitesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<script src="ortak.js"></script>
+<script src="veriler-bolgeler.js"></script>
+<script src="turkiye-bolgeler.js"></script>
+<style>
+  :root {
+    --yaprak: #2FB36F; --gunes: #FFC93C; --ates: #FF6B3D; --kirmizi: #E5243B;
+    --murekkep: #23264A; --soluk: #565D80; --kagit: #FDF3DC;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: Nunito, system-ui, sans-serif; color: var(--murekkep); background: var(--kagit); }
+  h1, h2, h3, .logo { font-family: 'Baloo 2', Nunito, sans-serif; margin: 0; line-height: 1.1; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  /* Menü (diğer sayfalarla aynı) */
+  header { position: absolute; left: 0; right: 0; z-index: 5; }
+  .ust { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 16px; padding: 14px 20px; }
+  .logo { display: flex; align-items: center; gap: 8px; font-size: 28px; font-weight: 800; color: #fff; text-shadow: 0 2px 0 rgba(35,38,74,.35); white-space: nowrap; }
+  .logo .termo { width: 42px; height: 42px; }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; background: rgba(255,255,255,.85); border-radius: 24px; padding: 5px; margin-left: auto; }
+  nav a { padding: 7px 10px; border-radius: 999px; font-weight: 800; font-size: 14px; white-space: nowrap; }
+  nav a.aktif { background: var(--kirmizi); color: #fff; }
+
+  .ic { max-width: 1240px; margin: 0 auto; padding: 0 20px; position: relative; }
+  .bas { background: linear-gradient(160deg, #FF7A59, var(--kirmizi) 60%, #B81D2F); color: #fff; padding: 96px 0 30px; position: relative; overflow: hidden; }
+  .bas::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 26px; background: var(--kagit); clip-path: polygon(0 100%, 0 40%, 4% 70%, 8% 35%, 12% 75%, 16% 40%, 20% 70%, 24% 30%, 28% 70%, 32% 45%, 36% 75%, 40% 35%, 44% 70%, 48% 40%, 52% 75%, 56% 35%, 60% 70%, 64% 40%, 68% 75%, 72% 35%, 76% 70%, 80% 45%, 84% 75%, 88% 35%, 92% 70%, 96% 40%, 100% 70%, 100% 100%); }
+  .bas-satir { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .yol-izi { font-weight: 800; font-size: 14px; opacity: .9; margin-bottom: 4px; }
+  .yol-izi a { text-decoration: underline; }
+  .bas h1 { font-size: clamp(32px, 5vw, 52px); text-shadow: 0 3px 0 rgba(35,38,74,.3); }
+  .bas p.alt { margin: 4px 0 0; font-weight: 800; font-size: 18px; color: #FFF1B8; }
+  .termo-kose { display: flex; align-items: center; gap: 10px; }
+  .termo-kose .termo { width: 96px; height: 100px; flex: none; animation: zipla 2.6s ease-in-out infinite; }
+  @keyframes zipla { 50% { transform: translateY(-8px); } }
+  .balon { background: #fff; color: var(--murekkep); border: 3px solid var(--murekkep); border-radius: 20px; padding: 10px 16px; font-weight: 800; max-width: 300px; box-shadow: 0 4px 0 var(--murekkep); }
+
+  .giris { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 22px 0; }
+  .giris p { margin: 0; background: #fff; border: 3px solid var(--murekkep); border-radius: 18px; padding: 12px 16px; font-weight: 700; line-height: 1.45; box-shadow: 0 4px 0 var(--murekkep); }
+  .giris p:nth-child(2) { background: #FFE1D6; }
+  sup.k { font-size: 11px; font-weight: 800; color: var(--soluk); }
+  sup.k a { text-decoration: underline; }
+
+  .kutu { background: #fff; border: 3px solid var(--murekkep); border-radius: 22px; box-shadow: 0 6px 0 var(--murekkep); }
+  .harita-alan { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .harita-kutu { padding: 12px 14px 14px; }
+  .harita-kutu h2 { font-size: 24px; display: flex; align-items: center; gap: 8px; }
+  .harita-kutu h2 .ikon { width: 32px; height: 32px; }
+  .harita-kutu .ipucu { margin: 2px 0 8px; font-weight: 700; color: var(--soluk); font-size: 14.5px; }
+  #harita { display: block; width: 100%; height: auto; background: #CDEEFF; border-radius: 14px; border: 2px solid #9CC9E6; }
+  #harita .il { stroke: #fff; stroke-width: .8; transition: filter .15s, opacity .15s; cursor: pointer; }
+  #harita g.bolge:hover .il, #harita g.bolge:focus .il { filter: brightness(1.08) saturate(1.15); }
+  #harita g.bolge { outline: none; }
+  #harita.secili g.bolge:not(.acik) .il { opacity: .45; }
+  #harita g.bolge.acik .il { stroke: #23264A; stroke-width: 1.6; }
+  #harita .etiket { font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 19px; fill: #23264A; paint-order: stroke; stroke: rgba(255,255,255,.85); stroke-width: 4px; pointer-events: none; }
+  #harita .nokta { fill: #fff; stroke: #23264A; stroke-width: 2; pointer-events: none; }
+  .harita-alt { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .harita-alt button { border: 3px solid var(--murekkep); border-radius: 999px; padding: 4px 12px; font-weight: 800; font-size: 14px; background: var(--r); box-shadow: 0 3px 0 var(--murekkep); }
+  .harita-alt button[aria-pressed="true"] { transform: translateY(2px); box-shadow: 0 1px 0 var(--murekkep); outline: 3px solid var(--murekkep); outline-offset: 1px; }
+  .harita-alt button .tik { margin-left: 4px; }
+  .not-kucuk { font-size: 12.5px; font-weight: 700; color: var(--soluk); margin: 8px 0 0; line-height: 1.4; }
+
+  .detay { overflow: hidden; }
+  .detay-bos { padding: 26px 20px; text-align: center; font-weight: 800; color: var(--soluk); }
+  .detay-bos .termo { display: block; width: 120px; height: 124px; margin: 0 auto 8px; }
+  .d-bas { padding: 14px 18px; border-bottom: 3px solid var(--murekkep); display: flex; align-items: center; gap: 10px; }
+  .d-bas .em { font-size: 34px; }
+  .d-bas h2 { font-size: 28px; }
+  .d-bas .iklim { margin: 2px 0 0; font-weight: 700; font-size: 14px; line-height: 1.35; }
+  .d-govde { padding: 12px 18px 16px; }
+  .sicak { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; background: #FFF8E6; border: 2px solid #F0D9A0; border-radius: 14px; padding: 10px 12px; }
+  .sicak .sayi { font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 38px; color: var(--kirmizi); line-height: 1; }
+  .sicak .acik { font-weight: 700; font-size: 13.5px; line-height: 1.35; }
+  .serit { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 2px solid var(--murekkep); margin-top: 8px; }
+  .serit span { flex: 1; }
+  .serit-yil { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--soluk); margin-top: 2px; }
+  .d-govde h3 { font-size: 20px; margin: 14px 0 6px; }
+  .olaylar { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .olaylar li { border-left: 6px solid var(--r); background: #F7F8FC; border-radius: 10px; padding: 7px 10px; font-weight: 700; font-size: 14.5px; line-height: 1.4; }
+  .olaylar li b { display: block; font-family: 'Baloo 2', Nunito, sans-serif; font-size: 16px; }
+  .biliyor { margin-top: 12px; background: #DDF3FF; border: 2px dashed #4FB6E8; border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 14.5px; line-height: 1.4; }
+  .yap { margin-top: 10px; background: #DDF5E7; border: 2px solid var(--yaprak); border-radius: 12px; padding: 8px 12px; font-weight: 800; font-size: 14.5px; line-height: 1.4; }
+
+  .karsilastir { margin: 24px 0; padding: 14px 18px 16px; }
+  .karsilastir h2 { font-size: 24px; }
+  .karsilastir .ipucu { margin: 2px 0 10px; font-weight: 700; color: var(--soluk); font-size: 14.5px; }
+  .cubuklar { display: grid; gap: 6px; }
+  .cubuk { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; border: 0; background: none; padding: 0; text-align: left; }
+  .cubuk .ad { font-weight: 800; font-size: 15px; }
+  .cubuk .yer { background: #F1F3F9; border-radius: 8px; height: 30px; position: relative; }
+  .cubuk .dolu { height: 100%; border-radius: 8px; border: 2px solid var(--murekkep); background: var(--r); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 17px; transition: width .6s; }
+  .cubuk.acik .ad { text-decoration: underline; text-decoration-thickness: 3px; }
+
+  .rozetler { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 22px; }
+  .rozet { display: inline-flex; align-items: center; gap: 6px; border: 3px dashed var(--soluk); border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: 15px; color: var(--soluk); background: #fff; }
+  .rozet.var { background: var(--gunes); color: var(--murekkep); border: 3px solid var(--murekkep); box-shadow: 0 3px 0 var(--murekkep); }
+
+  .kaynaklar { margin: 0 0 36px; padding: 14px 18px; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+  .kaynaklar h2 { font-size: 20px; margin-bottom: 6px; }
+  .kaynaklar ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; }
+  .kaynaklar a { color: #1F6FB2; font-weight: 800; word-break: break-all; }
+  footer { text-align: center; color: var(--soluk); font-weight: 700; padding: 0 20px 34px; font-size: 14px; }
+  footer a { text-decoration: underline; }
+
+  @media (prefers-reduced-motion: reduce) { .termo-kose .termo { animation: none !important; } }
+  @media (min-width: 601px) and (max-width: 1250px) { .bas { padding-top: 124px; } }
+  @media (max-width: 980px) { .harita-alan { grid-template-columns: 1fr; } .giris { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    header { position: static; background: #B81D2F; }
+    .ust { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 14px; }
+    nav { margin-left: 0; } nav a { padding: 6px 8px; font-size: 13.5px; }
+    .ic { padding: 0 12px; }
+    .balon { font-size: 14.5px; }
+    .bas { padding-top: 22px; }
+    .termo-kose .termo { width: 70px; height: 74px; }
+    #harita .etiket { font-size: 26px; }
+    .cubuk { grid-template-columns: 110px 1fr; }
+    .cubuk .ad { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="ust">
+    <a class="logo" href="index.html"><span class="termo" data-termo="mutlu"></span>iklimsitesi</a>
+    <nav>
+      <a href="index.html">Ana Sayfa</a><a href="baslamadan-once.html">Başlamadan Önce</a><a href="temel-kavramlar.html">Temel Kavramlar</a><a href="guncel-veriler.html">Güncel Veriler</a><a href="turkiye.html" class="aktif">Türkiye</a><a href="zaman-makinesi.html">Zaman Makinesi</a>
+      <a href="challengelar.html">Challengelar</a><a href="videolar.html">Videolar</a><a href="laboratuvar.html">Lab</a><a href="oyunlar/">Oyunlar</a>
+    </nav>
+  </div>
+</header>
+
+<section class="bas">
+  <div class="ic">
+    <div class="bas-satir">
+      <div>
+        <div class="yol-izi"><a href="index.html">Ana Sayfa</a> › Türkiye</div>
+        <h1>Türkiye'de İklim Değişikliği</h1>
+        <p class="alt">7 bölge, 7 farklı hikâye</p>
+      </div>
+      <div class="termo-kose"><div class="balon" id="balon">Haritada bir bölgeye dokun, orada iklim nasıl değişiyor birlikte bakalım!</div><span class="termo" data-termo="sicak"></span></div>
+    </div>
+  </div>
+</section>
+
+<main class="ic">
+  <div class="giris" id="giris"></div>
+
+  <div class="harita-alan">
+    <div class="kutu harita-kutu">
+      <h2><span class="ikon" data-ikon="harita"></span>Bölgeni seç</h2>
+      <p class="ipucu">Haritada bir bölgeye ya da aşağıdaki düğmelere dokun.</p>
+      <svg id="harita" role="group" aria-label="Türkiye'nin 7 coğrafi bölgesi haritası"></svg>
+      <div class="harita-alt" id="dugmeler"></div>
+      <p class="not-kucuk">Haritada her il, büyük kısmının bulunduğu bölgenin renginde. Gerçek bölge sınırları il sınırlarıyla her yerde aynı değildir. Beyaz noktalar, bölge sıcaklığının hesaplandığı yerler.</p>
+    </div>
+    <div class="kutu detay" id="detay" aria-live="polite"></div>
+  </div>
+
+  <div class="kutu karsilastir">
+    <h2>🌡️ Hangi bölge ne kadar ısındı?</h2>
+    <p class="ipucu" id="kars-ipucu"></p>
+    <div class="cubuklar" id="cubuklar"></div>
+    <p class="not-kucuk" id="kars-not"></p>
+  </div>
+
+  <div class="rozetler" id="rozetler"></div>
+
+  <div class="kutu kaynaklar">
+    <h2>📚 Kaynaklar</h2>
+    <p class="not-kucuk" style="margin:0 0 6px">Bu sayfanın metinleri ve haritası yapay zekâ (Claude Code) desteğiyle hazırlandı; bilgiler şu kaynaklardan:</p>
+    <ol id="kaynak-liste"></ol>
+  </div>
+</main>
+<footer>iklimsitesi · Uraz Öztürk tarafından TÜBİTAK 2204-B projesi olarak tasarlanmıştır · <a href="kaynaklar.html#hakkinda">Kaynaklar ve hakkında</a></footer>
+
+<script>
+/* Türkiye sayfası
+   - Fikir: kullanıcı (28 Aralık 2026). Metinler, harita ve kod Claude Code'un (raporda beyan edilecek).
+   - Gezilen bölgeler yalnızca bu cihazda (localStorage) tutulur. */
+const $ = (id) => document.getElementById(id);
+const VERI = window.BOLGE_VERI, BS = window.TR_BOLGELER, KYN = window.TR_KAYNAKLAR;
+const KAYIT = 'iklimsitesi_turkiye';
+const kayit = Object.assign({ gezilen: [] }, JSON.parse(localStorage.getItem(KAYIT) || '{}'));
+const kaydet = () => localStorage.setItem(KAYIT, JSON.stringify(kayit));
+const NS = 'http://www.w3.org/2000/svg';
+const sayi = (v, b = 1) => (v > 0 ? '+' : '') + v.toLocaleString('tr-TR', { minimumFractionDigits: b, maximumFractionDigits: b });
+const SON = VERI.yillar[VERI.yillar.length - 1], ILK10 = VERI.yillar[VERI.yillar.length - 10];
+
+/* Kaynak numaraları (sayfadaki sıraya göre) */
+const kaynakSira = [];
+const kno = (k) => { if (!kaynakSira.includes(k)) kaynakSira.push(k); return kaynakSira.indexOf(k) + 1; };
+const ref = (k) => `<sup class="k"><a href="#kaynak-${k}">[${kno(k)}]</a></sup>`;
+['mgm20', 'mgm25', 'uyum', 'mgm17', 'tuba', 'era5', 'ne'].forEach(kno);
+
+/* Şerit renkleri (ısınma şeritleri gibi: mavi → kırmızı) */
+const SERIT_RENK = ['#08306B', '#2171B5', '#6BAED6', '#C6DBEF', '#FEE0D2', '#FC9272', '#DE2D26', '#67000D'];
+const seritRenk = (v) => SERIT_RENK[Math.max(0, Math.min(SERIT_RENK.length - 1, Math.floor(((v + 2) / 4.5) * SERIT_RENK.length)))];
+
+/* ---------- Giriş ---------- */
+$('giris').innerHTML = window.TR_GIRIS.map((g) => `<p>${g.y}${ref(g.k)}</p>`).join('');
+
+/* ---------- Harita ---------- */
+const H = VERI.harita;
+const svg = $('harita');
+svg.setAttribute('viewBox', `0 0 ${H.genislik} ${H.yukseklik}`);
+BS.forEach((b) => {
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'bolge'); g.dataset.id = b.id;
+  g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', `${b.ad} Bölgesi`);
+  H.iller.filter((il) => il.bolge === b.id).forEach((il) => {
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', il.d); p.setAttribute('class', 'il'); p.setAttribute('fill', b.renk);
+    const t = document.createElementNS(NS, 'title'); t.textContent = `${il.ad} · ${b.ad}`; p.appendChild(t);
+    g.appendChild(p);
+  });
+  g.addEventListener('click', () => sec(b.id));
+  g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sec(b.id); } });
+  svg.appendChild(g);
+});
+BS.forEach((b) => {
+  (H.noktalar[b.id] || []).forEach(([x, y]) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 5); c.setAttribute('class', 'nokta'); svg.appendChild(c); });
+  const [x, y] = H.etiket[b.id];
+  const t = document.createElementNS(NS, 'text');
+  t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('text-anchor', 'middle'); t.setAttribute('class', 'etiket');
+  t.textContent = b.ad === 'Güneydoğu Anadolu' ? 'Güneydoğu' : b.ad;
+  svg.appendChild(t);
+});
+$('dugmeler').innerHTML = BS.map((b) => `<button type="button" data-id="${b.id}" style="--r:${b.renk}" aria-pressed="false">${b.ikon} ${b.ad}<span class="tik"></span></button>`).join('');
+$('dugmeler').querySelectorAll('button').forEach((el) => (el.onclick = () => sec(el.dataset.id)));
+
+/* ---------- Bölge ayrıntısı ---------- */
+function bos() {
+  $('detay').innerHTML = `<div class="detay-bos"><span class="termo" data-termo="mutlu">${termoSVG('mutlu')}</span>Bir bölge seç; iklimini, ne kadar ısındığını ve orada neler olduğunu burada göreceksin.</div>`;
+}
+function sec(id) {
+  const b = BS.find((x) => x.id === id), v = VERI.bolgeler[id];
+  if (!b || !v) return;
+  if (!kayit.gezilen.includes(id)) { kayit.gezilen.push(id); kaydet(); }
+  svg.classList.add('secili');
+  svg.querySelectorAll('g.bolge').forEach((g) => g.classList.toggle('acik', g.dataset.id === id));
+  $('dugmeler').querySelectorAll('button').forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.id === id)));
+  const serit = v.fark.map((f, n) => `<span style="background:${seritRenk(f)}" title="${VERI.yillar[n]}: ${sayi(f)} °C"></span>`).join('');
+  const nokta = (H.noktalar[id] || []).length;
+  $('detay').innerHTML = `
+    <div class="d-bas" style="background:${b.renk}"><span class="em">${b.ikon}</span><div><h2>${b.ad} Bölgesi</h2><p class="iklim">${b.iklim}${b.iklim.includes(' mm') ? ref('uyum') : ''}</p></div></div>
+    <div class="d-govde">
+      <div class="sicak"><div class="sayi">${sayi(v.son10)} °C</div><div class="acik">Son 10 yılın (${ILK10}–${SON}) ortalaması, 1951–1980 ortalamasına göre bu kadar sıcak.${ref('era5')}</div></div>
+      <div class="serit" role="img" aria-label="${b.ad} için ${VERI.yillar[0]}–${SON} yıllık sıcaklık şeridi">${serit}</div>
+      <div class="serit-yil"><span>${VERI.yillar[0]}</span><span>Her çizgi bir yıl · mavi serin, kırmızı sıcak</span><span>${SON}</span></div>
+      <h3>Neler oluyor?</h3>
+      <ul class="olaylar" style="--r:${b.renk}">${b.olaylar.map((o) => `<li><b>${o.b}</b>${o.y}${ref(o.k)}</li>`).join('')}</ul>
+      <div class="biliyor">💡 <b>Biliyor muydun?</b> ${b.biliyor.y}${ref(b.biliyor.k)}</div>
+      <div class="yap">🙋 <b>Sen ne yapabilirsin?</b> ${b.yap}</div>
+      <p class="not-kucuk">Sıcaklık: bölgedeki ${nokta} noktanın ERA5 verisinin ortalaması.</p>
+    </div>`;
+  $('balon').textContent = `${b.ad}: son 10 yılda ${sayi(v.son10)} °C daha sıcak!`;
+  cubuklariCiz(id); rozetCiz(); kaynaklariCiz();
+}
+
+/* ---------- Karşılaştırma ---------- */
+function cubuklariCiz(acik) {
+  const sira = [...BS].sort((a, b) => VERI.bolgeler[b.id].son10 - VERI.bolgeler[a.id].son10);
+  const enCok = Math.max(...sira.map((b) => VERI.bolgeler[b.id].son10));
+  $('cubuklar').innerHTML = sira.map((b) => { const v = VERI.bolgeler[b.id].son10; return `<button type="button" class="cubuk${b.id === acik ? ' acik' : ''}" data-id="${b.id}" style="--r:${b.renk}" aria-label="${b.ad}: ${sayi(v)} derece"><span class="ad">${b.ikon} ${b.ad}</span><span class="yer"><span class="dolu" style="width:${Math.max(18, (v / enCok) * 100)}%">${sayi(v)} °C</span></span></button>`; }).join('');
+  $('cubuklar').querySelectorAll('.cubuk').forEach((el) => (el.onclick = () => { sec(el.dataset.id); $('harita').scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+}
+$('kars-ipucu').innerHTML = `Son 10 yılın (${ILK10}–${SON}) ortalaması, 1951–1980 ortalamasına göre. Bütün bölgeler ısındı!${ref('era5')}`;
+$('kars-not').textContent = `Her bölge için 2–3 noktanın ERA5 verisi kullanıldı (veri ${VERI.guncelleme} tarihinde indirildi). Bölgeler arasındaki küçük farklar, seçilen noktalara göre biraz değişebilir; asıl önemli olan hepsinin ısınması.`;
+
+/* ---------- Rozet ---------- */
+function rozetCiz() {
+  const n = kayit.gezilen.filter((id) => BS.some((b) => b.id === id)).length;
+  $('rozetler').innerHTML = `<span class="rozet${n === BS.length ? ' var' : ''}">🧭 Türkiye Gezgini · ${n}/${BS.length} bölge</span>${n === BS.length ? '<span style="font-weight:800">Yedi bölgeyi de gezdin!</span>' : ''}`;
+  $('dugmeler').querySelectorAll('button').forEach((el) => (el.querySelector('.tik').textContent = kayit.gezilen.includes(el.dataset.id) ? '✓' : ''));
+}
+
+/* ---------- Kaynaklar ---------- */
+function kaynaklariCiz() {
+  $('kaynak-liste').innerHTML = kaynakSira.map((k) => `<li id="kaynak-${k}">${KYN[k][0]} <a href="${KYN[k][1]}" target="_blank" rel="noopener">${KYN[k][1]}</a></li>`).join('');
+}
+
+bos(); cubuklariCiz(); rozetCiz(); kaynaklariCiz();
+const ilk = location.hash.slice(1);
+if (BS.some((b) => b.id === ilk)) sec(ilk);
+</script>
+</body>
+</html>
